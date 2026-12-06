@@ -1,0 +1,333 @@
+```html
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CrossFit Valenton — Calculateur How Fit Are You ?</title>
+  
+  <!-- Google Fonts : Oswald & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            cf: {
+              bg: '#0f1115',
+              card: '#181b20',
+              cardHover: '#1f232a',
+              border: '#2a2f38',
+              red: '#dc2626',
+              redBright: '#ef4444',
+              muted: '#9ca3af'
+            }
+          },
+          fontFamily: {
+            display: ['Oswald', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Masquer les flèches natives des inputs number pour un rendu épuré avec boutons -/+ */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* Texture subtile de fond carbone */
+    body {
+      background-color: #0f1115;
+      background-image: radial-gradient(circle at 50% 0%, rgba(220, 38, 38, 0.08) 0%, transparent 55%);
+    }
+
+    /* Animation fluide pour les barres de progression */
+    .progress-fill {
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+    }
+
+    /* Toast notification */
+    #toast {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body class="text-white font-sans antialiased selection:bg-cf-red selection:text-white pb-16">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none bg-emerald-600 text-white px-5 py-3.5 rounded-xl shadow-2xl border border-emerald-400/30 flex items-center gap-3 font-medium text-sm">
+    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+    <span id="toast-message">Résumé copié dans le presse-papiers !</span>
+  </div>
+
+  <!-- En-tête Principal -->
+  <header class="border-b border-cf-border bg-[#0f1115]/90 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Badge Logo -->
+        <div class="w-10 h-10 rounded-xl bg-cf-red flex items-center justify-center font-display font-bold text-xl tracking-tighter shadow-lg shadow-red-900/40 shrink-0">
+          CFV
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-display font-bold text-xl sm:text-2xl tracking-wide uppercase leading-none">
+              CROSSFIT VALENTON
+            </h1>
+            <span class="bg-cf-red text-white font-display font-bold text-xs sm:text-sm uppercase tracking-wider px-2.5 py-0.5 rounded-md">
+              HOW FIT ARE YOU ?
+            </span>
+          </div>
+          <p class="text-xs text-cf-muted mt-0.5">Calculateur officiel & simulateur des 5 tests</p>
+        </div>
+      </div>
+
+      <!-- Mini score rapide en header sur mobile/scroll -->
+      <div class="flex items-center gap-3 ml-auto sm:ml-0">
+        <div class="text-right">
+          <div class="text-[11px] uppercase tracking-wider text-cf-muted font-semibold">Score Total</div>
+          <div class="font-display font-bold text-xl leading-none text-white">
+            <span id="header-total-pts" class="text-cf-redBright">0</span> <span class="text-sm text-cf-muted">/ 100 pts</span>
+          </div>
+        </div>
+        <button onclick="copySummary()" title="Copier mon résumé" class="p-2.5 rounded-xl bg-cf-card hover:bg-cf-cardHover border border-cf-border text-white transition active:scale-95">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 pt-6 space-y-8">
+
+    <!-- 1. TABLEAU DE BORD GLOBAL -->
+    <section aria-label="Tableau de bord global" class="bg-cf-card border border-cf-border rounded-2xl p-5 sm:p-6 shadow-xl relative overflow-hidden">
+      <!-- Accent décoratif -->
+      <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cf-red via-red-500 to-amber-500"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        
+        <!-- Colonne gauche : Score, Niveau & Barre globale -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-widest text-cf-muted block mb-1">Bilan Général Athlète</span>
+              <div class="flex items-baseline gap-2">
+                <span id="dash-total-pts" class="font-display font-bold text-5xl sm:text-6xl tracking-tight text-white">0</span>
+                <span class="font-display font-semibold text-2xl text-cf-muted">/ 100 PTS</span>
+              </div>
+            </div>
+
+            <!-- Badge Niveau Global -->
+            <div id="dash-rank-badge" class="px-4 py-2.5 rounded-xl border border-cf-border bg-[#121418] text-right">
+              <div class="text-[11px] uppercase tracking-wider text-cf-muted">Niveau Global</div>
+              <div id="dash-rank-label" class="font-display font-bold text-xl uppercase tracking-wide text-gray-300">
+                EN CONSTRUCTION
+              </div>
+            </div>
+          </div>
+
+          <!-- Barre de progression sur 100 points -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-medium text-cf-muted">
+              <span>Progression globale</span>
+              <span id="dash-progress-pct" class="text-white font-semibold">0%</span>
+            </div>
+            <div class="w-full h-3.5 bg-[#0f1115] rounded-full overflow-hidden border border-cf-border p-0.5">
+              <div id="dash-progress-bar" class="progress-fill h-full rounded-full bg-gradient-to-r from-cf-red to-red-400" style="width: 0%"></div>
+            </div>
+            <!-- Repères de rangs -->
+            <div class="grid grid-cols-5 text-[10px] sm:text-xs text-cf-muted pt-1 text-center font-medium">
+              <div class="border-r border-cf-border/60">20+ Base</div>
+              <div class="border-r border-cf-border/60">40+ Inter.</div>
+              <div class="border-r border-cf-border/60">60+ Avancé</div>
+              <div class="border-r border-cf-border/60">80+ Rx</div>
+              <div class="text-cf-redBright font-semibold">96+ Élite</div>
+            </div>
+          </div>
+
+          <!-- Récapitulatif rapide par test (pilules) -->
+          <div class="grid grid-cols-5 gap-2 pt-1">
+            <div class="bg-[#121418] border border-cf-border rounded-xl p-2 text-center">
+              <div class="text-[10px] text-cf-muted uppercase font-semibold">Test 1</div>
+              <div id="pill-t1" class="font-display font-bold text-base sm:text-lg text-white">0 <span class="text-xs font-normal text-cf-muted">pts</span></div>
+            </div>
+            <div class="bg-[#121418] border border-cf-border rounded-xl p-2 text-center">
+              <div class="text-[10px] text-cf-muted uppercase font-semibold">Test 2</div>
+              <div id="pill-t2" class="font-display font-bold text-base sm:text-lg text-white">0 <span class="text-xs font-normal text-cf-muted">pts</span></div>
+            </div>
+            <div class="bg-[#121418] border border-cf-border rounded-xl p-2 text-center">
+              <div class="text-[10px] text-cf-muted uppercase font-semibold">Test 3</div>
+              <div id="pill-t3" class="font-display font-bold text-base sm:text-lg text-white">0 <span class="text-xs font-normal text-cf-muted">pts</span></div>
+            </div>
+            <div class="bg-[#121418] border border-cf-border rounded-xl p-2 text-center">
+              <div class="text-[10px] text-cf-muted uppercase font-semibold">Test 4</div>
+              <div id="pill-t4" class="font-display font-bold text-base sm:text-lg text-white">0 <span class="text-xs font-normal text-cf-muted">pts</span></div>
+            </div>
+            <div class="bg-[#121418] border border-cf-border rounded-xl p-2 text-center">
+              <div class="text-[10px] text-cf-muted uppercase font-semibold">Test 5</div>
+              <div id="pill-t5" class="font-display font-bold text-base sm:text-lg text-white">0 <span class="text-xs font-normal text-cf-muted">pts</span></div>
+            </div>
+          </div>
+
+          <!-- Boutons d'action -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button onclick="copySummary()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-cf-red hover:bg-cf-redBright text-white font-display uppercase tracking-wider font-semibold px-5 py-3 rounded-xl shadow-lg shadow-red-950/50 transition active:scale-95">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+              Copier mon résumé
+            </button>
+            <button onclick="openResetModal()" class="inline-flex items-center justify-center gap-2 bg-[#121418] hover:bg-cf-cardHover text-cf-muted hover:text-white border border-cf-border font-medium text-sm px-4 py-3 rounded-xl transition active:scale-95">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+              Réinitialiser
+            </button>
+          </div>
+        </div>
+
+        <!-- Colonne droite : Graphique Radar SVG des 5 qualités -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center bg-[#121418] border border-cf-border rounded-2xl p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-cf-muted mb-1">Profil Athlétique (Radar)</div>
+          <svg id="radar-svg" viewBox="0 0 320 265" class="w-full max-w-[310px] h-auto select-none">
+            <!-- Grille pentagonale générée en JS -->
+            <g id="radar-grid"></g>
+            <!-- Polygone des scores de l'athlète -->
+            <polygon id="radar-polygon" points="160,135 160,135 160,135 160,135 160,135" fill="rgba(239, 68, 68, 0.28)" stroke="#ef4444" stroke-width="2.5" stroke-linejoin="round" />
+            <!-- Points sommets -->
+            <g id="radar-dots"></g>
+            <!-- Labels des axes -->
+            <text x="160" y="18" text-anchor="middle" fill="#e5e7eb" font-size="10.5" font-weight="600" font-family="Inter, sans-serif">T1 • FORCE HAUT</text>
+            <text x="292" y="96" text-anchor="start" fill="#e5e7eb" font-size="10.5" font-weight="600" font-family="Inter, sans-serif">T2 • HALTÉRO</text>
+            <text x="248" y="246" text-anchor="middle" fill="#e5e7eb" font-size="10.5" font-weight="600" font-family="Inter, sans-serif">T3 • GYM / SQUAT</text>
+            <text x="72" y="246" text-anchor="middle" fill="#e5e7eb" font-size="10.5" font-weight="600" font-family="Inter, sans-serif">T4 • FORCE TOTALE</text>
+            <text x="28" y="96" text-anchor="end" fill="#e5e7eb" font-size="10.5" font-weight="600" font-family="Inter, sans-serif">T5 • CAPACITÉ</text>
+          </svg>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. LES 5 CARTES DE CALCUL INTERACTIVES -->
+    <section aria-label="Calculateurs par test" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-display font-bold text-2xl uppercase tracking-wide flex items-center gap-2.5">
+          <span class="w-2 h-6 bg-cf-red rounded-sm inline-block"></span>
+          Saisie des Performances
+        </h2>
+        <span class="text-xs text-cf-muted hidden sm:inline">Sauvegarde automatique sur cet appareil</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- ==================== TEST 1 ==================== -->
+        <article class="bg-cf-card border border-cf-border rounded-2xl p-5 flex flex-col justify-between shadow-lg hover:border-cf-border/90 transition">
+          <div>
+            <!-- En-tête carte -->
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div>
+                <span class="inline-block bg-cf-red text-white font-display font-bold text-xs uppercase tracking-wider px-2.5 py-0.5 rounded mb-1.5">
+                  TEST 1
+                </span>
+                <h3 class="font-display font-bold text-xl uppercase tracking-wide text-white leading-tight">
+                  Développé Couché + Tractions
+                </h3>
+                <p class="text-xs text-cf-muted mt-1">
+                  1RM Développé couché (kg) × max tractions amplitude complète dans les 30 s suivantes.
+                </p>
+              </div>
+              <!-- Badge points -->
+              <div id="badge-t1" class="shrink-0 px-3 py-1.5 rounded-xl bg-[#121418] border border-cf-border text-center min-w-[74px]">
+                <div class="font-display font-bold text-xl leading-none text-white">0</div>
+                <div class="text-[10px] uppercase tracking-wider text-cf-muted mt-0.5">POINTS</div>
+              </div>
+            </div>
+
+            <!-- Inputs -->
+            <div class="grid grid-cols-2 gap-3 my-4">
+              <!-- Input Charge 1RM -->
+              <div class="bg-[#121418] border border-cf-border rounded-xl p-2.5">
+                <label for="t1-weight" class="block text-[11px] font-semibold uppercase tracking-wider text-cf-muted mb-1.5">
+                  Charge 1RM (kg)
+                </label>
+                <div class="flex items-center justify-between gap-1">
+                  <button type="button" onclick="stepInput('t1-weight', -2.5)" class="w-9 h-9 rounded-lg bg-cf-card hover:bg-cf-cardHover border border-cf-border text-lg font-bold flex items-center justify-center active:scale-90 transition select-none">−</button>
+                  <input type="number" id="t1-weight" inputmode="decimal" step="0.5" min="0" max="400" placeholder="0" class="w-full text-center bg-transparent font-display font-bold text-xl text-white focus:outline-none" />
+                  <button type="button" onclick="stepInput('t1-weight', 2.5)" class="w-9 h-9 rounded-lg bg-cf-card hover:bg-cf-cardHover border border-cf-border text-lg font-bold flex items-center justify-center active:scale-90 transition select-none">+</button>
+                </div>
+              </div>
+
+              <!-- Input Tractions -->
+              <div class="bg-[#121418] border border-cf-border rounded-xl p-2.5">
+                <label for="t1-reps" class="block text-[11px] font-semibold uppercase tracking-wider text-cf-muted mb-1.5">
+                  Tractions (30 s)
+                </label>
+                <div class="flex items-center justify-between gap-1">
+                  <button type="button" onclick="stepInput('t1-reps', -1)" class="w-9 h-9 rounded-lg bg-cf-card hover:bg-cf-cardHover border border-cf-border text-lg font-bold flex items-center justify-center active:scale-90 transition select-none">−</button>
+                  <input type="number" id="t1-reps" inputmode="numeric" step="1" min="0" max="100" placeholder="0" class="w-full text-center bg-transparent font-display font-bold text-xl text-white focus:outline-none" />
+                  <button type="button" onclick="stepInput('t1-reps', 1)" class="w-9 h-9 rounded-lg bg-cf-card hover:bg-cf-cardHover border border-cf-border text-lg font-bold flex items-center justify-center active:scale-90 transition select-none">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Résultat & Progression -->
+          <div class="space-y-3 pt-2 border-t border-cf-border/70">
+            <div class="flex items-baseline justify-between">
+              <span class="text-xs uppercase tracking-wider text-cf-muted font-semibold">Score calculé :</span>
+              <span id="score-t1" class="font-display font-bold text-2xl text-white">0 <span class="text-xs font-sans font-normal text-cf-muted">pts bruts</span></span>
+            </div>
+
+            <!-- Barre vers palier suivant -->
+            <div class="w-full h-2 bg-[#0f1115] rounded-full overflow-hidden border border-cf-border">
+              <div id="bar-t1" class="progress-fill h-full bg-cf-red rounded-full" style="width: 0%"></div>
+            </div>
+
+            <!-- Conseil intelligent d'écart -->
+            <div id="tip-t1" class="text-xs bg-[#121418] border border-cf-border/80 rounded-lg px-3 py-2 text-gray-300">
+              Saisis ta charge et tes répétitions pour voir l'objectif suivant.
+            </div>
+
+            <!-- Mini-ligne des 5 seuils -->
+            <div id="tiers-t1" class="grid grid-cols-5 gap-1 text-center pt-1">
+              <div data-pts="4" class="tier-box rounded-md py-1 px-0.5 bg-[#121418] border border-cf-border text-[10px]">
+                <div class="font-bold text-cf-muted">4 pts</div>
+                <div class="font-display text-xs">2 720</div>
+              </div>
+              <div data-pts="8" class="tier-box rounded-md py-1 px-0.5 bg-[#121418] border border-cf-border text-[10px]">
+                <div class="font-bold text-cf-muted">8 pts</div>
+                <div class="font-display text-xs">3 675</div>
+              </div>
+              <div data-pts="12" class="tier-box rounded-md py-1 px-0.5 bg-[#121418] border border-cf-border text-[10px]">
+                <div class="font-bold text-cf-muted">12 pts</div>
+                <div class="font-display text-xs">4 770</div>
+              </div>
+              <div data-pts="16" class="tier-box rounded-md py-1 px-0.5 bg-[#121418] border border-cf-border text-[10px]">
+                <div class="font-bold text-cf-muted">16 pts</div>
+                <div class="font-display text-xs">5 950</div>
+              </div>
+              <div data-pts="20" class="tier-box rounded-md py-1 px-0.5 bg-[#121418] border border-cf-border text-[10px]">
+                <div class="font-bold text-cf-muted">20 pts</div>
+                <div class="font-display text-xs">7 240</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================== TEST 2 ==================== -->
+        <article class="bg-cf-card border border-cf-border rounded-2xl p-5 flex flex-col justify-between shadow-lg hover:border-cf-border/90 transition">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div>
+                <span class="inline-block bg-cf-red text-white font-display font-bold text-xs uppercase tracking-wider px-2.5 py-0.5 rounded mb-1.5">
+                  TEST 2
+                </
