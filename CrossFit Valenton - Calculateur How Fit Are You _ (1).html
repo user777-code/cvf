@@ -1,0 +1,3264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CrossFit Valenton — How Fit Are You ? (Calculateur & Story IG)</title>
+  <!-- Polices sportives condensées avec repli système instantané (aucun blocage) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       VARIABLES & IDENTITÉ VISUELLE CROSSFIT VALENTON
+       ========================================================================= */
+    :root {
+      --bg-body: #0a0a0c;
+      --bg-card: #141418;
+      --bg-sub: #0e0e12;
+      --bg-input: #1a1a20;
+      --bg-hover: #22222a;
+      --border: #26262f;
+      --border-strong: #3a3a48;
+      --red: #e11d24;
+      --red-bright: #f43f46;
+      --red-dark: #b91319;
+      --red-soft: rgba(225, 29, 36, 0.16);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --amber: #f59e0b;
+      --sky: #38bdf8;
+      --text-main: #f8fafc;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --font-display: 'Barlow Condensed', 'Oswald', Impact, 'Arial Narrow', system-ui, sans-serif;
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      background-image:
+        radial-gradient(circle at 50% -5%, rgba(225, 29, 36, 0.18) 0%, transparent 52%),
+        linear-gradient(180deg, #0a0a0c 0%, #09090b 100%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      padding-bottom: 72px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+      letter-spacing: 0.4px;
+    }
+
+    /* =========================================================================
+       EN-TÊTE COLLANT (STICKY HEADER)
+       ========================================================================= */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: rgba(10, 10, 12, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 20px;
+      }
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(225, 29, 36, 0.38);
+      flex-shrink: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1;
+      letter-spacing: 0.6px;
+    }
+
+    .brand-tag {
+      background: var(--red);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .header-score {
+      text-align: right;
+    }
+
+    .header-score-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .header-score-val {
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .header-score-val .accent {
+      color: var(--red-bright);
+    }
+
+    .header-score-val .denom {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       BOUTONS GÉNÉRAUX
+       ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 10px 16px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      user-select: none;
+    }
+
+    .btn:hover {
+      background: var(--bg-hover);
+      border-color: #525266;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-story {
+      background: linear-gradient(135deg, var(--red-bright) 0%, var(--red-dark) 100%);
+      border-color: var(--red-bright);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 12px 20px;
+      box-shadow: 0 8px 24px rgba(225, 29, 36, 0.36);
+    }
+
+    .btn-story:hover {
+      background: linear-gradient(135deg, #fb5158 0%, var(--red) 100%);
+      border-color: #fb5158;
+      box-shadow: 0 10px 28px rgba(225, 29, 36, 0.48);
+    }
+
+    .btn-green {
+      background: var(--green);
+      border-color: var(--green);
+      color: #042f1e;
+      font-weight: 800;
+    }
+
+    .btn-green:hover {
+      background: #34d399;
+      border-color: #34d399;
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* =========================================================================
+       COMPOSANT PRIORITAIRE : CHAMP HYBRIDE CLAVIER + BOUTONS (− / +)
+       ========================================================================= */
+    .hybrid-field {
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .hybrid-field:focus-within {
+      border-color: var(--red-bright);
+      box-shadow: 0 0 0 3px rgba(225, 29, 36, 0.22);
+    }
+
+    .hybrid-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+
+    .hybrid-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #d1d5db;
+    }
+
+    .hybrid-hint {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+
+    .hybrid-control {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+    }
+
+    .step-btn {
+      width: 46px;
+      min-width: 46px;
+      height: 46px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+    }
+
+    .step-btn:hover {
+      background: var(--bg-hover);
+      border-color: #5b5b70;
+    }
+
+    .step-btn:active,
+    .step-btn.pressing {
+      background: var(--red);
+      border-color: var(--red-bright);
+      transform: scale(0.94);
+    }
+
+    .hybrid-input-wrap {
+      flex: 1;
+      min-width: 0;
+      height: 46px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      cursor: text;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .hybrid-input-wrap:focus-within {
+      background: #202028;
+      border-color: rgba(244, 63, 70, 0.65);
+    }
+
+    .hybrid-input {
+      width: 100%;
+      min-width: 0;
+      height: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.4px;
+    }
+
+    .hybrid-input::placeholder {
+      color: #52525b;
+      font-weight: 700;
+    }
+
+    .hybrid-unit {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-left: 4px;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       LAYOUT PRINCIPAL & TABLEAU DE BORD
+       ========================================================================= */
+    .main-stack {
+      padding-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 22px;
+      }
+    }
+
+    .card-top-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--red), #f97316, var(--green));
+    }
+
+    /* Barre Athlète / Pseudo Instagram */
+    .athlete-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 18px;
+    }
+
+    .athlete-bar label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .athlete-input {
+      flex: 1;
+      min-width: 210px;
+      height: 42px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0 12px;
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .athlete-input::placeholder {
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    .athlete-input:focus {
+      outline: none;
+      border-color: var(--red-bright);
+      box-shadow: 0 0 0 3px rgba(225, 29, 36, 0.2);
+    }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    @media (min-width: 920px) {
+      .dash-grid {
+        grid-template-columns: 1.35fr 1fr;
+      }
+    }
+
+    .dash-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .dash-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+    }
+
+    .dash-big-score {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .dash-big-num {
+      font-family: var(--font-display);
+      font-size: 62px;
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: 0.5px;
+    }
+
+    .dash-big-denom {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .rank-box {
+      background: var(--bg-sub);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 10px 15px;
+      text-align: right;
+    }
+
+    .rank-box-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .rank-box-val {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+
+    /* Barre de progression globale */
+    .prog-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .prog-track {
+      width: 100%;
+      height: 14px;
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--red-dark), var(--red-bright));
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .prog-fill.complete {
+      background: linear-gradient(90deg, #059669, var(--green));
+    }
+
+    .prog-segments {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      pointer-events: none;
+    }
+
+    .prog-segments span {
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .prog-segments span:last-child {
+      border-right: none;
+    }
+
+    .rank-scale {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      text-align: center;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-dim);
+      margin-top: 6px;
+    }
+
+    /* Pilules rapides T1..T5 */
+    .pills-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin-top: 16px;
+    }
+
+    .test-pill {
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 4px;
+      text-align: center;
+    }
+
+    .test-pill-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .test-pill-val {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 1px;
+    }
+
+    .test-pill-val small {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .dash-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    /* Boîte Radar SVG */
+    .radar-box {
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .radar-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    /* =========================================================================
+       CARTES DES 5 TESTS
+       ========================================================================= */
+    .section-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-heading h2 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-heading h2::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 24px;
+      background: var(--red);
+      border-radius: 3px;
+    }
+
+    .kbd-badge {
+      font-size: 11.5px;
+      color: #d1d5db;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .tests-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 820px) {
+      .tests-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .test-card-wide {
+        grid-column: span 2;
+      }
+    }
+
+    .test-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .test-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .test-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .test-badge-num {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 2px 9px;
+      border-radius: 5px;
+    }
+
+    .test-focus-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .test-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.1;
+      letter-spacing: 0.4px;
+    }
+
+    .test-rule {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .pts-pill {
+      min-width: 74px;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      background: var(--bg-sub);
+      border: 1px solid var(--border-strong);
+      text-align: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .pts-pill.tier-low {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .pts-pill.tier-mid {
+      background: var(--red-soft);
+      border-color: var(--red-bright);
+    }
+
+    .pts-pill.tier-max {
+      background: var(--green-soft);
+      border-color: var(--green);
+    }
+
+    .pts-pill-val {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .pts-pill.tier-max .pts-pill-val {
+      color: var(--green);
+    }
+
+    .pts-pill-lbl {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 460px) {
+      .inputs-grid.two-cols {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Pied de carte : score brut, barre, écart prochain palier & 5 seuils */
+    .test-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .score-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .score-line-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .score-line-val {
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+    }
+
+    .score-line-val small {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .mini-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--red-dark), var(--red-bright));
+      border-radius: 999px;
+      transition: width 0.28s ease;
+    }
+
+    .mini-fill.done {
+      background: linear-gradient(90deg, #059669, var(--green));
+    }
+
+    .gap-tip {
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--red);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-size: 12.5px;
+      color: #d1d5db;
+    }
+
+    .gap-tip.done {
+      border-left-color: var(--green);
+    }
+
+    .gap-tip strong.accent {
+      color: #fda4af;
+    }
+
+    .gap-tip strong.ok {
+      color: var(--green);
+    }
+
+    .tiers-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      text-align: center;
+    }
+
+    .tier-chip {
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 2px;
+      font-size: 10px;
+      color: var(--text-muted);
+      transition: all 0.18s ease;
+    }
+
+    .tier-chip.reached {
+      background: var(--red-soft);
+      border-color: rgba(244, 63, 70, 0.6);
+      color: #fff;
+    }
+
+    .tier-chip.reached-max {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    .tier-chip-pts {
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .tier-chip-val {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 13px;
+      margin-top: 1px;
+    }
+
+    /* =========================================================================
+       SIMULATEUR D'OBJECTIFS 1RM & TABLEAU BARÈME COMPLET
+       ========================================================================= */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 820px) {
+      .sim-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .sim-panel {
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sim-cells {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .sim-cell {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 4px;
+    }
+
+    .sim-cell.elite {
+      background: var(--red-soft);
+      border-color: rgba(244, 63, 70, 0.55);
+    }
+
+    .sim-cell-pts {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .sim-cell-reps {
+      font-family: var(--font-display);
+      font-size: 23px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin: 2px 0;
+    }
+
+    .sim-cell-sub {
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      font-size: 13px;
+    }
+
+    th {
+      background: var(--bg-sub);
+      padding: 11px 10px;
+      text-align: center;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th:first-child {
+      text-align: left;
+      padding-left: 14px;
+    }
+
+    th.th-elite {
+      background: var(--red);
+      color: #fff;
+    }
+
+    td {
+      padding: 11px 10px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+    }
+
+    td:first-child {
+      text-align: left;
+      padding-left: 14px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td.td-elite {
+      background: rgba(225, 29, 36, 0.13);
+      color: #fda4af;
+      font-weight: 800;
+    }
+
+    /* =========================================================================
+       MODALES (STORY INSTAGRAM & RESET)
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      max-width: 400px;
+      width: 100%;
+      padding: 22px;
+    }
+
+    .story-modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      max-width: 460px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+      margin: auto;
+    }
+
+    .story-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .theme-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .theme-pill {
+      min-height: 42px;
+      background: var(--bg-sub);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .theme-pill.active {
+      background: var(--red-soft);
+      border-color: var(--red-bright);
+      color: #fff;
+    }
+
+    .story-preview-frame {
+      background: #060608;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .story-preview-img {
+      width: 100%;
+      max-height: 55vh;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .story-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 420px) {
+      .story-actions {
+        grid-template-columns: 1.15fr 1fr;
+      }
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 16px;
+      left: 16px;
+      max-width: 420px;
+      margin-left: auto;
+      z-index: 90;
+      background: #065f46;
+      border: 1px solid var(--green);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      transform: translateY(140%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- En-tête collant -->
+  <header class="sticky-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-logo">CFV</div>
+        <div style="min-width: 0;">
+          <div class="brand-title-row">
+            <h1 class="brand-title">CROSSFIT VALENTON</h1>
+            <span class="brand-tag">HOW FIT ARE YOU ?</span>
+          </div>
+          <div class="brand-sub">Semaine Test • 5 Épreuves • Barème Officiel Rx (100 pts)</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="header-score">
+          <div class="header-score-label">Score Global</div>
+          <div class="header-score-val tabular">
+            <span class="accent" id="header-total-pts">0</span>
+            <span class="denom">/ 100</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-story btn-sm" onclick="openStoryModal()" title="Générer ma Story Instagram">
+          📸 Story IG
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-stack">
+
+    <!-- =====================================================================
+         1. TABLEAU DE BORD GLOBAL & PROFIL RADAR 5 AXES
+         ===================================================================== -->
+    <section class="card" aria-label="Tableau de bord global">
+      <div class="card-top-accent"></div>
+
+      <!-- Personnalisation Prénom / @pseudo Instagram -->
+      <div class="athlete-bar">
+        <label for="athlete-name">👤 Ton prénom ou @pseudo Instagram</label>
+        <input
+          type="text"
+          id="athlete-name"
+          class="athlete-input"
+          maxlength="32"
+          autocomplete="off"
+          placeholder="Ex : @thomas_cfv ou Thomas"
+          oninput="onAthleteInput()"
+        />
+      </div>
+
+      <div class="dash-grid">
+        <!-- Colonne gauche : Score, niveau, progression & actions -->
+        <div>
+          <div class="dash-head">
+            <div>
+              <div class="dash-eyebrow">Bilan Officiel • 5 Tests (Greg Glassman 2003)</div>
+              <div class="dash-big-score tabular">
+                <span class="dash-big-num" id="dash-total-pts">0</span>
+                <span class="dash-big-denom">/ 100 PTS</span>
+              </div>
+            </div>
+            <div class="rank-box">
+              <div class="rank-box-label">Niveau Atteint</div>
+              <div class="rank-box-val" id="dash-rank-label" style="color: var(--text-muted);">En découverte</div>
+            </div>
+          </div>
+
+          <div class="prog-meta tabular">
+            <span>Progression sur 100 points</span>
+            <span id="dash-prog-pct">0%</span>
+          </div>
+          <div class="prog-track">
+            <div class="prog-fill" id="dash-prog-bar" style="width: 0%;"></div>
+            <div class="prog-segments">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="rank-scale">
+            <div>&lt;20 Découv.</div>
+            <div>20+ Base</div>
+            <div>40+ Inter.</div>
+            <div>60+ Avancé</div>
+            <div>80+ Rx / 96+ Élite</div>
+          </div>
+
+          <!-- Pilules rapides des 5 tests -->
+          <div class="pills-row tabular">
+            <div class="test-pill">
+              <div class="test-pill-lbl">Test 1</div>
+              <div class="test-pill-val" id="pill-t1">0 <small>pts</small></div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-lbl">Test 2</div>
+              <div class="test-pill-val" id="pill-t2">0 <small>pts</small></div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-lbl">Test 3</div>
+              <div class="test-pill-val" id="pill-t3">0 <small>pts</small></div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-lbl">Test 4</div>
+              <div class="test-pill-val" id="pill-t4">0 <small>pts</small></div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-lbl">Test 5</div>
+              <div class="test-pill-val" id="pill-t5">0 <small>pts</small></div>
+            </div>
+          </div>
+
+          <!-- Actions principales -->
+          <div class="dash-buttons">
+            <button type="button" class="btn btn-story" onclick="openStoryModal()">
+              📸 Générer ma Story Instagram
+            </button>
+            <button type="button" class="btn btn-sm" onclick="openResetModal()">
+              ↺ Réinitialiser
+            </button>
+          </div>
+        </div>
+
+        <!-- Colonne droite : Graphique Radar SVG à 5 axes -->
+        <div class="radar-box">
+          <div class="radar-title">Profil Athlétique (Radar 5 Axes)</div>
+          <svg id="radar-svg" viewBox="0 0 360 280" style="width: 100%; max-width: 340px; height: auto; user-select: none;">
+            <g id="radar-grid"></g>
+            <polygon
+              id="radar-poly"
+              points="180,145 180,145 180,145 180,145 180,145"
+              fill="rgba(225, 29, 36, 0.30)"
+              stroke="#f43f46"
+              stroke-width="2.6"
+              stroke-linejoin="round"
+            />
+            <g id="radar-dots"></g>
+            <text x="180" y="20" text-anchor="middle" fill="#e5e7eb" font-size="10.5" font-weight="800">FORCE HAUT (T1)</text>
+            <text x="308" y="104" text-anchor="middle" fill="#e5e7eb" font-size="10.5" font-weight="800">HALTÉRO-CARDIO (T2)</text>
+            <text x="266" y="264" text-anchor="middle" fill="#e5e7eb" font-size="10.5" font-weight="800">GYM-ENDURANCE (T3)</text>
+            <text x="94" y="264" text-anchor="middle" fill="#e5e7eb" font-size="10.5" font-weight="800">FORCE TOTALE (T4)</text>
+            <text x="52" y="104" text-anchor="middle" fill="#e5e7eb" font-size="10.5" font-weight="800">METCON PUR (T5)</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         2. CARTES DES 5 TESTS (SAISIE HYBRIDE CLAVIER + BOUTONS − / +)
+         ===================================================================== -->
+    <section aria-label="Saisie des 5 tests">
+      <div class="section-heading">
+        <h2>Saisie des Performances (5 Tests)</h2>
+        <span class="kbd-badge">⌨️ Clavier direct ou boutons − / + (appui long rapide)</span>
+      </div>
+
+      <div class="tests-grid">
+
+        <!-- ==================== TEST 1 ==================== -->
+        <article class="test-card">
+          <div>
+            <div class="test-card-head">
+              <div>
+                <div class="test-badge-row">
+                  <span class="test-badge-num">TEST 1</span>
+                  <span class="test-focus-tag">Force absolue et relative du haut du corps</span>
+                </div>
+                <h3 class="test-title">Développé Couché + Tractions</h3>
+                <p class="test-rule">Monte jusqu'à ton 1RM au développé couché, puis enchaîne un max de tractions amplitude complète dans les 30 s qui suivent.</p>
+              </div>
+              <div class="pts-pill tabular" id="badge-t1">
+                <div class="pts-pill-val">0</div>
+                <div class="pts-pill-lbl">PTS</div>
+              </div>
+            </div>
+
+            <div class="inputs-grid two-cols">
+              <!-- Champ hybride 1RM Couché -->
+              <div class="hybrid-field">
+                <div class="hybrid-label-row">
+                  <label class="hybrid-label" for="t1-w">Charge 1RM</label>
+                  <span class="hybrid-hint">Clavier ou −/+</span>
+                </div>
+                <div class="hybrid-control">
+                  <button type="button" class="step-btn" data-target="t1-w" data-dir="-1" aria-label="Diminuer la charge 1RM développé couché">−</button>
+                  <div class="hybrid-input-wrap" onclick="focusInput('t1-w')">
+                    <input
+                      type="text"
+                      id="t1-w"
+                      class="hybrid-input tabular"
+                      inputmode="decimal"
+                      autocomplete="off"
+                      placeholder="0"
+                      data-mode="decimal"
+                      data-min="0"
+                      data-max="400"
+                      data-step="1"
+                    />
+                    <span class="hybrid-unit">kg</span>
+                  </div>
+                  <button type="button" class="step-btn" data-target="t1-w" data-dir="1" aria-label="Augmenter la charge 1RM développé couché">+</button>
+                </div>
+              </div>
+
+              <!-- Champ hybride Tractions -->
+              <div class="hybrid-field">
+                <div class="hybrid-label-row">
+                  <label class="hybrid-label" for="t1-r">Tractions (30 s)</label>
+                  <span class="hybrid-hint">Max en 30 s</span>
+                </div>
+                <div class="hybrid-control">
+                  <button type="button" class="step-btn" data-target="t1-r" data-dir="-1" aria-label="Diminuer le nombre de tractions">−</button>
+                  <div class="hybrid-input-wrap" onclick="focusInput('t1-r')">
+                    <input
+                      type="text"
+                      id="t1-r"
+                      class="hybrid-input tabular"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      placeholder="0"
+                      data-mode="int"
+                      data-min="0"
+                      data-max="120"
+                      data-step="1"
+                    />
+                    <span class="hybrid-unit">reps</span>
+                  </div>
+                  <button type="button" class="step-btn" data-target="t1-r" data-dir="1" aria-label="Augmenter le nombre de tractions">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="test-footer">
+            <div class="score-line tabular">
+              <span class="score-line-lbl">Score (Charge × Tractions) :</span>
+              <span class="score-line-val" id="score-t1">0 <small>pts bruts</small></span>
+            </div>
+            <div class="mini-track"><div class="mini-fill" id="bar-t1" style="width: 0%;"></div></div>
+            <div class="gap-tip" id="tip-t1">Tape ta charge 1RM et tes tractions pour calculer ton score.</div>
+            <div class="tiers-strip tabular" id="tiers-t1"></div>
+          </div>
+        </article>
+
+        <!-- ==================== TEST 2 ==================== -->
+        <article class="test-card">
+          <div>
+            <div class="test-card-head">
+              <div>
+                <div class="test-badge-row">
+                  <span class="test-badge-num">TEST 2</span>
+                  <span class="test-focus-tag">Force globale et énorme demande cardio</span>
+                </div>
+                <h3 class="test-title">15 Épaulés-Jetés</h3>
+                <p class="test-rule">15 répétitions sans limite de temps : touch &amp; go en bas sans jamais poser la barre au sol (repos autorisé en hang, rack ou bras tendus).</p>
+              </div>
+              <div class="pts-pill tabular" id="badge-t2">
+                <div class="pts-pill-val">0</div>
+                <div class="pts-pill-lbl">PTS</div>
+              </div>
+            </div>
+
+            <div class="inputs-grid">
+              <!-- Champ hybride Charge 15 C&J -->
+              <div class="hybrid-field">
+                <div class="hybrid-label-row">
+                  <label class="hybrid-label" for="t2-w">Charge soulevée sur les 15 répétitions</label>
+                  <span class="hybrid-hint">Ex : 62 ou 72,5</span>
+                </div>
+                <div class="hybrid-control">
+                  <button type="button" class="step-btn" data-target="t2-w" data-dir="-1" aria-label="Diminuer la charge épaulé-jeté">−</button>
+                  <div class="hybrid-input-wrap" onclick="focusInput('t2-w')">
+                    <input
+                      type="text"
+                      id="t2-w"
+                      class="hybrid-input tabular"
+                      inputmode="decimal"
+                      autocomplete="off"
+                      placeholder="0"
+                      data-mode="decimal"
+                      data-min="0"
+                      data-max="260"
+                      data-step="1"
+                    />
+                    <span class="hybrid-unit">kg</span>
+                  </div>
+                  <button type="button" class="step-btn" data-target="t2-w" data-dir="1" aria-label="Augmenter la charge épaulé-jeté">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="test-footer">
+            <div class="score-line tabular">
+              <span class="score-line-lbl">Charge validée :</span>
+              <span class="score-line-val" id="score-t2">0 <small>kg</small></span>
+            </div>
+            <div class="mini-track"><div class="mini-fill" id="bar-t2" style="width: 0%;"></div></div>
+            <div class="gap-tip" id="tip-t2">Saisis la charge validée sur tes 15 épaulés-jetés unbroken.</div>
+            <div class="tiers-strip tabular" id="tiers-t2"></div>
+          </div>
+        </article>
+
+        <!-- ==================== TEST 3 ==================== -->
+        <article class="test-card">
+          <div>
+            <div class="test-card-head">
+              <div>
+                <div class="test-badge-row">
+                  <span class="test-badge-num">TEST 3</span>
+                  <span class="test-focus-tag">Hanches, cardio et haut du corps</span>
+                </div>
+                <h3 class="test-title">Tabata Squat + Muscle-Ups</h3>
+                <p class="test-rule">8 rounds de Tabata Squat (20 s effort / 10 s repos), 10 s de repos en plus, puis 4 minutes pour un max de muscle-ups.</p>
+              </div>
+              <div class="pts-pill tabular" id="badge-t3">
+                <div class="pts-pill-val">0</div>
+                <div class="pts-pill-lbl">PTS</div>
+              </div>
+            </div>
+
+            <div class="inputs-grid two-cols">
+              <!-- Champ hybride Plus petit round Squats -->
+              <div class="hybrid-field">
+                <div class="hybrid-label-row">
+                  <label class="hybrid-label" for="t3-s">Plus petit round squats</label>
+                  <span class="hybrid-hint">Sur 20 s</span>
+                </div>
+                <div class="hybrid-control">
+                  <button type="button" class="step-btn" data-target="t3-s" data-dir="-1" aria-label="Diminuer le plus petit round de squats">−</button>
+                  <div class="hybrid-input-wrap" onclick="focusInput('t3-s')">
+                    <input
+                      type="text"
+                      id="t3-s"
+                      class="hybrid-input tabular"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      placeholder="0"
+                      data-mode="int"
+                      data-min="0"
+                      data-max="60"
+                      data-step="1"
+                    />
+                    <span class="hybrid-unit">reps</span>
+                  </div>
+                  <button type="button" class="step-btn" data-target="t3-s" data-dir="1" aria-label="Augmenter le plus petit round de squats">+</button>
+                </div>
+              </div>
+
+              <!-- Champ hybride Muscle-Ups -->
+              <div class="hybrid-field">
+                <div class="hybrid-label-row">
+                  <label class="hybrid-label" for="t3-m">Muscle-Ups (4 min)</label>
+                  <span class="hybrid-hint">Total 4 min</span>
+                </div>
+                <div class="hybrid-control">
+                  <button type="button" class="step-btn" data-target="t3-m" data-dir="-1" aria-label="Diminuer le nombre de muscle-ups">−</button>
+                  <div class="hybrid-input-wrap" onclick="focusInput('t3-m')">
+                    <input
+                      type="text"
+                      id="t3-m"
+                      class="hybrid-input tabular"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      placeholder="0"
+                      data-mode="int"
+                      data-min="0"
+                      data-max="150"
+                      data-step="1"
+                    />
+                    <span class="hybrid-unit">reps</span>
+                  </div>
+                  <button type="button" class="step-btn" data-target="t3-m" data-dir="1" aria-label="Augmenter le nombre de muscle-ups">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="test-footer">
+            <div class="score-line tabular">
+              <span class="score-line-lbl">Score (Min Squat × MU) :</span>
+              <span class="score-line-val" id="score-t3">0 <small>pts bruts</small></span>
+            </div>
+            <div class="mini-track"><div class="mini-fill" id="bar-t3" style="width: 0%;"></div></div>
+            <div class="gap-tip" id="tip-t3">Saisis ton plus petit round de squats et ton total de muscle-ups.</div>
+            <div class="tiers-strip tabular" id="tiers-t3"></div>
+          </div>
+        </article>
+
+        <!-- ==================== TEST 4 ==================== -->
+        <article class="test-card">
+          <div>
+            <div class="test-card-head">
+              <div>
+                <div class="test-badge-row">
+                  <span class="test-badge-num">TEST 4</span>
+                  <span class="test-focus-tag">Force totale : haut et bas du corps</span>
+                </div>
+                <h3 class="test-title">Soulevé de Terre + HSPU</h3>
+                <p class="test-rule">Monte jusqu'à ton 1RM au soulevé de terre, puis max Handstand Push-Ups dans les 30 s qui suivent (oreilles sous les mains sur parallettes, mur autorisé).</p>
+              </div>
+              <div class="pts-pill tabular" id="badge-t4">
+                <div class="pts-pill-val">0</div>
+                <div class="pts-pill-lbl">PTS</div>
+              </div>
+            </div>
+
+            <div class="inputs-grid two-cols">
+              <!-- Champ hybride 1RM Deadlift -->
+              <div class="hybrid-field">
+                <div class="hybrid-label-row">
+                  <label class="hybrid-label" for="t4-w">Charge 1RM</label>
+                  <span class="hybrid-hint">Clavier ou −/+</span>
+                </div>
+                <div class="hybrid-control">
+                  <button type="button" class="step-btn" data-target="t4-w" data-dir="-1" aria-label="Diminuer la charge 1RM soulevé de terre">−</button>
+                  <div class="hybrid-input-wrap" onclick="focusInput('t4-w')">
+                    <input
+                      type="text"
+                      id="t4-w"
+                      class="hybrid-input tabular"
+                      inputmode="decimal"
+                      autocomplete="off"
+                      placeholder="0"
+                      data-mode="decimal"
+                      data-min="0"
+                      data-max="500"
+                      data-step="1"
+                    />
+                    <span class="hybrid-unit">kg</span>
+                  </div>
+                  <button type="button" class="step-btn" data-target="t4-w" data-dir="1" aria-label="Augmenter la charge 1RM soulevé de terre">+</button>
+                </div>
+              </div>
+
+              <!-- Champ hybride HSPU -->
+              <div class="hybrid-field">
+                <div class="hybrid-label-row">
+                  <label class="hybrid-label" for="t4-h">HSPU (30 s)</label>
+                  <span class="hybrid-hint">Max en 30 s</span>
+                </div>
+                <div class="hybrid-control">
+                  <button type="button" class="step-btn" data-target="t4-h" data-dir="-1" aria-label="Diminuer le nombre de HSPU">−</button>
+                  <div class="hybrid-input-wrap" onclick="focusInput('t4-h')">
+                    <input
+                      type="text"
+                      id="t4-h"
+                      class="hybrid-input tabular"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      placeholder="0"
+                      data-mode="int"
+                      data-min="0"
+                      data-max="100"
+                      data-step="1"
+                    />
+                    <span class="hybrid-unit">reps</span>
+                  </div>
+                  <button type="button" class="step-btn" data-target="t4-h" data-dir="1" aria-label="Augmenter le nombre de HSPU">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="test-footer">
+            <div class="score-line tabular">
+              <span class="score-line-lbl">Score (Charge × HSPU) :</span>
+              <span class="score-line-val" id="score-t4">0 <small>pts bruts</small></span>
+            </div>
+            <div class="mini-track"><div class="mini-fill" id="bar-t4" style="width: 0%;"></div></div>
+            <div class="gap-tip" id="tip-t4">Tape ton 1RM soulevé de terre et tes HSPU réalisés en 30 s.</div>
+            <div class="tiers-strip tabular" id="tiers-t4"></div>
+          </div>
+        </article>
+
+        <!-- ==================== TEST 5 (Pleine largeur) ==================== -->
+        <article class="test-card test-card-wide">
+          <div>
+            <div class="test-card-head">
+              <div>
+                <div class="test-badge-row">
+                  <span class="test-badge-num">TEST 5</span>
+                  <span class="test-focus-tag">Capacité globale : du CrossFit pur</span>
+                </div>
+                <h3 class="test-title">800 m + Thrusters (34 kg) + Tractions en L</h3>
+                <p class="test-rule">Pour le temps : 800 m de course, 21 thrusters à 34 kg (squat complet), 21 tractions en L (jambes tendues devant toi). Laisse à 0 si non renseigné.</p>
+              </div>
+              <div class="pts-pill tabular" id="badge-t5">
+                <div class="pts-pill-val">0</div>
+                <div class="pts-pill-lbl">PTS</div>
+              </div>
+            </div>
+
+            <div class="inputs-grid two-cols">
+              <!-- Champ hybride Minutes -->
+              <div class="hybrid-field">
+                <div class="hybrid-label-row">
+                  <label class="hybrid-label" for="t5-min">Minutes</label>
+                  <span class="hybrid-hint">Chrono For Time</span>
+                </div>
+                <div class="hybrid-control">
+                  <button type="button" class="step-btn" data-target="t5-min" data-dir="-1" aria-label="Diminuer les minutes">−</button>
+                  <div class="hybrid-input-wrap" onclick="focusInput('t5-min')">
+                    <input
+                      type="text"
+                      id="t5-min"
+                      class="hybrid-input tabular"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      placeholder="0"
+                      data-mode="int"
+                      data-min="0"
+                      data-max="59"
+                      data-step="1"
+                    />
+                    <span class="hybrid-unit">min</span>
+                  </div>
+                  <button type="button" class="step-btn" data-target="t5-min" data-dir="1" aria-label="Augmenter les minutes">+</button>
+                </div>
+              </div>
+
+              <!-- Champ hybride Secondes -->
+              <div class="hybrid-field">
+                <div class="hybrid-label-row">
+                  <label class="hybrid-label" for="t5-sec">Secondes</label>
+                  <span class="hybrid-hint">0 à 59 sec</span>
+                </div>
+                <div class="hybrid-control">
+                  <button type="button" class="step-btn" data-target="t5-sec" data-dir="-1" data-time-sec="true" aria-label="Diminuer les secondes">−</button>
+                  <div class="hybrid-input-wrap" onclick="focusInput('t5-sec')">
+                    <input
+                      type="text"
+                      id="t5-sec"
+                      class="hybrid-input tabular"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      placeholder="00"
+                      data-mode="sec"
+                      data-min="0"
+                      data-max="59"
+                      data-step="1"
+                    />
+                    <span class="hybrid-unit">sec</span>
+                  </div>
+                  <button type="button" class="step-btn" data-target="t5-sec" data-dir="1" data-time-sec="true" aria-label="Augmenter les secondes">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="test-footer">
+            <div class="score-line tabular">
+              <span class="score-line-lbl">Temps officiel :</span>
+              <span class="score-line-val" id="score-t5">Non renseigné</span>
+            </div>
+            <div class="mini-track"><div class="mini-fill" id="bar-t5" style="width: 0%;"></div></div>
+            <div class="gap-tip" id="tip-t5">Non renseigné (0 pt). Saisis tes minutes et secondes pour évaluer ton palier.</div>
+            <div class="tiers-strip tabular" id="tiers-t5"></div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. SIMULATEUR D'OBJECTIFS EN 30 S SELON LE 1RM (HYBRIDE LUI AUSSI)
+         ===================================================================== -->
+    <section class="card" aria-label="Simulateur d'objectifs selon tes 1RM">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+        <div>
+          <span style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: var(--red-bright);">Stratégie 30 Secondes</span>
+          <h2 class="font-display" style="font-size: 25px; font-weight: 900; text-transform: uppercase; margin-top: 2px;">
+            Simulateur de Répétitions Cibles selon ton 1RM
+          </h2>
+          <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;">
+            Tape directement ton 1RM (ou utilise − / +) pour voir combien de répétitions il te faut en 30 s sur chaque palier.
+          </p>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="syncSimulatorsFromTests()">
+          ↺ Reprendre mes 1RM des Tests 1 &amp; 4
+        </button>
+      </div>
+
+      <div class="sim-grid">
+        <!-- Simulateur Test 1 -->
+        <div class="sim-panel">
+          <div class="hybrid-field" style="background: var(--bg-card);">
+            <div class="hybrid-label-row">
+              <label class="hybrid-label" for="sim-bench">Test 1 • Ton 1RM Développé Couché</label>
+              <span class="hybrid-hint">Tractions à valider en 30 s</span>
+            </div>
+            <div class="hybrid-control">
+              <button type="button" class="step-btn" data-target="sim-bench" data-dir="-1" aria-label="Diminuer le 1RM simulé au développé couché">−</button>
+              <div class="hybrid-input-wrap" onclick="focusInput('sim-bench')">
+                <input
+                  type="text"
+                  id="sim-bench"
+                  class="hybrid-input tabular"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  value="110"
+                  data-mode="decimal"
+                  data-min="10"
+                  data-max="350"
+                  data-step="1"
+                />
+                <span class="hybrid-unit">kg</span>
+              </div>
+              <button type="button" class="step-btn" data-target="sim-bench" data-dir="1" aria-label="Augmenter le 1RM simulé au développé couché">+</button>
+            </div>
+          </div>
+          <div class="sim-cells tabular" id="sim-bench-grid"></div>
+        </div>
+
+        <!-- Simulateur Test 4 -->
+        <div class="sim-panel">
+          <div class="hybrid-field" style="background: var(--bg-card);">
+            <div class="hybrid-label-row">
+              <label class="hybrid-label" for="sim-dl">Test 4 • Ton 1RM Soulevé de Terre</label>
+              <span class="hybrid-hint">HSPU à valider en 30 s</span>
+            </div>
+            <div class="hybrid-control">
+              <button type="button" class="step-btn" data-target="sim-dl" data-dir="-1" aria-label="Diminuer le 1RM simulé au soulevé de terre">−</button>
+              <div class="hybrid-input-wrap" onclick="focusInput('sim-dl')">
+                <input
+                  type="text"
+                  id="sim-dl"
+                  class="hybrid-input tabular"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  value="160"
+                  data-mode="decimal"
+                  data-min="20"
+                  data-max="450"
+                  data-step="1"
+                />
+                <span class="hybrid-unit">kg</span>
+              </div>
+              <button type="button" class="step-btn" data-target="sim-dl" data-dir="1" aria-label="Augmenter le 1RM simulé au soulevé de terre">+</button>
+            </div>
+          </div>
+          <div class="sim-cells tabular" id="sim-dl-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. TABLEAU DU BARÈME OFFICIEL CROSSFIT VALENTON
+         ===================================================================== -->
+    <section class="card" aria-label="Barème officiel">
+      <h2 class="font-display" style="font-size: 24px; font-weight: 900; text-transform: uppercase;">
+        Le Barème Officiel — <span style="color: var(--red-bright);">CrossFit Valenton</span>
+      </h2>
+      <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 3px;">
+        Chaque test rapporte de 4 à 20 points. Score minimum à atteindre pour chaque palier (Test 5 : temps maximum).
+      </p>
+
+      <div class="table-wrap tabular">
+        <table>
+          <thead>
+            <tr>
+              <th>Points</th>
+              <th>4 PTS</th>
+              <th>8 PTS</th>
+              <th>12 PTS</th>
+              <th>16 PTS</th>
+              <th class="th-elite">20 PTS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div style="font-weight: 800;">TEST 1 • Couché × Tractions</div>
+                <div style="font-size: 11px; font-weight: 500; color: var(--text-muted);">1RM (kg) × max tractions en 30 s</div>
+              </td>
+              <td>2 720</td>
+              <td>3 675</td>
+              <td>4 770</td>
+              <td>5 950</td>
+              <td class="td-elite">7 240</td>
+            </tr>
+            <tr>
+              <td>
+                <div style="font-weight: 800;">TEST 2 • Épaulé-jeté (kg)</div>
+                <div style="font-size: 11px; font-weight: 500; color: var(--text-muted);">15 reps touch &amp; go sans poser</div>
+              </td>
+              <td>52 kg</td>
+              <td>62 kg</td>
+              <td>73 kg</td>
+              <td>86 kg</td>
+              <td class="td-elite">102 kg</td>
+            </tr>
+            <tr>
+              <td>
+                <div style="font-weight: 800;">TEST 3 • Tabata × Muscle-ups</div>
+                <div style="font-size: 11px; font-weight: 500; color: var(--text-muted);">Plus petit round × MU en 4 min</div>
+              </td>
+              <td>180</td>
+              <td>285</td>
+              <td>400</td>
+              <td>525</td>
+              <td class="td-elite">660</td>
+            </tr>
+            <tr>
+              <td>
+                <div style="font-weight: 800;">TEST 4 • Soulevé × HSPU</div>
+                <div style="font-size: 11px; font-weight: 500; color: var(--text-muted);">1RM (kg) × max HSPU en 30 s</div>
+              </td>
+              <td>1 590</td>
+              <td>2 172</td>
+              <td>3 060</td>
+              <td>4 540</td>
+              <td class="td-elite">6 800</td>
+            </tr>
+            <tr>
+              <td>
+                <div style="font-weight: 800;">TEST 5 • Temps max</div>
+                <div style="font-size: 11px; font-weight: 500; color: var(--text-muted);">800m + 21 thrusters (34kg) + 21 L-PU</div>
+              </td>
+              <td>6:00</td>
+              <td>5:30</td>
+              <td>5:00</td>
+              <td>4:30</td>
+              <td class="td-elite">&lt; 4:00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       MODALE D'EXPORT STORY INSTAGRAM HD (1080 × 1920 PX)
+       ========================================================================= -->
+  <div id="story-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="story-modal-title" onclick="handleBackdropClick(event, 'story-modal')">
+    <div class="story-modal-card">
+      <div class="story-modal-head">
+        <div>
+          <h3 id="story-modal-title" class="font-display" style="font-size: 22px; font-weight: 900; text-transform: uppercase;">
+            📸 Ta Story Instagram (1080×1920)
+          </h3>
+          <p style="font-size: 11.5px; color: var(--text-muted);">Format 9:16 haute définition prêt à poster</p>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="closeStoryModal()">✕ Fermer</button>
+      </div>
+
+      <!-- Sélecteur de thème -->
+      <div class="theme-pills" role="group" aria-label="Thème de la Story">
+        <button type="button" class="theme-pill active" id="theme-btn-carbon" onclick="setStoryTheme('carbon')">
+          🖤 Dark Carbone
+        </button>
+        <button type="button" class="theme-pill" id="theme-btn-red" onclick="setStoryTheme('red')">
+          🔥 Édition Rouge
+        </button>
+      </div>
+
+      <!-- Aperçu de l'image générée -->
+      <div class="story-preview-frame">
+        <img id="story-preview-img" class="story-preview-img" alt="Aperçu Story Instagram CrossFit Valenton" />
+      </div>
+
+      <!-- Boutons Partage natif + Téléchargement PNG -->
+      <div class="story-actions">
+        <button type="button" class="btn btn-story" onclick="shareStoryImage()">
+          📲 Partager en Story
+        </button>
+        <button type="button" class="btn btn-green" onclick="downloadStoryImage()">
+          ⬇️ Télécharger PNG
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale légère de réinitialisation -->
+  <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" onclick="handleBackdropClick(event, 'reset-modal')">
+    <div class="modal-card">
+      <h3 class="font-display" style="font-size: 23px; font-weight: 900; text-transform: uppercase; color: var(--red-bright);">
+        Réinitialiser tes scores ?
+      </h3>
+      <p style="font-size: 13.5px; color: var(--text-muted); margin-top: 8px;">
+        Toutes les charges, répétitions et chronos des 5 tests seront remis à zéro.
+      </p>
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px;">
+        <button type="button" class="btn btn-sm" onclick="closeResetModal()">Annuler</button>
+        <button type="button" class="btn btn-story btn-sm" onclick="confirmReset()">Oui, effacer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Canvas HD hors-écran 1080 × 1920 px -->
+  <canvas id="story-canvas" width="1080" height="1920" style="display: none;"></canvas>
+
+  <script>
+    // =========================================================================
+    // 1. BARÈME OFFICIEL CROSSFIT VALENTON (5 TESTS, PALIERS 4..20 PTS)
+    // =========================================================================
+    const TIER_POINTS = [4, 8, 12, 16, 20];
+    const THRESHOLDS = {
+      t1: [2720, 3675, 4770, 5950, 7240],
+      t2: [52, 62, 73, 86, 102],
+      t3: [180, 285, 400, 525, 660],
+      t4: [1590, 2172, 3060, 4540, 6800],
+      // Test 5 : 4pts <= 360s, 8pts <= 330s, 12pts <= 300s, 16pts <= 270s, 20pts < 240s
+      t5: [360, 330, 300, 270, 240]
+    };
+
+    const ALL_HYBRID_IDS = [
+      't1-w', 't1-r',
+      't2-w',
+      't3-s', 't3-m',
+      't4-w', 't4-h',
+      't5-min', 't5-sec',
+      'sim-bench', 'sim-dl'
+    ];
+
+    const STORAGE_KEY = 'cfv_howfit_hybrid_v2';
+    let currentState = {};
+    let currentStoryTheme = 'carbon';
+    let lastStoryBlob = null;
+    let lastStoryDataUrl = '';
+
+    // =========================================================================
+    // 2. MOTEUR DE SAISIE HYBRIDE (CLAVIER FLUIDE + BOUTONS − / + AVEC LONG-PRESS)
+    // =========================================================================
+    /**
+     * Analyse souple d'une chaîne numérique (accepte virgule française "72,5" et point "72.5").
+     * Retourne 0 si le champ est vide ou en cours d'effacement, sans jamais modifier input.value !
+     */
+    function parseFlexibleNumber(raw, isDecimal) {
+      if (raw === null || raw === undefined) return 0;
+      const cleaned = String(raw).trim().replace(',', '.').replace(/[^0-9.]/g, '');
+      if (!cleaned || cleaned === '.') return 0;
+      const num = isDecimal ? parseFloat(cleaned) : parseInt(cleaned, 10);
+      if (isNaN(num) || !isFinite(num) || num < 0) return 0;
+      return num;
+    }
+
+    function formatDisplayNumber(num, mode) {
+      if (!num || num <= 0) return '';
+      if (mode === 'sec') {
+        const clamped = Math.min(59, Math.max(0, Math.floor(num)));
+        return clamped < 10 ? `0${clamped}` : String(clamped);
+      }
+      if (mode === 'int') {
+        return String(Math.round(num));
+      }
+      // Mode décimal : affiche jusqu'à 2 décimales utiles sans zéros superflus, avec virgule propre ou point
+      const rounded = Math.round(num * 100) / 100;
+      return String(rounded).replace('.', ',');
+    }
+
+    function formatKgText(num) {
+      const rounded = Math.round(num * 100) / 100;
+      return String(rounded).replace('.', ',');
+    }
+
+    function formatIntSpace(n) {
+      return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+
+    function secondsToMMSS(sec) {
+      if (!sec || sec <= 0) return '--:--';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function focusInput(id) {
+      const el = document.getElementById(id);
+      if (el && document.activeElement !== el) {
+        el.focus();
+      }
+    }
+
+    /**
+     * Nettoyage doux uniquement lors du `blur` (perte de focus) ou touche `Entrée`.
+     */
+    function sanitizeFieldOnBlur(input) {
+      const mode = input.dataset.mode || 'int';
+      const min = parseFloat(input.dataset.min) || 0;
+      const max = parseFloat(input.dataset.max) || 9999;
+      const raw = input.value.trim();
+
+      // Pour le simulateur 1RM, garder une valeur minimale cohérente si vidé
+      const isSim = input.id === 'sim-bench' || input.id === 'sim-dl';
+
+      if (raw === '') {
+        if (isSim) {
+          input.value = input.id === 'sim-bench' ? '110' : '160';
+        } else {
+          input.value = '';
+        }
+        return;
+      }
+
+      // Cas particulier Test 5 secondes : si l'utilisateur a tapé 0 dans secondes mais que minutes > 0, afficher "00"
+      let val = parseFlexibleNumber(raw, mode === 'decimal');
+      if (val > max) val = max;
+      if (val < min) val = isSim ? min : 0;
+
+      if (mode === 'sec') {
+        const minVal = parseFlexibleNumber(document.getElementById('t5-min').value, false);
+        const secClamped = Math.min(59, Math.max(0, Math.floor(val)));
+        if (secClamped === 0 && minVal === 0) {
+          input.value = '';
+        } else {
+          input.value = secClamped < 10 ? `0${secClamped}` : String(secClamped);
+        }
+      } else if (val === 0 && !isSim) {
+        input.value = '';
+      } else {
+        input.value = formatDisplayNumber(val, mode);
+      }
+    }
+
+    /**
+     * Incrémentation / décrémentation intelligente via les boutons − et +
+     * - Pas de 1 kg par défaut pour atteindre tous les seuils officiels (52, 62, 73, 86, 102, 136, 147, 159, 181),
+     *   ou pas de 0,5 kg si une décimale (,5) est déjà présente dans le champ !
+     * - Gestion fluide du passage de retenue sur les secondes du Test 5 (00 <-> 59).
+     */
+    function applyStepToField(targetId, direction, isTimeSec = false) {
+      if (isTimeSec) {
+        const minEl = document.getElementById('t5-min');
+        const secEl = document.getElementById('t5-sec');
+        const m = parseFlexibleNumber(minEl.value, false);
+        const s = parseFlexibleNumber(secEl.value, false);
+        let total = m * 60 + s + direction;
+        if (total <= 0) {
+          minEl.value = '';
+          secEl.value = '';
+        } else {
+          if (total > 3599) total = 3599;
+          const newM = Math.floor(total / 60);
+          const newS = total % 60;
+          minEl.value = String(newM);
+          secEl.value = newS < 10 ? `0${newS}` : String(newS);
+        }
+        recalculateAll();
+        return;
+      }
+
+      const input = document.getElementById(targetId);
+      if (!input) return;
+
+      const mode = input.dataset.mode || 'int';
+      const min = parseFloat(input.dataset.min) || 0;
+      const max = parseFloat(input.dataset.max) || 9999;
+      const isSim = targetId === 'sim-bench' || targetId === 'sim-dl';
+
+      const current = parseFlexibleNumber(input.value, mode === 'decimal');
+      // Si l'athlète a saisi une charge en demi-kilo (ex: 72,5), le pas passe à 0,5 kg, sinon 1 kg
+      const hasHalfKg = mode === 'decimal' && Math.abs((current * 2) % 2) === 1;
+      const step = hasHalfKg ? 0.5 : (parseFloat(input.dataset.step) || 1);
+
+      let next = Math.round((current + direction * step) * 100) / 100;
+      if (next > max) next = max;
+      if (next < min) next = isSim ? min : 0;
+
+      if (targetId === 't5-min') {
+        const secEl = document.getElementById('t5-sec');
+        const curSec = parseFlexibleNumber(secEl.value, false);
+        if (next <= 0 && curSec === 0) {
+          input.value = '';
+          secEl.value = '';
+        } else {
+          input.value = String(Math.floor(next));
+          if (secEl.value.trim() === '') secEl.value = '00';
+        }
+      } else if (next <= 0 && !isSim) {
+        input.value = '';
+      } else {
+        input.value = formatDisplayNumber(next, mode);
+      }
+
+      if (isSim) {
+        updateSimulators();
+        saveSessionState();
+      } else {
+        recalculateAll();
+      }
+    }
+
+    /**
+     * Configuration des événements clavier (sans blocage) + Long-press accéléré sur tous les boutons − / +
+     */
+    function initHybridInputsAndSteppers() {
+      ALL_HYBRID_IDS.forEach((id) => {
+        const input = document.getElementById(id);
+        if (!input) return;
+
+        // Sélection automatique au focus/tap pour remplacer la valeur d'un seul geste
+        input.addEventListener('focus', () => {
+          setTimeout(() => {
+            try { input.select(); } catch (e) {}
+          }, 0);
+        });
+
+        // Calcul en temps réel SANS JAMAIS réécrire input.value pendant la frappe !
+        input.addEventListener('input', () => {
+          if (id === 'sim-bench' || id === 'sim-dl') {
+            updateSimulators();
+            saveSessionState();
+          } else {
+            recalculateAll();
+          }
+        });
+
+        // Validation propre à la touche Entrée (ferme aussi le clavier mobile)
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            input.blur();
+          }
+        });
+
+        // Nettoyage et formatage uniquement à la perte du focus
+        input.addEventListener('blur', () => {
+          sanitizeFieldOnBlur(input);
+          if (id === 'sim-bench' || id === 'sim-dl') {
+            updateSimulators();
+            saveSessionState();
+          } else {
+            recalculateAll();
+          }
+        });
+      });
+
+      // Configuration du clic simple + appui long accéléré sur tous les boutons .step-btn
+      let holdTimeout = null;
+      let repeatTimer = null;
+      let tickCount = 0;
+
+      const stopHold = (btn) => {
+        if (btn) btn.classList.remove('pressing');
+        clearTimeout(holdTimeout);
+        clearTimeout(repeatTimer);
+        holdTimeout = null;
+        repeatTimer = null;
+        tickCount = 0;
+      };
+
+      document.querySelectorAll('.step-btn').forEach((btn) => {
+        const targetId = btn.dataset.target;
+        const dir = parseInt(btn.dataset.dir, 10) || 1;
+        const isTimeSec = btn.dataset.timeSec === 'true';
+
+        const triggerOnce = (multiplier = 1) => {
+          for (let i = 0; i < multiplier; i++) {
+            applyStepToField(targetId, dir, isTimeSec);
+          }
+        };
+
+        btn.addEventListener('pointerdown', (e) => {
+          if (e.button && e.button !== 0) return;
+          e.preventDefault();
+          stopHold(btn);
+          btn.classList.add('pressing');
+
+          // Action immédiate au toucher
+          triggerOnce(1);
+
+          // Déclenchement de l'auto-repeat après 380 ms, avec accélération progressive
+          const runRepeat = () => {
+            tickCount++;
+            const fastMultiplier = tickCount > 16 ? 5 : (tickCount > 7 ? 2 : 1);
+            const nextDelay = tickCount > 10 ? 55 : 95;
+            triggerOnce(fastMultiplier);
+            repeatTimer = setTimeout(runRepeat, nextDelay);
+          };
+
+          holdTimeout = setTimeout(runRepeat, 380);
+        });
+
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach((evName) => {
+          btn.addEventListener(evName, () => stopHold(btn));
+        });
+
+        // Accessibilité clavier (Espace / Entrée sur le bouton)
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === ' ' || e.key === 'Enter') {
+            e.preventDefault();
+            triggerOnce(1);
+          }
+        });
+
+        btn.addEventListener('contextmenu', (e) => e.preventDefault());
+      });
+    }
+
+    // =========================================================================
+    // 3. CALCUL DES SCORES, POINTS, RÉGLETTES & ANALYSE D'ÉCART
+    // =========================================================================
+    function computeHigherIsBetter(score, thresholds) {
+      if (!score || score <= 0) {
+        return { pts: 0, nextIndex: 0, progressPct: 0 };
+      }
+
+      let achievedIdx = -1;
+      for (let i = 0; i < thresholds.length; i++) {
+        if (score >= thresholds[i]) achievedIdx = i;
+        else break;
+      }
+
+      const nextIndex = achievedIdx < 4 ? achievedIdx + 1 : null;
+      const pts = achievedIdx >= 0 ? TIER_POINTS[achievedIdx] : 0;
+
+      let progressPct = 0;
+      if (achievedIdx === 4) {
+        progressPct = 100;
+      } else {
+        const prevTh = achievedIdx >= 0 ? thresholds[achievedIdx] : 0;
+        const nextTh = thresholds[nextIndex];
+        const ratio = Math.max(0, Math.min(1, (score - prevTh) / (nextTh - prevTh)));
+        progressPct = Math.min(100, ((achievedIdx + 1) * 20) + (ratio * 20));
+      }
+
+      return { pts, nextIndex, progressPct };
+    }
+
+    /**
+     * Calcul spécifique Test 5 :
+     * - Si totalSec <= 0 => Non renseigné => 0 pt !
+     * - 4 pts : <= 360s | 8 pts : <= 330s | 12 pts : <= 300s | 16 pts : <= 270s | 20 pts : < 240s (strictement moins de 4:00)
+     */
+    function computeTimeTest(totalSec) {
+      if (!totalSec || totalSec <= 0) {
+        return { pts: 0, nextIndex: 0, progressPct: 0 };
+      }
+
+      let achievedIdx = -1;
+      if (totalSec <= 360) achievedIdx = 0;
+      if (totalSec <= 330) achievedIdx = 1;
+      if (totalSec <= 300) achievedIdx = 2;
+      if (totalSec <= 270) achievedIdx = 3;
+      if (totalSec < 240) achievedIdx = 4; // Strictement < 4:00 (239s ou moins)
+
+      const nextIndex = achievedIdx < 4 ? achievedIdx + 1 : null;
+      const pts = achievedIdx >= 0 ? TIER_POINTS[achievedIdx] : 0;
+
+      // Seuils effectifs en secondes max autorisées par palier
+      const maxAllowedSec = [360, 330, 300, 270, 239];
+      let progressPct = 0;
+      if (achievedIdx === 4) {
+        progressPct = 100;
+      } else {
+        const prevSec = achievedIdx >= 0 ? maxAllowedSec[achievedIdx] : 420;
+        const nextSec = maxAllowedSec[nextIndex];
+        const ratio = Math.max(0, Math.min(1, (prevSec - totalSec) / (prevSec - nextSec)));
+        progressPct = Math.min(100, ((achievedIdx + 1) * 20) + (ratio * 20));
+      }
+
+      return { pts, nextIndex, progressPct };
+    }
+
+    function renderTierStrip(testKey, thresholds, achievedPts, isTime = false) {
+      const el = document.getElementById(`tiers-${testKey}`);
+      const timeLabels = ['≤ 6:00', '≤ 5:30', '≤ 5:00', '≤ 4:30', '< 4:00'];
+
+      el.innerHTML = thresholds.map((val, idx) => {
+        const pts = TIER_POINTS[idx];
+        const reached = achievedPts >= pts;
+        const cls = reached ? (pts === 20 ? 'tier-chip reached-max' : 'tier-chip reached') : 'tier-chip';
+        let labelVal = '';
+        if (isTime) {
+          labelVal = timeLabels[idx];
+        } else if (testKey === 't2') {
+          labelVal = `${val} kg`;
+        } else {
+          labelVal = formatIntSpace(val);
+        }
+        return `
+          <div class="${cls}">
+            <div class="tier-chip-pts">${pts} pts</div>
+            <div class="tier-chip-val">${labelVal}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateBadgeStyle(testKey, pts) {
+      const badge = document.getElementById(`badge-${testKey}`);
+      badge.querySelector('.pts-pill-val').textContent = pts;
+      badge.className = 'pts-pill tabular';
+      if (pts >= 20) badge.classList.add('tier-max');
+      else if (pts >= 12) badge.classList.add('tier-mid');
+      else if (pts > 0) badge.classList.add('tier-low');
+    }
+
+    function getGlobalRank(total) {
+      if (total >= 96) return { label: 'ÉLITE GLASSMAN', color: '#10b981' };
+      if (total >= 80) return { label: 'RX', color: '#f43f46' };
+      if (total >= 60) return { label: 'AVANCÉ', color: '#f59e0b' };
+      if (total >= 40) return { label: 'INTERMÉDIAIRE', color: '#38bdf8' };
+      if (total >= 20) return { label: 'BASE SOLIDE', color: '#f8fafc' };
+      return { label: 'EN DÉCOUVERTE', color: '#9ca3af' };
+    }
+
+    function recalculateAll() {
+      // --- TEST 1 : Développé couché × Tractions ---
+      const t1W = parseFlexibleNumber(document.getElementById('t1-w').value, true);
+      const t1R = Math.floor(parseFlexibleNumber(document.getElementById('t1-r').value, false));
+      const t1Raw = t1W * t1R;
+      const t1Score = Math.round(t1Raw);
+      const res1 = computeHigherIsBetter(t1Score, THRESHOLDS.t1);
+
+      document.getElementById('score-t1').innerHTML = `${formatIntSpace(t1Score)} <small>pts bruts</small>`;
+      const bar1 = document.getElementById('bar-t1');
+      bar1.style.width = `${res1.progressPct}%`;
+      bar1.classList.toggle('done', res1.pts === 20);
+      updateBadgeStyle('t1', res1.pts);
+      renderTierStrip('t1', THRESHOLDS.t1, res1.pts, false);
+
+      const tip1 = document.getElementById('tip-t1');
+      tip1.classList.toggle('done', res1.nextIndex === null && t1Score > 0);
+      if (t1W === 0 && t1R === 0) {
+        tip1.innerHTML = `Objectif 4 pts : <strong>2 720</strong> (ex : 100 kg × 28 reps ou 136 kg × 20 reps).`;
+      } else if (res1.nextIndex === null) {
+        tip1.innerHTML = `<strong class="ok">Palier Élite (20 pts) validé !</strong> Score supérieur ou égal à 7 240.`;
+      } else {
+        const target = THRESHOLDS.t1[res1.nextIndex];
+        const targetPts = TIER_POINTS[res1.nextIndex];
+        const diff = Math.max(1, target - t1Score);
+        if (t1W > 0 && t1R === 0) {
+          const neededReps = Math.ceil(target / t1W);
+          tip1.innerHTML = `À <strong>${formatKgText(t1W)} kg</strong>, il te faut <strong class="accent">${neededReps} tractions</strong> en 30 s pour décrocher <strong>${targetPts} pts</strong>.`;
+        } else if (t1R > 0 && t1W === 0) {
+          const neededKg = Math.ceil((target / t1R) * 2) / 2;
+          tip1.innerHTML = `Avec <strong>${t1R} tractions</strong>, il te faut un 1RM à <strong class="accent">${formatKgText(neededKg)} kg</strong> pour <strong>${targetPts} pts</strong>.`;
+        } else {
+          const neededTotalReps = Math.ceil((target - 0.49) / t1W);
+          const addReps = Math.max(1, neededTotalReps - t1R);
+          const neededTotalKg = Math.ceil(((target - 0.49) / t1R) * 2) / 2;
+          const addKg = Math.max(0.5, Math.round((neededTotalKg - t1W) * 10) / 10);
+          tip1.innerHTML = `Objectif <strong>${targetPts} pts</strong> (${formatIntSpace(target)}) : il manque <strong class="accent">+${addReps} traction${addReps > 1 ? 's' : ''}</strong> (à ${formatKgText(t1W)} kg) OU <strong class="accent">+${formatKgText(addKg)} kg</strong> (à ${t1R} reps).`;
+        }
+      }
+
+      // --- TEST 2 : 15 Épaulés-Jetés ---
+      const t2W = parseFlexibleNumber(document.getElementById('t2-w').value, true);
+      const res2 = computeHigherIsBetter(t2W, THRESHOLDS.t2);
+
+      document.getElementById('score-t2').innerHTML = `${formatKgText(t2W)} <small>kg</small>`;
+      const bar2 = document.getElementById('bar-t2');
+      bar2.style.width = `${res2.progressPct}%`;
+      bar2.classList.toggle('done', res2.pts === 20);
+      updateBadgeStyle('t2', res2.pts);
+      renderTierStrip('t2', THRESHOLDS.t2, res2.pts, false);
+
+      const tip2 = document.getElementById('tip-t2');
+      tip2.classList.toggle('done', res2.nextIndex === null && t2W > 0);
+      if (t2W === 0) {
+        tip2.innerHTML = `Objectif 4 pts : <strong>52 kg</strong> sur 15 répétitions touch &amp; go sans reposer au sol.`;
+      } else if (res2.nextIndex === null) {
+        tip2.innerHTML = `<strong class="ok">Palier Élite (20 pts) validé !</strong> Barre à 102 kg ou plus maîtrisée.`;
+      } else {
+        const target = THRESHOLDS.t2[res2.nextIndex];
+        const targetPts = TIER_POINTS[res2.nextIndex];
+        const diffKg = Math.round((target - t2W) * 100) / 100;
+        tip2.innerHTML = `Objectif <strong>${targetPts} pts</strong> (${target} kg) : il manque <strong class="accent">+${formatKgText(diffKg)} kg</strong> sur la barre.`;
+      }
+
+      // --- TEST 3 : Tabata Squat × Muscle-Ups ---
+      const t3S = Math.floor(parseFlexibleNumber(document.getElementById('t3-s').value, false));
+      const t3M = Math.floor(parseFlexibleNumber(document.getElementById('t3-m').value, false));
+      const t3Score = t3S * t3M;
+      const res3 = computeHigherIsBetter(t3Score, THRESHOLDS.t3);
+
+      document.getElementById('score-t3').innerHTML = `${formatIntSpace(t3Score)} <small>pts bruts</small>`;
+      const bar3 = document.getElementById('bar-t3');
+      bar3.style.width = `${res3.progressPct}%`;
+      bar3.classList.toggle('done', res3.pts === 20);
+      updateBadgeStyle('t3', res3.pts);
+      renderTierStrip('t3', THRESHOLDS.t3, res3.pts, false);
+
+      const tip3 = document.getElementById('tip-t3');
+      tip3.classList.toggle('done', res3.nextIndex === null && t3Score > 0);
+      if (t3S === 0 && t3M === 0) {
+        tip3.innerHTML = `Objectif 4 pts : <strong>180</strong> (ex : 15 squats min × 12 muscle-ups).`;
+      } else if (res3.nextIndex === null) {
+        tip3.innerHTML = `<strong class="ok">Palier Élite (20 pts) validé !</strong> Score supérieur ou égal à 660.`;
+      } else {
+        const target = THRESHOLDS.t3[res3.nextIndex];
+        const targetPts = TIER_POINTS[res3.nextIndex];
+        if (t3S > 0 && t3M === 0) {
+          const neededMu = Math.ceil(target / t3S);
+          tip3.innerHTML = `Avec un round min de <strong>${t3S} squats</strong>, valide <strong class="accent">${neededMu} muscle-ups</strong> pour obtenir <strong>${targetPts} pts</strong>.`;
+        } else if (t3M > 0 && t3S === 0) {
+          const neededSq = Math.ceil(target / t3M);
+          tip3.innerHTML = `Avec <strong>${t3M} muscle-ups</strong>, garde au moins <strong class="accent">${neededSq} squats/round</strong> pour <strong>${targetPts} pts</strong>.`;
+        } else {
+          const addMu = Math.max(1, Math.ceil(target / t3S) - t3M);
+          const addSq = Math.max(1, Math.ceil(target / t3M) - t3S);
+          tip3.innerHTML = `Objectif <strong>${targetPts} pts</strong> (${target}) : il manque <strong class="accent">+${addMu} MU</strong> (avec ${t3S} sq) OU <strong class="accent">+${addSq} squat${addSq > 1 ? 's' : ''}/round</strong> (avec ${t3M} MU).`;
+        }
+      }
+
+      // --- TEST 4 : Soulevé de terre × HSPU ---
+      const t4W = parseFlexibleNumber(document.getElementById('t4-w').value, true);
+      const t4H = Math.floor(parseFlexibleNumber(document.getElementById('t4-h').value, false));
+      const t4Score = Math.round(t4W * t4H);
+      const res4 = computeHigherIsBetter(t4Score, THRESHOLDS.t4);
+
+      document.getElementById('score-t4').innerHTML = `${formatIntSpace(t4Score)} <small>pts bruts</small>`;
+      const bar4 = document.getElementById('bar-t4');
+      bar4.style.width = `${res4.progressPct}%`;
+      bar4.classList.toggle('done', res4.pts === 20);
+      updateBadgeStyle('t4', res4.pts);
+      renderTierStrip('t4', THRESHOLDS.t4, res4.pts, false);
+
+      const tip4 = document.getElementById('tip-t4');
+      tip4.classList.toggle('done', res4.nextIndex === null && t4Score > 0);
+      if (t4W === 0 && t4H === 0) {
+        tip4.innerHTML = `Objectif 4 pts : <strong>1 590</strong> (ex : 159 kg × 10 HSPU ou 120 kg × 14 HSPU).`;
+      } else if (res4.nextIndex === null) {
+        tip4.innerHTML = `<strong class="ok">Palier Élite (20 pts) validé !</strong> Score supérieur ou égal à 6 800.`;
+      } else {
+        const target = THRESHOLDS.t4[res4.nextIndex];
+        const targetPts = TIER_POINTS[res4.nextIndex];
+        if (t4W > 0 && t4H === 0) {
+          const neededHspu = Math.ceil(target / t4W);
+          tip4.innerHTML = `À <strong>${formatKgText(t4W)} kg</strong>, il te faut <strong class="accent">${neededHspu} HSPU</strong> en 30 s pour décrocher <strong>${targetPts} pts</strong>.`;
+        } else if (t4H > 0 && t4W === 0) {
+          const neededKg = Math.ceil((target / t4H) * 2) / 2;
+          tip4.innerHTML = `Avec <strong>${t4H} HSPU</strong>, il te faut un 1RM à <strong class="accent">${formatKgText(neededKg)} kg</strong> pour <strong>${targetPts} pts</strong>.`;
+        } else {
+          const addHspu = Math.max(1, Math.ceil((target - 0.49) / t4W) - t4H);
+          const neededTotalKg = Math.ceil(((target - 0.49) / t4H) * 2) / 2;
+          const addKg = Math.max(0.5, Math.round((neededTotalKg - t4W) * 10) / 10);
+          tip4.innerHTML = `Objectif <strong>${targetPts} pts</strong> (${formatIntSpace(target)}) : il manque <strong class="accent">+${addHspu} HSPU</strong> (à ${formatKgText(t4W)} kg) OU <strong class="accent">+${formatKgText(addKg)} kg</strong> (à ${t4H} HSPU).`;
+        }
+      }
+
+      // --- TEST 5 : 800m + Thrusters + Tractions en L ---
+      const rawMin = Math.floor(parseFlexibleNumber(document.getElementById('t5-min').value, false));
+      const rawSec = Math.min(59, Math.floor(parseFlexibleNumber(document.getElementById('t5-sec').value, false)));
+      const totalSec = rawMin * 60 + rawSec;
+      const res5 = computeTimeTest(totalSec);
+
+      document.getElementById('score-t5').textContent = totalSec > 0 ? secondsToMMSS(totalSec) : 'Non renseigné';
+      const bar5 = document.getElementById('bar-t5');
+      bar5.style.width = `${res5.progressPct}%`;
+      bar5.classList.toggle('done', res5.pts === 20);
+      updateBadgeStyle('t5', res5.pts);
+      renderTierStrip('t5', THRESHOLDS.t5, res5.pts, true);
+
+      const tip5 = document.getElementById('tip-t5');
+      tip5.classList.toggle('done', res5.nextIndex === null && totalSec > 0);
+      if (totalSec === 0) {
+        tip5.innerHTML = `Non renseigné (0 pt). Objectif 4 pts : terminer en <strong>6:00 ou moins</strong> (20 pts : <strong>&lt; 4:00</strong>).`;
+      } else if (res5.nextIndex === null) {
+        tip5.innerHTML = `<strong class="ok">Palier Élite (20 pts) validé !</strong> Chrono strictement inférieur à 4:00.`;
+      } else {
+        const maxAllowedForTier = [360, 330, 300, 270, 239];
+        const targetSec = maxAllowedForTier[res5.nextIndex];
+        const targetPts = TIER_POINTS[res5.nextIndex];
+        const diffSec = totalSec - targetSec;
+        const targetText = res5.nextIndex === 4 ? '< 4:00 (3:59 max)' : `≤ ${secondsToMMSS(targetSec)}`;
+        tip5.innerHTML = `Objectif <strong>${targetPts} pts</strong> (${targetText}) : il faut gagner <strong class="accent">-${diffSec} sec</strong> sur ton chrono.`;
+      }
+
+      const ptsArr = [res1.pts, res2.pts, res3.pts, res4.pts, res5.pts];
+      const totalPts = ptsArr.reduce((sum, p) => sum + p, 0);
+      const rankInfo = getGlobalRank(totalPts);
+
+      currentState = {
+        athlete: document.getElementById('athlete-name').value.trim(),
+        totalPts,
+        rankInfo,
+        ptsArr,
+        t1: { w: t1W, r: t1R, score: t1Score, pts: res1.pts },
+        t2: { w: t2W, pts: res2.pts },
+        t3: { s: t3S, m: t3M, score: t3Score, pts: res3.pts },
+        t4: { w: t4W, h: t4H, score: t4Score, pts: res4.pts },
+        t5: { totalSec, timeStr: secondsToMMSS(totalSec), pts: res5.pts }
+      };
+
+      updateDashboardUI();
+      saveSessionState();
+    }
+
+    function updateDashboardUI() {
+      const { totalPts, rankInfo, ptsArr } = currentState;
+
+      document.getElementById('header-total-pts').textContent = totalPts;
+      document.getElementById('dash-total-pts').textContent = totalPts;
+      document.getElementById('dash-prog-pct').textContent = `${totalPts}%`;
+
+      const bar = document.getElementById('dash-prog-bar');
+      bar.style.width = `${Math.min(100, totalPts)}%`;
+      bar.classList.toggle('complete', totalPts >= 80);
+
+      const rankEl = document.getElementById('dash-rank-label');
+      rankEl.textContent = rankInfo.label;
+      rankEl.style.color = rankInfo.color;
+
+      ptsArr.forEach((p, idx) => {
+        const pill = document.getElementById(`pill-t${idx + 1}`);
+        pill.innerHTML = `${p} <small>pts</small>`;
+        pill.style.color = p >= 20 ? 'var(--green)' : (p > 0 ? '#ffffff' : 'var(--text-muted)');
+      });
+
+      updateRadarSVG(ptsArr);
+    }
+
+    function onAthleteInput() {
+      currentState.athlete = document.getElementById('athlete-name').value.trim();
+      saveSessionState();
+    }
+
+    // =========================================================================
+    // 4. GRAPHIQUE RADAR SVG À 5 AXES
+    // =========================================================================
+    function buildRadarGrid() {
+      const cx = 180, cy = 145, maxR = 96;
+      const g = document.getElementById('radar-grid');
+      let html = '';
+
+      [0.2, 0.4, 0.6, 0.8, 1.0].forEach((lvl, idx) => {
+        const r = maxR * lvl;
+        const pts = [];
+        for (let a = 0; a < 5; a++) {
+          const rad = (-90 + a * 72) * (Math.PI / 180);
+          pts.push(`${(cx + r * Math.cos(rad)).toFixed(1)},${(cy + r * Math.sin(rad)).toFixed(1)}`);
+        }
+        html += `<polygon points="${pts.join(' ')}" fill="none" stroke="${idx === 4 ? '#3f3f4e' : '#24242e'}" stroke-width="1.2" />`;
+      });
+
+      for (let a = 0; a < 5; a++) {
+        const rad = (-90 + a * 72) * (Math.PI / 180);
+        html += `<line x1="${cx}" y1="${cy}" x2="${(cx + maxR * Math.cos(rad)).toFixed(1)}" y2="${(cy + maxR * Math.sin(rad)).toFixed(1)}" stroke="#24242e" stroke-width="1.2" />`;
+      }
+
+      g.innerHTML = html;
+    }
+
+    function updateRadarSVG(ptsArr) {
+      const cx = 180, cy = 145, maxR = 96;
+      const poly = [];
+      let dots = '';
+
+      for (let i = 0; i < 5; i++) {
+        const ratio = Math.max(0.06, Math.min(1, ptsArr[i] / 20));
+        const r = maxR * ratio;
+        const rad = (-90 + i * 72) * (Math.PI / 180);
+        const x = (cx + r * Math.cos(rad)).toFixed(1);
+        const y = (cy + r * Math.sin(rad)).toFixed(1);
+        poly.push(`${x},${y}`);
+        const color = ptsArr[i] >= 20 ? '#10b981' : '#f43f46';
+        dots += `<circle cx="${x}" cy="${y}" r="4.5" fill="${color}" stroke="#0a0a0c" stroke-width="1.8" />`;
+      }
+
+      document.getElementById('radar-poly').setAttribute('points', poly.join(' '));
+      document.getElementById('radar-dots').innerHTML = dots;
+    }
+
+    // =========================================================================
+    // 5. SIMULATEUR 1RM (TESTS 1 & 4)
+    // =========================================================================
+    function updateSimulators() {
+      const bench = parseFlexibleNumber(document.getElementById('sim-bench').value, true);
+      const dl = parseFlexibleNumber(document.getElementById('sim-dl').value, true);
+
+      document.getElementById('sim-bench-grid').innerHTML = THRESHOLDS.t1.map((target, idx) => {
+        const pts = TIER_POINTS[idx];
+        const reps = bench > 0 ? Math.ceil((target - 0.49) / bench) : '—';
+        const realistic = typeof reps === 'number' && reps <= 35;
+        return `
+          <div class="sim-cell ${pts === 20 ? 'elite' : ''}">
+            <div class="sim-cell-pts">${pts} PTS</div>
+            <div class="sim-cell-reps">${reps}</div>
+            <div class="sim-cell-sub" style="color: ${realistic ? 'var(--green)' : 'var(--amber)'};">reps</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('sim-dl-grid').innerHTML = THRESHOLDS.t4.map((target, idx) => {
+        const pts = TIER_POINTS[idx];
+        const reps = dl > 0 ? Math.ceil((target - 0.49) / dl) : '—';
+        const realistic = typeof reps === 'number' && reps <= 25;
+        return `
+          <div class="sim-cell ${pts === 20 ? 'elite' : ''}">
+            <div class="sim-cell-pts">${pts} PTS</div>
+            <div class="sim-cell-reps">${reps}</div>
+            <div class="sim-cell-sub" style="color: ${realistic ? 'var(--green)' : 'var(--amber)'};">HSPU</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function syncSimulatorsFromTests() {
+      const w1 = parseFlexibleNumber(document.getElementById('t1-w').value, true);
+      const w4 = parseFlexibleNumber(document.getElementById('t4-w').value, true);
+      if (w1 > 0) document.getElementById('sim-bench').value = formatDisplayNumber(w1, 'decimal');
+      if (w4 > 0) document.getElementById('sim-dl').value = formatDisplayNumber(w4, 'decimal');
+      updateSimulators();
+      saveSessionState();
+      showToast('1RM repris dans le simulateur !');
+    }
+
+    // =========================================================================
+    // 6. GÉNÉRATEUR DE STORY INSTAGRAM HD (CANVAS 1080 × 1920 PX)
+    // =========================================================================
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function renderStoryCanvas(themeName) {
+      const canvas = document.getElementById('story-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = 1080;
+      const H = 1920;
+
+      const isRed = themeName === 'red';
+      const theme = isRed ? {
+        bgTop: '#2a0509',
+        bgMid: '#130608',
+        bgBot: '#08080a',
+        glow: 'rgba(225, 29, 36, 0.42)',
+        accent: '#e11d24',
+        accentBright: '#f43f46',
+        cardBg: 'rgba(28, 12, 15, 0.92)',
+        cardBorder: 'rgba(244, 63, 70, 0.38)',
+        radarFill: 'rgba(244, 63, 70, 0.36)',
+        radarStroke: '#fb7185'
+      } : {
+        bgTop: '#131318',
+        bgMid: '#0b0b0e',
+        bgBot: '#070709',
+        glow: 'rgba(225, 29, 36, 0.25)',
+        accent: '#e11d24',
+        accentBright: '#f43f46',
+        cardBg: 'rgba(20, 20, 25, 0.94)',
+        cardBorder: '#2a2a35',
+        radarFill: 'rgba(225, 29, 36, 0.32)',
+        radarStroke: '#f43f46'
+      };
+
+      ctx.clearRect(0, 0, W, H);
+
+      // 1. Fond dégradé profond + halo rouge CrossFit + trame diagonale subtile
+      const grad = ctx.createLinearGradient(0, 0, 0, H);
+      grad.addColorStop(0, theme.bgTop);
+      grad.addColorStop(0.45, theme.bgMid);
+      grad.addColorStop(1, theme.bgBot);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      const halo = ctx.createRadialGradient(W / 2, 330, 30, W / 2, 330, 700);
+      halo.addColorStop(0, theme.glow);
+      halo.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = halo;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.024)';
+      ctx.lineWidth = 2;
+      for (let x = -H; x < W + H; x += 46) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x - 420, H);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Bordure affiche
+      ctx.strokeStyle = isRed ? 'rgba(244, 63, 70, 0.45)' : 'rgba(255, 255, 255, 0.09)';
+      ctx.lineWidth = 3;
+      drawRoundedRect(ctx, 34, 34, W - 68, H - 68, 34);
+      ctx.stroke();
+
+      // 2. En-tête affiche CROSSFIT VALENTON • HOW FIT ARE YOU?
+      ctx.textAlign = 'center';
+
+      drawRoundedRect(ctx, W / 2 - 235, 76, 470, 54, 12);
+      ctx.fillStyle = theme.accent;
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 27px "Inter", system-ui, sans-serif';
+      ctx.fillText('CROSSFIT VALENTON', W / 2, 113);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 94px "Barlow Condensed", Impact, "Arial Black", sans-serif';
+      ctx.fillText('HOW FIT ARE YOU ?', W / 2, 222);
+
+      // Prénom / @pseudo de l'athlète
+      const athlete = currentState.athlete;
+      if (athlete) {
+        drawRoundedRect(ctx, W / 2 - 280, 246, 560, 52, 26);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 26px "Inter", system-ui, sans-serif';
+        ctx.fillText(athlete.toUpperCase(), W / 2, 281);
+      } else {
+        ctx.fillStyle = '#9ca3af';
+        ctx.font = '700 23px "Inter", system-ui, sans-serif';
+        ctx.fillText('5 JOURS • 5 TESTS • BARÈME OFFICIEL GREG GLASSMAN', W / 2, 278);
+      }
+
+      // 3. Bloc central Hero : Score / 100 PTS + Rang + Mini-Radar 5 axes
+      const heroY = 326;
+      const heroH = 344;
+      drawRoundedRect(ctx, 62, heroY, W - 124, heroH, 28);
+      ctx.fillStyle = theme.cardBg;
+      ctx.fill();
+      ctx.strokeStyle = theme.cardBorder;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Gauche : Score Total
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#9ca3af';
+      ctx.font = '800 22px "Inter", system-ui, sans-serif';
+      ctx.fillText('SCORE TOTAL', 106, heroY + 60);
+
+      const totalStr = String(currentState.totalPts);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 144px "Barlow Condensed", Impact, "Arial Black", sans-serif';
+      ctx.fillText(totalStr, 104, heroY + 194);
+      const numW = ctx.measureText(totalStr).width;
+
+      ctx.fillStyle = '#9ca3af';
+      ctx.font = '800 42px "Barlow Condensed", system-ui, sans-serif';
+      ctx.fillText('/ 100 PTS', 118 + numW, heroY + 192);
+
+      // Badge Niveau Atteint
+      const rank = currentState.rankInfo;
+      const rankBoxW = 400;
+      drawRoundedRect(ctx, 106, heroY + 228, rankBoxW, 66, 14);
+      ctx.fillStyle = rank.color === '#f8fafc' ? 'rgba(255,255,255,0.12)' : `${rank.color}26`;
+      ctx.fill();
+      ctx.strokeStyle = rank.color;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = rank.color;
+      ctx.font = '900 27px "Inter", system-ui, sans-serif';
+      ctx.fillText(rank.label, 106 + rankBoxW / 2, heroY + 271);
+
+      // Droite : Mini-Radar 5 axes
+      const rCx = 815;
+      const rCy = heroY + 176;
+      const rMax = 108;
+
+      [0.25, 0.5, 0.75, 1.0].forEach((lvl, idx) => {
+        const rr = rMax * lvl;
+        ctx.beginPath();
+        for (let a = 0; a < 5; a++) {
+          const rad = (-90 + a * 72) * (Math.PI / 180);
+          const px = rCx + rr * Math.cos(rad);
+          const py = rCy + rr * Math.sin(rad);
+          if (a === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = idx === 3 ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.10)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      });
+
+      for (let a = 0; a < 5; a++) {
+        const rad = (-90 + a * 72) * (Math.PI / 180);
+        ctx.beginPath();
+        ctx.moveTo(rCx, rCy);
+        ctx.lineTo(rCx + rMax * Math.cos(rad), rCy + rMax * Math.sin(rad));
+        ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      const ptsArr = currentState.ptsArr;
+      const dotList = [];
+      ctx.beginPath();
+      for (let i = 0; i < 5; i++) {
+        const ratio = Math.max(0.08, Math.min(1, ptsArr[i] / 20));
+        const rr = rMax * ratio;
+        const rad = (-90 + i * 72) * (Math.PI / 180);
+        const px = rCx + rr * Math.cos(rad);
+        const py = rCy + rr * Math.sin(rad);
+        dotList.push({ x: px, y: py, p: ptsArr[i] });
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = theme.radarFill;
+      ctx.fill();
+      ctx.strokeStyle = theme.radarStroke;
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      dotList.forEach((d) => {
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, 7, 0, Math.PI * 2);
+        ctx.fillStyle = d.p >= 20 ? '#10b981' : '#ffffff';
+        ctx.fill();
+      });
+
+      const shortAxes = ['T1', 'T2', 'T3', 'T4', 'T5'];
+      ctx.fillStyle = '#d1d5db';
+      ctx.font = '800 19px "Inter", system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      for (let a = 0; a < 5; a++) {
+        const rad = (-90 + a * 72) * (Math.PI / 180);
+        const lx = rCx + (rMax + 25) * Math.cos(rad);
+        const ly = rCy + (rMax + 25) * Math.sin(rad) + 7;
+        ctx.fillText(shortAxes[a], lx, ly);
+      }
+
+      // 4. Liste détaillée des 5 Tests
+      const s = currentState;
+      const rows = [
+        {
+          num: 'TEST 1',
+          title: 'DÉVELOPPÉ COUCHÉ + TRACTIONS',
+          perf: (s.t1.w > 0 || s.t1.r > 0)
+            ? `${formatKgText(s.t1.w)} kg × ${s.t1.r} reps → ${formatIntSpace(s.t1.score)}`
+            : 'Non réalisé',
+          hasPerf: (s.t1.w > 0 || s.t1.r > 0),
+          pts: s.t1.pts
+        },
+        {
+          num: 'TEST 2',
+          title: '15 ÉPAULÉS-JETÉS (TOUCH & GO)',
+          perf: s.t2.w > 0
+            ? `Charge soulevée : ${formatKgText(s.t2.w)} kg`
+            : 'Non réalisé',
+          hasPerf: s.t2.w > 0,
+          pts: s.t2.pts
+        },
+        {
+          num: 'TEST 3',
+          title: 'TABATA SQUAT + MUSCLE-UPS',
+          perf: (s.t3.s > 0 || s.t3.m > 0)
+            ? `${s.t3.s} squats × ${s.t3.m} MU → ${formatIntSpace(s.t3.score)}`
+            : 'Non réalisé',
+          hasPerf: (s.t3.s > 0 || s.t3.m > 0),
+          pts: s.t3.pts
+        },
+        {
+          num: 'TEST 4',
+          title: 'SOULEVÉ DE TERRE + HSPU',
+          perf: (s.t4.w > 0 || s.t4.h > 0)
+            ? `${formatKgText(s.t4.w)} kg × ${s.t4.h} HSPU → ${formatIntSpace(s.t4.score)}`
+            : 'Non réalisé',
+          hasPerf: (s.t4.w > 0 || s.t4.h > 0),
+          pts: s.t4.pts
+        },
+        {
+          num: 'TEST 5',
+          title: '800 M + THRUSTERS (34 KG) + L-PULL-UPS',
+          perf: s.t5.totalSec > 0
+            ? `Temps réalisé : ${s.t5.timeStr}`
+            : 'Non réalisé',
+          hasPerf: s.t5.totalSec > 0,
+          pts: s.t5.pts
+        }
+      ];
+
+      let y = 702;
+      const cardH = 198;
+      const gap = 18;
+
+      rows.forEach((item) => {
+        drawRoundedRect(ctx, 62, y, W - 124, cardH, 22);
+        ctx.fillStyle = theme.cardBg;
+        ctx.fill();
+        ctx.strokeStyle = item.pts >= 20 ? 'rgba(16, 185, 129, 0.6)' : theme.cardBorder;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        // Badge TEST X
+        drawRoundedRect(ctx, 92, y + 24, 112, 34, 8);
+        ctx.fillStyle = theme.accent;
+        ctx.fill();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 19px "Inter", system-ui, sans-serif';
+        ctx.fillText(item.num, 148, y + 48);
+
+        // Titre de l'épreuve
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 25px "Inter", system-ui, sans-serif';
+        ctx.fillText(item.title, 220, y + 49);
+
+        // Détail de la perf
+        ctx.fillStyle = item.hasPerf ? '#f1f5f9' : '#6b7280';
+        ctx.font = item.hasPerf ? '700 28px "Inter", system-ui, sans-serif' : '600 26px "Inter", system-ui, sans-serif';
+        ctx.fillText(item.perf, 92, y + 104);
+
+        // Pastilles des 5 paliers (4, 8, 12, 16, 20)
+        const pillW = 122;
+        const pillH = 38;
+        const pillGap = 12;
+        TIER_POINTS.forEach((tp, idx) => {
+          const px = 92 + idx * (pillW + pillGap);
+          const py = y + 134;
+          const reached = item.pts >= tp;
+
+          drawRoundedRect(ctx, px, py, pillW, pillH, 9);
+          if (reached && tp === 20) {
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.25)';
+            ctx.strokeStyle = '#10b981';
+          } else if (reached) {
+            ctx.fillStyle = 'rgba(225, 29, 36, 0.28)';
+            ctx.strokeStyle = '#f43f46';
+          } else {
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.10)';
+          }
+          ctx.lineWidth = 2;
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = reached ? '#ffffff' : '#6b7280';
+          ctx.font = '800 18px "Inter", system-ui, sans-serif';
+          ctx.fillText(`${tp} PTS`, px + pillW / 2, py + 25);
+        });
+
+        // Bloc Points obtenus à droite
+        const boxW = 166;
+        const boxH = 138;
+        const boxX = W - 62 - 28 - boxW;
+        const boxY = y + 30;
+
+        drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 18);
+        if (item.pts >= 20) {
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.18)';
+          ctx.strokeStyle = '#10b981';
+        } else if (item.pts > 0) {
+          ctx.fillStyle = 'rgba(225, 29, 36, 0.18)';
+          ctx.strokeStyle = '#f43f46';
+        } else {
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+        }
+        ctx.lineWidth = 2.5;
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = item.pts >= 20 ? '#10b981' : '#ffffff';
+        ctx.font = '900 64px "Barlow Condensed", Impact, sans-serif';
+        ctx.fillText(String(item.pts), boxX + boxW / 2, boxY + 78);
+
+        ctx.fillStyle = '#9ca3af';
+        ctx.font = '800 18px "Inter", system-ui, sans-serif';
+        ctx.fillText('PTS', boxX + boxW / 2, boxY + 112);
+
+        y += cardH + gap;
+      });
+
+      // 5. Pied de page officiel
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#d1d5db';
+      ctx.font = '800 22px "Inter", system-ui, sans-serif';
+      ctx.fillText('SEMAINE TEST  •  7 AU 13 DÉCEMBRE  •  @crossfit_valenton', W / 2, 1838);
+
+      lastStoryDataUrl = canvas.toDataURL('image/png');
+      document.getElementById('story-preview-img').src = lastStoryDataUrl;
+
+      canvas.toBlob((blob) => {
+        lastStoryBlob = blob;
+      }, 'image/png');
+    }
+
+    function openStoryModal() {
+      // S'assurer que les polices web chargées sont prises en compte dans le Canvas
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => renderStoryCanvas(currentStoryTheme));
+      } else {
+        renderStoryCanvas(currentStoryTheme);
+      }
+      document.getElementById('story-modal').classList.add('open');
+    }
+
+    function closeStoryModal() {
+      document.getElementById('story-modal').classList.remove('open');
+    }
+
+    function setStoryTheme(theme) {
+      currentStoryTheme = theme;
+      document.getElementById('theme-btn-carbon').classList.toggle('active', theme === 'carbon');
+      document.getElementById('theme-btn-red').classList.toggle('active', theme === 'red');
+      renderStoryCanvas(theme);
+    }
+
+    async function shareStoryImage() {
+      if (!lastStoryBlob) {
+        downloadStoryImage();
+        return;
+      }
+
+      const fileName = `story-crossfit-valenton-${currentState.totalPts}pts.png`;
+      const file = new File([lastStoryBlob], fileName, { type: 'image/png' });
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: 'CrossFit Valenton — How Fit Are You ?',
+            text: `Mon score How Fit Are You : ${currentState.totalPts}/100 pts (${currentState.rankInfo.label}) 🔥 @crossfit_valenton`
+          });
+          showToast('📲 Menu de partage ouvert ! Choisis Instagram Story.');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      // Repli propre vers le téléchargement PNG si le navigateur ne supporte pas le partage de fichier
+      downloadStoryImage();
+    }
+
+    function downloadStoryImage() {
+      if (!lastStoryDataUrl) return;
+      const a = document.createElement('a');
+      a.download = `story-crossfit-valenton-${currentState.totalPts}pts.png`;
+      a.href = lastStoryDataUrl;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('⬇️ Image PNG (1080×1920) enregistrée dans ta galerie !');
+    }
+
+    // =========================================================================
+    // 7. SAUVEGARDE LOCALSTORAGE, MODALES & NOTIFICATIONS
+    // =========================================================================
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    function handleBackdropClick(event, modalId) {
+      if (event.target.id === modalId) {
+        document.getElementById(modalId).classList.remove('open');
+      }
+    }
+
+    function saveSessionState() {
+      try {
+        const inputs = {};
+        ALL_HYBRID_IDS.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) inputs[id] = el.value;
+        });
+        const payload = {
+          athlete: document.getElementById('athlete-name').value,
+          theme: currentStoryTheme,
+          inputs
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {}
+    }
+
+    function loadSessionState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (typeof data.athlete === 'string') {
+          document.getElementById('athlete-name').value = data.athlete;
+        }
+        if (data.theme === 'red' || data.theme === 'carbon') {
+          currentStoryTheme = data.theme;
+          document.getElementById('theme-btn-carbon').classList.toggle('active', currentStoryTheme === 'carbon');
+          document.getElementById('theme-btn-red').classList.toggle('active', currentStoryTheme === 'red');
+        }
+        if (data.inputs) {
+          Object.entries(data.inputs).forEach(([id, val]) => {
+            const el = document.getElementById(id);
+            if (el && val !== undefined && val !== null) {
+              el.value = val;
+            }
+          });
+        }
+      } catch (e) {}
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.add('open');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.remove('open');
+    }
+
+    function confirmReset() {
+      ['t1-w', 't1-r', 't2-w', 't3-s', 't3-m', 't4-w', 't4-h', 't5-min', 't5-sec'].forEach((id) => {
+        document.getElementById(id).value = '';
+      });
+      recalculateAll();
+      closeResetModal();
+      showToast('Tes scores ont bien été remis à zéro.');
+    }
+
+    // =========================================================================
+    // INITIALISATION AU CHARGEMENT
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      buildRadarGrid();
+      loadSessionState();
+      initHybridInputsAndSteppers();
+      recalculateAll();
+      updateSimulators();
+    });
+  </script>
+</body>
+</html>
