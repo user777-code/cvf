@@ -1,0 +1,4578 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>CrossFit Valenton — How Fit Are You ? (Test Officiel 2003)</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    /* =========================================================================
+       1. RESET STRICT ANTI-RECTANGLES BLANCS & VARIABLES 100% PURE CSS DARK
+       ========================================================================= */
+    :root, html, body {
+      color-scheme: dark;
+      background-color: #090a0f;
+      color: #f3f4f6;
+    }
+
+    :root {
+      --bg-body: #090a0f;
+      --bg-panel: #10121a;
+      --bg-card: #12141c;
+      --bg-elevated: #181b26;
+      --bg-input: #151720;
+      --bg-step: #1c1f2b;
+      --bg-deep: #0b0d14;
+
+      --border: #232634;
+      --border-strong: #2d3244;
+
+      --red: #e11d2e;
+      --red-bright: #f43f4e;
+      --red-dark: #9f1220;
+      --red-soft: rgba(225, 29, 46, 0.16);
+
+      --green: #10b981;
+      --green-bright: #34d399;
+      --green-soft: rgba(16, 185, 129, 0.15);
+
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+
+      --text-main: #f3f4f6;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+
+      --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      --font-cond: "Oswald", "Roboto Condensed", "Arial Narrow", Impact, system-ui, sans-serif;
+
+      --r-sm: 8px;
+      --r-md: 12px;
+      --r-lg: 16px;
+      --r-xl: 20px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+      line-height: 1.45;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% -4%, rgba(225, 29, 46, 0.14), transparent 46%),
+        #090a0f;
+      padding-bottom: 56px;
+      overflow-x: hidden;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: #f3f4f6;
+      background-color: #151720;
+      border: 1px solid #282c3a;
+      -webkit-appearance: none;
+      appearance: none;
+      outline: none;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0 1000px #151720 inset !important;
+      -webkit-text-fill-color: #f3f4f6 !important;
+      caret-color: #f3f4f6;
+    }
+
+    canvas {
+      display: block;
+      background-color: #0d0f16;
+    }
+
+    svg {
+      display: block;
+    }
+
+    /* Suppression des scrollbars blanches horizontales sur mobile */
+    .no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Slider Range 100% Dark (aucun rail blanc natif sur Android/Chrome) */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #222533;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      background: #222533;
+      border-radius: 999px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      margin-top: -6px;
+      border-radius: 50%;
+      background: #e11d2e;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+    input[type="range"]::-moz-range-track {
+      height: 6px;
+      background: #222533;
+      border-radius: 999px;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #e11d2e;
+      border: 2px solid #ffffff;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* =========================================================================
+       2. EN-TÊTE STICKY COMPACT & NAVIGATION 3 ONGLETS
+       ========================================================================= */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 10, 15, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      margin-bottom: 14px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--red-soft);
+      border: 1px solid rgba(225, 29, 46, 0.45);
+      color: #fecdd3;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .app-main-title {
+      font-family: var(--font-cond);
+      font-size: clamp(19px, 4.4vw, 25px);
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      line-height: 1;
+      color: #ffffff;
+    }
+
+    .app-main-title span {
+      color: var(--red);
+    }
+
+    .rank-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .rank-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    .score-strip-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .global-score-box {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      padding: 5px 11px;
+      border-radius: var(--r-sm);
+      flex-shrink: 0;
+    }
+
+    .global-score-val {
+      font-size: 22px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .global-score-max {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .quick-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex: 1;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    .t-pill-btn {
+      padding: 5px 8px;
+      border-radius: 7px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .t-pill-btn strong {
+      color: var(--text-main);
+    }
+
+    .t-pill-btn:hover {
+      border-color: var(--border-strong);
+    }
+
+    .t-pill-btn.scored {
+      background-color: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+    }
+
+    .t-pill-btn.scored strong {
+      color: var(--green-bright);
+    }
+
+    .t-pill-btn.maxed {
+      background-color: var(--red-soft);
+      border-color: rgba(225, 29, 46, 0.7);
+      color: #fecdd3;
+    }
+
+    .t-pill-btn.maxed strong {
+      color: #ffffff;
+    }
+
+    .btn-story-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 13px;
+      border-radius: var(--r-sm);
+      background: linear-gradient(135deg, #f43f4e 0%, #e11d2e 60%, #9f1220 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      box-shadow: 0 3px 12px rgba(225, 29, 46, 0.36);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .btn-story-top:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-story-top:active {
+      transform: scale(0.96);
+    }
+
+    @media (max-width: 580px) {
+      .score-strip-row {
+        flex-wrap: wrap;
+      }
+      .quick-pills {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        margin-top: 2px;
+      }
+      .t-pill-btn {
+        flex: 1;
+        justify-content: center;
+      }
+    }
+
+    /* Barre sobre des 3 onglets */
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 4px;
+      margin-top: 8px;
+    }
+
+    .tab-btn {
+      padding: 8px 6px;
+      border-radius: var(--r-sm);
+      background-color: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background-color: rgba(255, 255, 255, 0.03);
+    }
+
+    .tab-btn.active {
+      background-color: var(--bg-elevated);
+      border-color: var(--border-strong);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadePanel 0.18s ease;
+    }
+
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(3px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================================
+       3. ONGLET 1 : BARRE ATHLÈTE & 5 CARTES DE TEST ÉPURÉES
+       ========================================================================= */
+    .athlete-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 9px 12px;
+    }
+
+    .athlete-field-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .athlete-lbl {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .athlete-input {
+      flex: 1;
+      min-width: 0;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: var(--r-sm);
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .athlete-input::placeholder {
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    .athlete-input:focus {
+      border-color: var(--red);
+    }
+
+    .btn-reset-top {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: var(--r-sm);
+      background-color: var(--bg-step);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn-reset-top:hover {
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    .tests-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .test-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 15px;
+      scroll-margin-top: 155px;
+      transition: border-color 0.15s ease;
+    }
+
+    .test-card:focus-within {
+      border-color: var(--border-strong);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-head-left {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-badges-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .test-num-tag {
+      display: inline-block;
+      padding: 2.5px 8px;
+      border-radius: 5px;
+      background-color: var(--red-soft);
+      border: 1px solid rgba(225, 29, 46, 0.45);
+      color: #fecdd3;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .btn-demo-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 800;
+      transition: all 0.15s ease;
+    }
+
+    .btn-demo-card:hover {
+      background-color: var(--red-soft);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    .btn-demo-card:active {
+      transform: scale(0.96);
+    }
+
+    .card-title {
+      font-family: var(--font-cond);
+      font-size: 20px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Badge de points par carte */
+    .pts-box {
+      flex-shrink: 0;
+      min-width: 64px;
+      padding: 6px 10px;
+      border-radius: var(--r-sm);
+      background-color: var(--bg-deep);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .pts-box-val {
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--text-dim);
+    }
+
+    .pts-box-lbl {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: var(--text-dim);
+      margin-top: 3px;
+    }
+
+    .pts-box.scored {
+      background-color: rgba(16, 185, 129, 0.11);
+      border-color: rgba(16, 185, 129, 0.48);
+    }
+
+    .pts-box.scored .pts-box-val {
+      color: var(--green-bright);
+    }
+
+    .pts-box.scored .pts-box-lbl {
+      color: #a7f3d0;
+    }
+
+    .pts-box.maxed {
+      background-color: var(--red-soft);
+      border-color: rgba(225, 29, 46, 0.72);
+    }
+
+    .pts-box.maxed .pts-box-val {
+      color: #ffffff;
+    }
+
+    .pts-box.maxed .pts-box-lbl {
+      color: #fecdd3;
+    }
+
+    /* =========================================================================
+       4. SAISIE HYBRIDE IRRÉPROCHABLE (CLAVIER + BOUTONS −/+ SOMBRES)
+       ========================================================================= */
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 13px;
+    }
+
+    .inputs-grid.two-cols {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 480px) {
+      .inputs-grid.two-cols:not(.keep-two-cols) {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-lbl {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .field-unit {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .hybrid-ctrl {
+      display: flex;
+      align-items: stretch;
+      height: 44px;
+      border-radius: var(--r-sm);
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+
+    .hybrid-ctrl:focus-within {
+      border-color: var(--red);
+    }
+
+    .step-btn {
+      width: 44px;
+      flex-shrink: 0;
+      background-color: #1c1f2b;
+      border: none;
+      border-right: 1px solid #2d3244;
+      color: #f3f4f6;
+      font-size: 20px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: manipulation;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .step-btn:last-child {
+      border-right: none;
+      border-left: 1px solid #2d3244;
+    }
+
+    .step-btn:hover {
+      background-color: #252938;
+      color: #ffffff;
+    }
+
+    .step-btn:active {
+      background-color: var(--red);
+      color: #ffffff;
+    }
+
+    .hybrid-input {
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+      background-color: #151720;
+      border: none;
+      color: #ffffff;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 800;
+      padding: 0 6px;
+    }
+
+    .hybrid-input::placeholder {
+      color: #475569;
+      font-weight: 600;
+    }
+
+    /* Barre visuelle des 5 paliers (4 • 8 • 12 • 16 • 20) */
+    .card-footer {
+      margin-top: 13px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tiers-track {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .tier-cell {
+      padding: 5px 3px;
+      border-radius: 7px;
+      background-color: var(--bg-deep);
+      border: 1px solid var(--border);
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .tier-pts-lbl {
+      display: block;
+      font-size: 10px;
+      font-weight: 900;
+      color: var(--text-dim);
+      line-height: 1.1;
+    }
+
+    .tier-th-lbl {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.1;
+    }
+
+    .tier-cell.reached {
+      background-color: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.36);
+    }
+
+    .tier-cell.reached .tier-pts-lbl {
+      color: var(--green-bright);
+    }
+
+    .tier-cell.reached .tier-th-lbl {
+      color: #ecfdf5;
+    }
+
+    .tier-cell.current {
+      background-color: rgba(16, 185, 129, 0.18);
+      border-color: var(--green-bright);
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.25);
+    }
+
+    .tier-cell.current.top20 {
+      background-color: var(--red-soft);
+      border-color: var(--red-bright);
+      box-shadow: 0 0 0 1px rgba(244, 63, 78, 0.35);
+    }
+
+    .tier-cell.current.top20 .tier-pts-lbl {
+      color: #fecdd3;
+    }
+
+    .tier-cell.current.top20 .tier-th-lbl {
+      color: #ffffff;
+    }
+
+    .card-feedback {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 12px;
+    }
+
+    .raw-display {
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .raw-display span {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .gap-display {
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .gap-display.maxed {
+      color: var(--green-bright);
+    }
+
+    .bottom-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-story-large {
+      flex: 1;
+      min-width: 220px;
+      padding: 13px 18px;
+      border-radius: var(--r-md);
+      background: linear-gradient(135deg, #f43f4e 0%, #e11d2e 55%, #9f1220 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(225, 29, 46, 0.35);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .btn-story-large:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary-large {
+      padding: 13px 16px;
+      border-radius: var(--r-md);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary-large:hover {
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    /* =========================================================================
+       5. ONGLET 2 : RADAR 5 AXES, TABLEAU OFFICIEL 2003 & SIMULATEUR 1RM
+       ========================================================================= */
+    .section-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: var(--font-cond);
+      font-size: 19px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+    }
+
+    .radar-holder {
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+      background-color: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 10px;
+    }
+
+    .diag-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .diag-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .diag-card {
+      background-color: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 12px;
+    }
+
+    .diag-kicker {
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .diag-main {
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 4px;
+    }
+
+    .diag-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Tableau officiel 2003 */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+      background-color: var(--bg-deep);
+    }
+
+    .official-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 12px;
+    }
+
+    .official-table th,
+    .official-table td {
+      padding: 10px 8px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .official-table th {
+      background-color: var(--bg-elevated);
+      color: #f3f4f6;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+
+    .official-table th.th-20 {
+      background-color: var(--red);
+      color: #ffffff;
+    }
+
+    .official-table th:first-child,
+    .official-table td:first-child {
+      text-align: left;
+      padding-left: 12px;
+    }
+
+    .official-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cell-main {
+      display: block;
+      font-weight: 800;
+      color: #f3f4f6;
+    }
+
+    .cell-ex {
+      display: block;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .official-table td.active-tier {
+      background-color: rgba(16, 185, 129, 0.18);
+      box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.55);
+    }
+
+    .official-table td.active-tier .cell-main {
+      color: var(--green-bright);
+    }
+
+    /* Simulateur 1RM */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 580px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sim-box {
+      background-color: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 12px;
+    }
+
+    .sim-pills {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .sim-pill {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 3px;
+      text-align: center;
+    }
+
+    .sim-pill small {
+      display: block;
+      font-size: 10px;
+      font-weight: 900;
+      color: var(--text-muted);
+    }
+
+    .sim-pill strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    .sim-pill.high-reps strong {
+      color: var(--amber);
+    }
+
+    /* =========================================================================
+       6. ONGLET 3 : STUDIO BIOMÉCANIQUE 3D (100% THÈME SOMBRE)
+       ========================================================================= */
+    .studio-3d-shell {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .studio-tests-nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .st-test-tab {
+      padding: 8px 4px;
+      border-radius: var(--r-sm);
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+
+    .st-test-tab:hover {
+      border-color: #475569;
+      color: #ffffff;
+    }
+
+    .st-test-tab.active {
+      background-color: var(--red);
+      border-color: var(--red-bright);
+      color: #ffffff;
+    }
+
+    .studio-mvts-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .st-mvt-tab {
+      flex: 1;
+      min-width: 145px;
+      padding: 8px 10px;
+      border-radius: var(--r-sm);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+
+    .st-mvt-tab:hover {
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    .st-mvt-tab.active {
+      background-color: var(--red-soft);
+      border-color: var(--red-bright);
+      color: #ffffff;
+    }
+
+    .viewport-3d {
+      position: relative;
+      width: 100%;
+      height: 370px;
+      border-radius: var(--r-md);
+      background-color: #0b0d14;
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+    }
+
+    @media (max-width: 540px) {
+      .viewport-3d {
+        height: 320px;
+      }
+    }
+
+    .viewport-3d canvas {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+      background-color: #0b0d14;
+    }
+
+    .hud-phase-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background-color: rgba(11, 13, 20, 0.86);
+      border: 1px solid var(--border-strong);
+      font-size: 11px;
+      font-weight: 800;
+      color: #f3f4f6;
+      max-width: calc(100% - 20px);
+      pointer-events: none;
+    }
+
+    .hud-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--green);
+      flex-shrink: 0;
+    }
+
+    .hud-cams {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      z-index: 5;
+      display: flex;
+      gap: 5px;
+    }
+
+    .cam-preset-btn {
+      padding: 5px 9px;
+      border-radius: 6px;
+      background-color: rgba(18, 20, 28, 0.9);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .cam-preset-btn:hover {
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    .hud-touch-hint {
+      position: absolute;
+      bottom: 12px;
+      left: 10px;
+      z-index: 4;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background-color: rgba(11, 13, 20, 0.75);
+      padding: 3px 8px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    @media (max-width: 480px) {
+      .hud-touch-hint {
+        display: none;
+      }
+    }
+
+    .studio-controls-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background-color: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 9px 11px;
+    }
+
+    .ctrl-dark-btn {
+      padding: 6px 11px;
+      border-radius: 7px;
+      background-color: var(--bg-step);
+      border: 1px solid var(--border-strong);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .ctrl-dark-btn:hover {
+      border-color: var(--red);
+    }
+
+    .ctrl-dark-btn.active {
+      background-color: var(--green-soft);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #6ee7b7;
+    }
+
+    .timeline-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .timeline-pct {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      width: 34px;
+      text-align: right;
+    }
+
+    .speed-pills {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .spd-pill {
+      padding: 5px 8px;
+      border-radius: 6px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .spd-pill.active {
+      background-color: var(--red);
+      border-color: var(--red-bright);
+      color: #ffffff;
+    }
+
+    .standards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 680px) {
+      .standards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .std-box {
+      background-color: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 11px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .std-box strong {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 900;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .std-box.valid {
+      border-left: 3px solid var(--green);
+    }
+    .std-box.valid strong {
+      color: var(--green-bright);
+    }
+
+    .std-box.norep {
+      border-left: 3px solid var(--red);
+    }
+    .std-box.norep strong {
+      color: #fda4af;
+    }
+
+    .std-box.tip {
+      border-left: 3px solid var(--amber);
+    }
+    .std-box.tip strong {
+      color: #fcd34d;
+    }
+
+    /* =========================================================================
+       7. MODALES PERSONNALISÉES 100% SOMBRES (ZÉRO <dialog> NATIF BLANC)
+       ========================================================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 6, 10, 0.85);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 780px;
+      background-color: #12141c;
+      border: 1px solid #262938;
+      color: #f3f4f6;
+      border-radius: var(--r-xl);
+      padding: 15px;
+      max-height: 93vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+    }
+
+    @media (max-width: 600px) {
+      .modal-overlay {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .modal-card {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        padding: 14px 12px 20px;
+      }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-family: var(--font-cond);
+      font-size: 20px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-top: 3px;
+    }
+
+    .btn-modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--r-sm);
+      background-color: var(--bg-step);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 15px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .btn-modal-close:hover {
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    /* Modale Story Instagram */
+    .story-toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .story-toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .theme-switch {
+      display: flex;
+      gap: 5px;
+    }
+
+    .theme-btn {
+      flex: 1;
+      padding: 8px 11px;
+      border-radius: var(--r-sm);
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .theme-btn.active {
+      background-color: var(--red);
+      border-color: var(--red-bright);
+      color: #ffffff;
+    }
+
+    .story-preview-frame {
+      background-color: #07080c;
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 8px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .story-preview-frame img {
+      max-height: 50vh;
+      width: auto;
+      max-width: 100%;
+      border-radius: 8px;
+      display: block;
+      background-color: #090a0f;
+    }
+
+    .story-btns-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 440px) {
+      .story-btns-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Toast */
+    .toast-msg {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      z-index: 150;
+      background-color: #181b26;
+      border: 1px solid #383e54;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .toast-msg.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       1. EN-TÊTE STICKY COMPACT (BARÈME UNIQUE OFFICIEL 2003 — 100 PTS)
+       ========================================================================= -->
+  <header class="sticky-header">
+    <div class="container">
+      <div class="brand-row">
+        <div class="brand-left">
+          <span class="brand-badge">CROSSFIT VALENTON • TEST OFFICIEL 2003</span>
+          <h1 class="app-main-title">HOW FIT <span>ARE YOU ?</span></h1>
+        </div>
+        <div class="rank-pill">
+          <span class="rank-dot" id="rank-dot"></span>
+          <span id="rank-label">En progression</span>
+        </div>
+      </div>
+
+      <div class="score-strip-row">
+        <div class="global-score-box tabular" aria-live="polite">
+          <span class="global-score-val" id="global-score-val">0</span>
+          <span class="global-score-max">/ 100 PTS</span>
+        </div>
+
+        <div class="quick-pills no-scrollbar tabular" aria-label="Accès rapide aux 5 tests">
+          <button type="button" class="t-pill-btn" id="pill-t1" onclick="jumpToTestCard('card-t1')">T1 <strong id="pill-val-t1">0</strong></button>
+          <button type="button" class="t-pill-btn" id="pill-t2" onclick="jumpToTestCard('card-t2')">T2 <strong id="pill-val-t2">0</strong></button>
+          <button type="button" class="t-pill-btn" id="pill-t3" onclick="jumpToTestCard('card-t3')">T3 <strong id="pill-val-t3">0</strong></button>
+          <button type="button" class="t-pill-btn" id="pill-t4" onclick="jumpToTestCard('card-t4')">T4 <strong id="pill-val-t4">0</strong></button>
+          <button type="button" class="t-pill-btn" id="pill-t5" onclick="jumpToTestCard('card-t5')">T5 <strong id="pill-val-t5">0</strong></button>
+        </div>
+
+        <button type="button" class="btn-story-top" onclick="openStoryModal()">📸 Story</button>
+      </div>
+
+      <nav class="tabs-bar" role="tablist" aria-label="Navigation principale">
+        <button type="button" class="tab-btn active" data-tab="calc" onclick="switchTab('calc')">⚡ Calculateur</button>
+        <button type="button" class="tab-btn" data-tab="radar" onclick="switchTab('radar')">📊 Radar &amp; Barème</button>
+        <button type="button" class="tab-btn" data-tab="coach3d" onclick="switchTab('coach3d')">🎥 Coach 3D</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       CONTENU PRINCIPAL EN 3 ONGLETS
+       ========================================================================= -->
+  <main class="container">
+
+    <!-- ===================== ONGLET 1 : CALCULATEUR ===================== -->
+    <section id="tab-calc" class="tab-panel active" aria-label="Calculateur officiel des 5 tests">
+
+      <div class="athlete-toolbar">
+        <div class="athlete-field-wrap">
+          <label class="athlete-lbl" for="athlete-name-in">Athlète :</label>
+          <input
+            type="text"
+            id="athlete-name-in"
+            class="athlete-input"
+            placeholder="Prénom ou @pseudo (pour ta Story)"
+            maxlength="28"
+            autocomplete="off"
+            oninput="syncAthleteName(this.value)"
+          />
+        </div>
+        <button type="button" class="btn-reset-top" onclick="openResetModal()">↺ Réinitialiser</button>
+      </div>
+
+      <div class="tests-stack">
+
+        <!-- TEST 1 -->
+        <article class="test-card" id="card-t1">
+          <div class="card-header">
+            <div class="card-head-left">
+              <div class="card-badges-line">
+                <span class="test-num-tag">TEST 1</span>
+                <button type="button" class="btn-demo-card" onclick="open3DModalForTest('t1')">🎥 Démo 3D</button>
+              </div>
+              <h2 class="card-title">Développé Couché + Tractions</h2>
+              <p class="card-subtitle">Monte jusqu'à ton 1RM au développé couché, puis démarre un max de tractions complètes dans les 30 s.</p>
+            </div>
+            <div class="pts-box tabular" id="pts-box-t1">
+              <div class="pts-box-val" id="pts-val-t1">0</div>
+              <div class="pts-box-lbl">PTS</div>
+            </div>
+          </div>
+
+          <div class="inputs-grid two-cols">
+            <div class="field-group">
+              <label class="field-lbl" for="in-t1-kg"><span>1RM Développé Couché</span><span class="field-unit">KG</span></label>
+              <div class="hybrid-ctrl">
+                <button type="button" class="step-btn" data-target="in-t1-kg" data-dir="-1" aria-label="Diminuer charge Test 1">−</button>
+                <input type="text" inputmode="decimal" id="in-t1-kg" class="hybrid-input tabular" placeholder="0" autocomplete="off" />
+                <button type="button" class="step-btn" data-target="in-t1-kg" data-dir="1" aria-label="Augmenter charge Test 1">+</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-lbl" for="in-t1-reps"><span>Max Tractions</span><span class="field-unit">REPS</span></label>
+              <div class="hybrid-ctrl">
+                <button type="button" class="step-btn" data-target="in-t1-reps" data-dir="-1" aria-label="Diminuer tractions">−</button>
+                <input type="text" inputmode="numeric" id="in-t1-reps" class="hybrid-input tabular" placeholder="0" autocomplete="off" />
+                <button type="button" class="step-btn" data-target="in-t1-reps" data-dir="1" aria-label="Augmenter tractions">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <div class="tiers-track tabular" id="tiers-t1"></div>
+            <div class="card-feedback tabular">
+              <div class="raw-display" id="raw-t1"><span>Score :</span> 0</div>
+              <div class="gap-display" id="gap-t1">Premier palier (4 pts) : 2 720</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- TEST 2 -->
+        <article class="test-card" id="card-t2">
+          <div class="card-header">
+            <div class="card-head-left">
+              <div class="card-badges-line">
+                <span class="test-num-tag">TEST 2</span>
+                <button type="button" class="btn-demo-card" onclick="open3DModalForTest('t2')">🎥 Démo 3D</button>
+              </div>
+              <h2 class="card-title">15 Épaulés-Jetés</h2>
+              <p class="card-subtitle">15 répétitions Touch &amp; Go sans limite de temps et sans jamais poser la barre au sol (repos hang, rack ou overhead).</p>
+            </div>
+            <div class="pts-box tabular" id="pts-box-t2">
+              <div class="pts-box-val" id="pts-val-t2">0</div>
+              <div class="pts-box-lbl">PTS</div>
+            </div>
+          </div>
+
+          <div class="inputs-grid">
+            <div class="field-group">
+              <label class="field-lbl" for="in-t2-kg"><span>Charge soulevée sur les 15 répétitions</span><span class="field-unit">KG</span></label>
+              <div class="hybrid-ctrl">
+                <button type="button" class="step-btn" data-target="in-t2-kg" data-dir="-1" aria-label="Diminuer charge Test 2">−</button>
+                <input type="text" inputmode="decimal" id="in-t2-kg" class="hybrid-input tabular" placeholder="0" autocomplete="off" />
+                <button type="button" class="step-btn" data-target="in-t2-kg" data-dir="1" aria-label="Augmenter charge Test 2">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <div class="tiers-track tabular" id="tiers-t2"></div>
+            <div class="card-feedback tabular">
+              <div class="raw-display" id="raw-t2"><span>Charge :</span> 0 kg</div>
+              <div class="gap-display" id="gap-t2">Premier palier (4 pts) : 52 kg</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- TEST 3 -->
+        <article class="test-card" id="card-t3">
+          <div class="card-header">
+            <div class="card-head-left">
+              <div class="card-badges-line">
+                <span class="test-num-tag">TEST 3</span>
+                <button type="button" class="btn-demo-card" onclick="open3DModalForTest('t3')">🎥 Démo 3D</button>
+              </div>
+              <h2 class="card-title">Tabata Squat + Muscle-Ups</h2>
+              <p class="card-subtitle">8 rounds de Tabata Squat (20 s / 10 s) + 10 s de repos supp., puis 4 minutes pour un max de muscle-ups.</p>
+            </div>
+            <div class="pts-box tabular" id="pts-box-t3">
+              <div class="pts-box-val" id="pts-val-t3">0</div>
+              <div class="pts-box-lbl">PTS</div>
+            </div>
+          </div>
+
+          <div class="inputs-grid two-cols">
+            <div class="field-group">
+              <label class="field-lbl" for="in-t3-sq"><span>Plus petit round de Squats</span><span class="field-unit">REPS</span></label>
+              <div class="hybrid-ctrl">
+                <button type="button" class="step-btn" data-target="in-t3-sq" data-dir="-1" aria-label="Diminuer squats">−</button>
+                <input type="text" inputmode="numeric" id="in-t3-sq" class="hybrid-input tabular" placeholder="0" autocomplete="off" />
+                <button type="button" class="step-btn" data-target="in-t3-sq" data-dir="1" aria-label="Augmenter squats">+</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-lbl" for="in-t3-mu"><span>Muscle-Ups (en 4 min)</span><span class="field-unit">REPS</span></label>
+              <div class="hybrid-ctrl">
+                <button type="button" class="step-btn" data-target="in-t3-mu" data-dir="-1" aria-label="Diminuer muscle-ups">−</button>
+                <input type="text" inputmode="numeric" id="in-t3-mu" class="hybrid-input tabular" placeholder="0" autocomplete="off" />
+                <button type="button" class="step-btn" data-target="in-t3-mu" data-dir="1" aria-label="Augmenter muscle-ups">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <div class="tiers-track tabular" id="tiers-t3"></div>
+            <div class="card-feedback tabular">
+              <div class="raw-display" id="raw-t3"><span>Score :</span> 0</div>
+              <div class="gap-display" id="gap-t3">Premier palier (4 pts) : 180</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- TEST 4 -->
+        <article class="test-card" id="card-t4">
+          <div class="card-header">
+            <div class="card-head-left">
+              <div class="card-badges-line">
+                <span class="test-num-tag">TEST 4</span>
+                <button type="button" class="btn-demo-card" onclick="open3DModalForTest('t4')">🎥 Démo 3D</button>
+              </div>
+              <h2 class="card-title">Soulevé de Terre + Handstand Push-Ups</h2>
+              <p class="card-subtitle">Monte jusqu'à ton 1RM au soulevé de terre, puis démarre un max de HSPU sur parallettes (oreilles sous les mains, mur autorisé) dans les 30 s.</p>
+            </div>
+            <div class="pts-box tabular" id="pts-box-t4">
+              <div class="pts-box-val" id="pts-val-t4">0</div>
+              <div class="pts-box-lbl">PTS</div>
+            </div>
+          </div>
+
+          <div class="inputs-grid two-cols">
+            <div class="field-group">
+              <label class="field-lbl" for="in-t4-kg"><span>1RM Soulevé de Terre</span><span class="field-unit">KG</span></label>
+              <div class="hybrid-ctrl">
+                <button type="button" class="step-btn" data-target="in-t4-kg" data-dir="-1" aria-label="Diminuer charge Test 4">−</button>
+                <input type="text" inputmode="decimal" id="in-t4-kg" class="hybrid-input tabular" placeholder="0" autocomplete="off" />
+                <button type="button" class="step-btn" data-target="in-t4-kg" data-dir="1" aria-label="Augmenter charge Test 4">+</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-lbl" for="in-t4-reps"><span>Max HSPU Déficit</span><span class="field-unit">REPS</span></label>
+              <div class="hybrid-ctrl">
+                <button type="button" class="step-btn" data-target="in-t4-reps" data-dir="-1" aria-label="Diminuer HSPU">−</button>
+                <input type="text" inputmode="numeric" id="in-t4-reps" class="hybrid-input tabular" placeholder="0" autocomplete="off" />
+                <button type="button" class="step-btn" data-target="in-t4-reps" data-dir="1" aria-label="Augmenter HSPU">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <div class="tiers-track tabular" id="tiers-t4"></div>
+            <div class="card-feedback tabular">
+              <div class="raw-display" id="raw-t4"><span>Score :</span> 0</div>
+              <div class="gap-display" id="gap-t4">Premier palier (4 pts) : 1 590</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- TEST 5 -->
+        <article class="test-card" id="card-t5">
+          <div class="card-header">
+            <div class="card-head-left">
+              <div class="card-badges-line">
+                <span class="test-num-tag">TEST 5</span>
+                <button type="button" class="btn-demo-card" onclick="open3DModalForTest('t5')">🎥 Démo 3D</button>
+              </div>
+              <h2 class="card-title">800 m + 21 Thrusters (34 kg) + 21 Tractions en L</h2>
+              <p class="card-subtitle">Pour le temps : 800 m de course, 21 thrusters à 34 kg (squat complet) et 21 tractions en L (jambes tendues devant soi).</p>
+            </div>
+            <div class="pts-box tabular" id="pts-box-t5">
+              <div class="pts-box-val" id="pts-val-t5">0</div>
+              <div class="pts-box-lbl">PTS</div>
+            </div>
+          </div>
+
+          <div class="inputs-grid two-cols keep-two-cols">
+            <div class="field-group">
+              <label class="field-lbl" for="in-t5-min"><span>Minutes</span><span class="field-unit">MIN</span></label>
+              <div class="hybrid-ctrl">
+                <button type="button" class="step-btn" data-target="in-t5-min" data-dir="-1" aria-label="Diminuer minutes">−</button>
+                <input type="text" inputmode="numeric" id="in-t5-min" class="hybrid-input tabular" placeholder="0" autocomplete="off" />
+                <button type="button" class="step-btn" data-target="in-t5-min" data-dir="1" aria-label="Augmenter minutes">+</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-lbl" for="in-t5-sec"><span>Secondes</span><span class="field-unit">SEC</span></label>
+              <div class="hybrid-ctrl">
+                <button type="button" class="step-btn" data-target="in-t5-sec" data-dir="-1" aria-label="Diminuer secondes">−</button>
+                <input type="text" inputmode="numeric" id="in-t5-sec" class="hybrid-input tabular" placeholder="00" autocomplete="off" />
+                <button type="button" class="step-btn" data-target="in-t5-sec" data-dir="1" aria-label="Augmenter secondes">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <div class="tiers-track tabular" id="tiers-t5"></div>
+            <div class="card-feedback tabular">
+              <div class="raw-display" id="raw-t5"><span>Temps :</span> —</div>
+              <div class="gap-display" id="gap-t5">Premier palier (4 pts) : ≤ 6:00</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="bottom-cta-row">
+        <button type="button" class="btn-story-large" onclick="openStoryModal()">
+          📸 Générer ma Story Instagram (1080 × 1920)
+        </button>
+        <button type="button" class="btn-secondary-large" onclick="openResetModal()">
+          ↺ Réinitialiser
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== ONGLET 2 : RADAR & BARÈME OFFICIEL 2003 ===================== -->
+    <section id="tab-radar" class="tab-panel" aria-label="Profil Radar, Barème officiel 2003 et Simulateur 1RM">
+
+      <div class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">📊 Profil Radar des 5 Capacités</h2>
+          <span class="brand-badge tabular" id="radar-score-tag">0 / 100 PTS</span>
+        </div>
+
+        <div class="radar-holder">
+          <svg id="radar-svg" viewBox="0 0 340 310" xmlns="http://www.w3.org/2000/svg" aria-label="Radar des 5 tests"></svg>
+        </div>
+
+        <div class="diag-row">
+          <div class="diag-card">
+            <div class="diag-kicker" style="color: var(--green-bright);">💪 Point Fort Dominant</div>
+            <div class="diag-main" id="diag-strong-title">En attente de saisie</div>
+            <div class="diag-sub" id="diag-strong-sub">Saisis au moins un résultat dans le calculateur.</div>
+          </div>
+          <div class="diag-card">
+            <div class="diag-kicker" style="color: #fda4af;">🎯 Axe de Progression</div>
+            <div class="diag-main" id="diag-weak-title">En attente de saisie</div>
+            <div class="diag-sub" id="diag-weak-sub">Le test où tu disposes de la plus grande marge de points.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">📋 Barème Officiel (Greg Glassman — Octobre 2003)</h2>
+        </div>
+        <div class="table-wrap no-scrollbar">
+          <table class="official-table tabular">
+            <thead>
+              <tr>
+                <th>ÉPREUVE</th>
+                <th>4 PTS</th>
+                <th>8 PTS</th>
+                <th>12 PTS</th>
+                <th>16 PTS</th>
+                <th class="th-20">20 PTS</th>
+              </tr>
+            </thead>
+            <tbody id="official-table-body"></tbody>
+          </table>
+        </div>
+        <p style="font-size: 11.5px; color: var(--text-muted); margin-top: 10px;">
+          Paliers stricts officiels (0, 4, 8, 12, 16 ou 20 points par test). Au Test 5, le palier 20 points exige un chrono strictement inférieur à 4:00 (3:59 ou moins ; 4:00 pile donne 16 points).
+        </p>
+      </div>
+
+      <div class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">🎯 Simulateur de Répétitions Cibles selon ton 1RM</h2>
+        </div>
+        <div class="sim-grid">
+          <div class="sim-box">
+            <div class="field-lbl" style="margin-bottom: 6px;">
+              <span><strong>TEST 1</strong> · Ton 1RM Développé Couché</span>
+              <span class="field-unit">KG</span>
+            </div>
+            <div class="hybrid-ctrl">
+              <button type="button" class="step-btn" data-target="sim-t1-kg" data-dir="-1" aria-label="Diminuer 1RM simu Test 1">−</button>
+              <input type="text" inputmode="decimal" id="sim-t1-kg" class="hybrid-input tabular" value="100" autocomplete="off" />
+              <button type="button" class="step-btn" data-target="sim-t1-kg" data-dir="1" aria-label="Augmenter 1RM simu Test 1">+</button>
+            </div>
+            <div class="sim-pills tabular" id="sim-t1-pills"></div>
+          </div>
+
+          <div class="sim-box">
+            <div class="field-lbl" style="margin-bottom: 6px;">
+              <span><strong>TEST 4</strong> · Ton 1RM Soulevé de Terre</span>
+              <span class="field-unit">KG</span>
+            </div>
+            <div class="hybrid-ctrl">
+              <button type="button" class="step-btn" data-target="sim-t4-kg" data-dir="-1" aria-label="Diminuer 1RM simu Test 4">−</button>
+              <input type="text" inputmode="decimal" id="sim-t4-kg" class="hybrid-input tabular" value="160" autocomplete="off" />
+              <button type="button" class="step-btn" data-target="sim-t4-kg" data-dir="1" aria-label="Augmenter 1RM simu Test 4">+</button>
+            </div>
+            <div class="sim-pills tabular" id="sim-t4-pills"></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================== ONGLET 3 : COACH 3D (STUDIO WEBGL UNIQUE) ===================== -->
+    <section id="tab-coach3d" class="tab-panel" aria-label="Studio Biomécanique 3D des 10 mouvements officiels">
+      <div id="tab-3d-host">
+        <div id="studio-3d-unit" class="studio-3d-shell">
+
+          <div class="studio-tests-nav">
+            <button type="button" class="st-test-tab active" data-t="t1" onclick="select3DTest('t1')">TEST 1</button>
+            <button type="button" class="st-test-tab" data-t="t2" onclick="select3DTest('t2')">TEST 2</button>
+            <button type="button" class="st-test-tab" data-t="t3" onclick="select3DTest('t3')">TEST 3</button>
+            <button type="button" class="st-test-tab" data-t="t4" onclick="select3DTest('t4')">TEST 4</button>
+            <button type="button" class="st-test-tab" data-t="t5" onclick="select3DTest('t5')">TEST 5</button>
+          </div>
+
+          <div class="studio-mvts-nav" id="studio-mvts-nav"></div>
+
+          <div class="viewport-3d" id="viewport-3d">
+            <div class="hud-phase-badge">
+              <span class="hud-dot" id="hud-dot"></span>
+              <span id="hud-phase-text">Chargement du modèle 3D...</span>
+            </div>
+
+            <div class="hud-touch-hint">Glisser : rotation 360° • Pincer / Molette : zoom</div>
+
+            <div class="hud-cams">
+              <button type="button" class="cam-preset-btn" onclick="set3DCameraAngle('threeQuarter')">3/4</button>
+              <button type="button" class="cam-preset-btn" onclick="set3DCameraAngle('side')">Profil 90°</button>
+              <button type="button" class="cam-preset-btn" onclick="set3DCameraAngle('front')">Face</button>
+            </div>
+          </div>
+
+          <div class="studio-controls-bar tabular">
+            <button type="button" class="ctrl-dark-btn" id="btn-3d-play" onclick="toggle3DPlay()">⏸ Pause</button>
+
+            <div class="timeline-box">
+              <input type="range" id="slider-3d-time" min="0" max="1000" value="0" oninput="scrub3DTime(this.value)" aria-label="Progression du mouvement" />
+              <span class="timeline-pct" id="txt-3d-pct">0%</span>
+            </div>
+
+            <div class="speed-pills" role="group" aria-label="Vitesse d'animation">
+              <button type="button" class="spd-pill" data-spd="0.5" onclick="set3DSpeed(0.5)">0.5×</button>
+              <button type="button" class="spd-pill active" data-spd="1" onclick="set3DSpeed(1)">1×</button>
+              <button type="button" class="spd-pill" data-spd="1.5" onclick="set3DSpeed(1.5)">1.5×</button>
+            </div>
+
+            <button type="button" class="ctrl-dark-btn active" id="btn-3d-guides" onclick="toggle3DGuides()">🎯 Laser</button>
+          </div>
+
+          <div class="standards-grid" id="standards-3d-cards"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       MODALE 1 : DÉMO 3D DEPUIS UNE CARTE (100% SOMBRE, RÉUTILISE LE CANVAS UNIQUE)
+       ========================================================================= -->
+  <div id="modal-3d" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-3d-heading" onclick="handleOverlayClick(event, 'modal-3d')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="brand-badge">COACH BIOMÉCANIQUE 3D • OFFICIEL 2003</span>
+          <h3 class="modal-title" id="modal-3d-heading">Démonstration 3D</h3>
+        </div>
+        <button type="button" class="btn-modal-close" onclick="close3DModal()" aria-label="Fermer">✕</button>
+      </div>
+      <div id="modal-3d-host"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODALE 2 : EXPORT STORY INSTAGRAM HD (1080 × 1920 PX — FORMAT 9:16)
+       ========================================================================= -->
+  <div id="modal-story" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-story-heading" onclick="handleOverlayClick(event, 'modal-story')">
+    <div class="modal-card" style="max-width: 540px;">
+      <div class="modal-head">
+        <div>
+          <span class="brand-badge">STORY INSTAGRAM • 1080 × 1920</span>
+          <h3 class="modal-title" id="modal-story-heading">Aperçu de ta Story</h3>
+        </div>
+        <button type="button" class="btn-modal-close" onclick="closeOverlayModal('modal-story')" aria-label="Fermer">✕</button>
+      </div>
+
+      <div class="story-toolbar">
+        <input
+          type="text"
+          id="story-athlete-in"
+          class="athlete-input"
+          placeholder="Prénom ou @pseudo (optionnel)"
+          maxlength="28"
+          autocomplete="off"
+          oninput="syncAthleteName(this.value)"
+        />
+        <div class="theme-switch">
+          <button type="button" class="theme-btn active" id="btn-theme-dark" onclick="setStoryTheme('dark')">Carbone Officiel</button>
+          <button type="button" class="theme-btn" id="btn-theme-red" onclick="setStoryTheme('red')">Édition Rouge Valenton</button>
+        </div>
+      </div>
+
+      <div class="story-preview-frame">
+        <img id="story-preview-img" alt="Aperçu Story Instagram CrossFit Valenton" />
+      </div>
+
+      <div class="story-btns-grid">
+        <button type="button" class="btn-story-large" style="min-width: 0; padding: 12px 14px;" onclick="shareStoryPng()">
+          📲 Partager en Story
+        </button>
+        <button type="button" class="btn-secondary-large" style="padding: 12px 14px; color: #ffffff;" onclick="downloadStoryPng()">
+          ⬇️ Télécharger PNG
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODALE 3 : CONFIRMATION DE RÉINITIALISATION (ZÉRO ALERT/CONFIRM NATIF)
+       ========================================================================= -->
+  <div id="modal-reset" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-reset-heading" onclick="handleOverlayClick(event, 'modal-reset')">
+    <div class="modal-card" style="max-width: 380px;">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modal-reset-heading" style="color: var(--red-bright);">Réinitialiser tous les scores ?</h3>
+        <button type="button" class="btn-modal-close" onclick="closeOverlayModal('modal-reset')" aria-label="Fermer">✕</button>
+      </div>
+      <p style="font-size: 13px; color: var(--text-muted);">
+        Toutes les charges, répétitions et le temps saisis sur les 5 tests seront remis à zéro.
+      </p>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px;">
+        <button type="button" class="ctrl-dark-btn" onclick="closeOverlayModal('modal-reset')">Annuler</button>
+        <button type="button" class="ctrl-dark-btn" style="background-color: var(--red); border-color: var(--red-bright);" onclick="confirmResetScores()">Effacer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Canvas HD hors-écran pour génération Story 1080×1920 -->
+  <canvas id="story-canvas" width="1080" height="1920" style="display: none;"></canvas>
+
+  <!-- Toast sombre -->
+  <div id="toast" class="toast-msg" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================================
+       1. BARÈME UNIQUE OFFICIEL DE GREG GLASSMAN (OCTOBRE 2003 — 100 POINTS)
+       ========================================================================= */
+    const OFFICIAL_SCALE = {
+      pts: [4, 8, 12, 16, 20],
+      t1: [2720, 3675, 4770, 5950, 7240],
+      t2: [52, 62, 73, 86, 102],
+      t3: [180, 285, 400, 525, 660],
+      t4: [1590, 2172, 3060, 4540, 6800],
+      t5: [360, 330, 300, 270, 240] // 20 pts = strictement < 240 s (3:59 ou moins ; 4:00 pile = 16 pts)
+    };
+
+    const OFFICIAL_EXAMPLES = {
+      t1: ['ex. 136 kg × 20', 'ex. 147 kg × 25', 'ex. 159 kg × 30', 'ex. 170 kg × 35', 'ex. 181 kg × 40'],
+      t2: ['15 reps T&G', '15 reps T&G', '15 reps T&G', '15 reps T&G', '15 reps T&G'],
+      t3: ['ex. 18 sq × 10', 'ex. 19 sq × 15', 'ex. 20 sq × 20', 'ex. 21 sq × 25', 'ex. 22 sq × 30'],
+      t4: ['ex. 159 kg × 10', 'ex. 181 kg × 12', 'ex. 204 kg × 15', 'ex. 227 kg × 20', 'ex. 272 kg × 25'],
+      t5: ['6:00 – 5:31', '5:30 – 5:01', '5:00 – 4:31', '4:30 – 4:00', '3:59 ou moins']
+    };
+
+    const TEST_META = {
+      t1: { num: 1, title: 'Développé Couché + Tractions', axis: 'Force Haut' },
+      t2: { num: 2, title: '15 Épaulés-Jetés', axis: 'Haltéro & Cardio' },
+      t3: { num: 3, title: 'Tabata Squat + Muscle-Ups', axis: 'Endurance & Gym' },
+      t4: { num: 4, title: 'Soulevé de Terre + HSPU', axis: 'Force Totale' },
+      t5: { num: 5, title: '800 m + Thrusters + Tractions en L', axis: 'Capacité Globale' }
+    };
+
+    /* =========================================================================
+       2. LES 10 MOUVEMENTS OFFICIELS DU STUDIO BIOMÉCANIQUE 3D
+       ========================================================================= */
+    const MOVEMENTS_3D = {
+      t1: [
+        {
+          id: 'bench',
+          name: '1A · Développé Couché 1RM',
+          duration: 3.3,
+          cam: { theta: 0.92, phi: 1.18, radius: 2.95, targetY: 0.65 },
+          valid: 'Pieds à plat au sol, fesses et épaules au contact du banc, touche franche de la barre sur la poitrine puis verrouillage complet des coudes avant de reposer.',
+          norep: 'Rebond sur la cage thoracique, fesses qui décollent du banc ou coudes non verrouillés avant le retour aux chandelles.',
+          tip: 'Tu disposes de 30 secondes maximum après le retour de la barre sur les supports pour démarrer ta série max de tractions.'
+        },
+        {
+          id: 'pullup',
+          name: '1B · Tractions (Amplitude complète)',
+          duration: 2.5,
+          cam: { theta: 0.68, phi: 1.24, radius: 3.25, targetY: 1.48 },
+          valid: 'Départ bras complètement tendus en suspension (dead hang), puis tirage jusqu\'à passer le menton nettement au-dessus de la barre (toutes prises autorisées).',
+          norep: 'Coudes encore fléchis en bas de répétition ou menton restant sous le niveau supérieur de la barre.',
+          tip: 'Astuce & Adaptation coach : garde un rythme régulier sans lâcher la barre ; adaptation en salle par élastique, Gravitron ou Ring Rows.'
+        }
+      ],
+      t2: [
+        {
+          id: 'cleanjerk',
+          name: '2 · Épaulé-Jeté Touch & Go (15 reps)',
+          duration: 4.6,
+          cam: { theta: 0.85, phi: 1.22, radius: 3.35, targetY: 1.08 },
+          valid: '15 répétitions sans limite de temps : Touch & Go obligatoire au sol, suivies d\'un verrouillage complet bras tendus au-dessus de la tête, hanches et genoux tendus.',
+          norep: 'Laisser reposer ou lâcher la barre au sol avant la 15e répétition (arrêt immédiat du test) ou coudes fléchis au jeté.',
+          tip: 'Repos autorisé uniquement en position suspendue (Hang), sur les épaules (Front Rack) ou bras tendus au-dessus de la tête. Privilégie le Hook Grip.'
+        }
+      ],
+      t3: [
+        {
+          id: 'squat',
+          name: '3A · Tabata Air Squat',
+          duration: 2.3,
+          cam: { theta: 0.98, phi: 1.24, radius: 2.85, targetY: 0.88 },
+          valid: 'Creux de la hanche descendant nettement sous le sommet du genou (sous la parallèle), puis extension complète des hanches et des genoux en haut.',
+          norep: 'Squat trop haut (hanche au-dessus du genou) ou absence d\'extension complète du bassin debout entre deux répétitions.',
+          tip: 'Seul ton PLUS PETIT round sur les 8×(20 s effort / 10 s repos) compte : vise une cadence régulière (ex: 17-19 reps constantes).'
+        },
+        {
+          id: 'muscleup',
+          name: '3B · Ring Muscle-Up (4 min)',
+          duration: 3.7,
+          cam: { theta: 0.72, phi: 1.22, radius: 3.45, targetY: 1.65 },
+          valid: 'Départ en suspension bras complètement tendus sous les anneaux, passage de transition et verrouillage complet des coudes en appui haut.',
+          norep: 'Départ bras pliés avant le kip, prise d\'appui au sol ou verrouillage incomplet des bras au sommet du dip.',
+          tip: 'Après les 10 s de repos suivant le Tabata, gère tes 4 minutes en petites séries propres. Adaptation coach : MU assisté ou tractions + dips.'
+        }
+      ],
+      t4: [
+        {
+          id: 'deadlift',
+          name: '4A · Soulevé de Terre 1RM',
+          duration: 3.3,
+          cam: { theta: 0.95, phi: 1.22, radius: 3.05, targetY: 0.88 },
+          valid: 'Tirage continu depuis le sol jusqu\'à la station debout : genoux verrouillés, hanches complètement ouvertes et épaules en arrière du plan de la barre.',
+          norep: 'Tirage saccadé avec appui/rampe sur les cuisses (hitching) ou extension de hanche incomplète au sommet.',
+          tip: 'Prépare tes parallettes juste à côté de ta barre pour lancer ta série de HSPU dans la fenêtre des 30 secondes.'
+        },
+        {
+          id: 'hspu',
+          name: '4B · HSPU en Déficit sur Parallettes',
+          duration: 2.9,
+          cam: { theta: 0.78, phi: 1.22, radius: 3.05, targetY: 0.96 },
+          valid: 'Mains sur parallettes (appui mur autorisé) : les oreilles doivent descendre SOUS le niveau des mains en bas, puis poussée jusqu\'à l\'extension complète des bras.',
+          norep: 'Amplitude partielle (oreilles restant au-dessus du plan des poignées) ou bras non verrouillés en haut.',
+          tip: 'Adaptation officielle 2003 / coach : HSPU à plat au sol, assistance légère aux chevilles ou développé militaire.'
+        }
+      ],
+      t5: [
+        {
+          id: 'run',
+          name: '5A · Course 800 m',
+          duration: 1.35,
+          cam: { theta: 1.15, phi: 1.24, radius: 3.0, targetY: 0.95 },
+          valid: 'Parcourir l\'intégralité des 800 m avant de saisir immédiatement la barre de thrusters (chronomètre continu).',
+          norep: 'Parcours incomplet ou départ anticipé.',
+          tip: 'Garde une allure soutenue mais contrôlée sur les derniers 100 m pour attaquer la barre de 34 kg dès ton entrée dans la box.'
+        },
+        {
+          id: 'thruster',
+          name: '5B · Thruster à 34 kg (21 reps)',
+          duration: 2.7,
+          cam: { theta: 0.88, phi: 1.22, radius: 3.15, targetY: 1.05 },
+          valid: 'Chaque thruster part d\'un squat complet sous la parallèle et monte en une seule poussée fluide jusqu\'au verrouillage complet bras tendus au-dessus de la tête.',
+          norep: 'Squat au-dessus de la parallèle ou reprise de flexion des genoux (jerk) pour terminer l\'extension des bras.',
+          tip: 'À 34 kg, vise 21 unbroken ou coupe très court (12 + 9) en respirant bras tendus en haut. Adaptation coach : charge réduite.'
+        },
+        {
+          id: 'lpullup',
+          name: '5C · Traction en L stricte (21 reps)',
+          duration: 2.7,
+          cam: { theta: 1.12, phi: 1.24, radius: 3.25, targetY: 1.45 },
+          valid: 'Jambes tendues devant soi à l\'horizontale (90°) durant toute la traction : départ bras complètement tendus jusqu\'au menton au-dessus de la barre.',
+          norep: 'Talons qui descendent sous le niveau des fesses, jambes qui se plient fortement ou menton sous la barre.',
+          tip: 'Le chrono s\'arrête à la validation de la 21e traction. Adaptation officielle 2003 : L groupé genoux levés ou assistance légère sous les talons.'
+        }
+      ]
+    };
+
+    /* =========================================================================
+       3. ÉTAT & CALCULATEUR STRICT SUR 100 POINTS (BARÈME UNIQUE 2003)
+       ========================================================================= */
+    const STORAGE_KEY = 'cf_valenton_hfay_official_2003_v3';
+
+    let state = {
+      athleteName: '',
+      storyTheme: 'dark',
+      inputs: {
+        t1Kg: '', t1Reps: '',
+        t2Kg: '',
+        t3Sq: '', t3Mu: '',
+        t4Kg: '', t4Reps: '',
+        t5Min: '', t5Sec: ''
+      }
+    };
+
+    let computed = {
+      total: 0,
+      tests: {
+        t1: { raw: 0, pts: 0, tierIdx: -1, hasInput: false, a: 0, b: 0 },
+        t2: { raw: 0, pts: 0, tierIdx: -1, hasInput: false, a: 0 },
+        t3: { raw: 0, pts: 0, tierIdx: -1, hasInput: false, a: 0, b: 0 },
+        t4: { raw: 0, pts: 0, tierIdx: -1, hasInput: false, a: 0, b: 0 },
+        t5: { raw: 0, pts: 0, tierIdx: -1, hasInput: false, min: 0, sec: 0 }
+      }
+    };
+
+    function parseNum(val) {
+      if (val === null || val === undefined) return 0;
+      const cleaned = String(val).trim().replace(',', '.').replace(/[^0-9.]/g, '');
+      if (!cleaned) return 0;
+      const n = parseFloat(cleaned);
+      return Number.isFinite(n) && n >= 0 ? n : 0;
+    }
+
+    function fmtFr(n) {
+      if (!Number.isFinite(n)) return '0';
+      return (Math.round(n * 100) / 100).toLocaleString('fr-FR');
+    }
+
+    function fmtTime(totalSec) {
+      const s = Math.max(0, Math.round(totalSec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? '0' + r : r}`;
+    }
+
+    function evalAscendingTest(raw, thresholds) {
+      if (raw <= 0) return { pts: 0, tierIdx: -1 };
+      let tierIdx = -1;
+      for (let i = 0; i < 5; i++) {
+        if (raw >= thresholds[i]) tierIdx = i;
+      }
+      return {
+        pts: tierIdx >= 0 ? OFFICIAL_SCALE.pts[tierIdx] : 0,
+        tierIdx
+      };
+    }
+
+    function evalTest5Time(totalSec) {
+      if (totalSec <= 0) return { pts: 0, tierIdx: -1 };
+      const th = OFFICIAL_SCALE.t5; // [360, 330, 300, 270, 240]
+      let tierIdx = -1;
+      if (totalSec < th[4]) tierIdx = 4;       // Strictement < 4:00 (239 s ou moins) = 20 pts
+      else if (totalSec <= th[3]) tierIdx = 3; // 4:30 à 4:00 pile = 16 pts
+      else if (totalSec <= th[2]) tierIdx = 2; // 5:00 à 4:31 = 12 pts
+      else if (totalSec <= th[1]) tierIdx = 1; // 5:30 à 5:01 = 8 pts
+      else if (totalSec <= th[0]) tierIdx = 0; // 6:00 à 5:31 = 4 pts
+
+      return {
+        pts: tierIdx >= 0 ? OFFICIAL_SCALE.pts[tierIdx] : 0,
+        tierIdx
+      };
+    }
+
+    function getRankInfo(total) {
+      if (total >= 100) return { label: 'Élite Mondiale 2003 (100)', color: '#f43f4e' };
+      if (total >= 80)  return { label: 'Athlète Élite (80+)', color: '#e11d2e' };
+      if (total >= 60)  return { label: 'Athlète Avancé (60+)', color: '#10b981' };
+      if (total >= 40)  return { label: 'Athlète Confirmé (40+)', color: '#34d399' };
+      if (total >= 20)  return { label: 'Bon Athlète (20+)', color: '#f59e0b' };
+      return { label: 'En progression', color: '#94a3b8' };
+    }
+
+    function recalculateAll() {
+      // Test 1
+      const t1Kg = parseNum(state.inputs.t1Kg);
+      const t1Reps = Math.floor(parseNum(state.inputs.t1Reps));
+      const t1Raw = Math.round(t1Kg * t1Reps * 10) / 10;
+      const r1 = evalAscendingTest(t1Raw, OFFICIAL_SCALE.t1);
+      computed.tests.t1 = { raw: t1Raw, pts: r1.pts, tierIdx: r1.tierIdx, hasInput: t1Kg > 0 || t1Reps > 0, a: t1Kg, b: t1Reps };
+
+      // Test 2
+      const t2Kg = parseNum(state.inputs.t2Kg);
+      const r2 = evalAscendingTest(t2Kg, OFFICIAL_SCALE.t2);
+      computed.tests.t2 = { raw: t2Kg, pts: r2.pts, tierIdx: r2.tierIdx, hasInput: t2Kg > 0, a: t2Kg };
+
+      // Test 3
+      const t3Sq = Math.floor(parseNum(state.inputs.t3Sq));
+      const t3Mu = Math.floor(parseNum(state.inputs.t3Mu));
+      const t3Raw = t3Sq * t3Mu;
+      const r3 = evalAscendingTest(t3Raw, OFFICIAL_SCALE.t3);
+      computed.tests.t3 = { raw: t3Raw, pts: r3.pts, tierIdx: r3.tierIdx, hasInput: t3Sq > 0 || t3Mu > 0, a: t3Sq, b: t3Mu };
+
+      // Test 4
+      const t4Kg = parseNum(state.inputs.t4Kg);
+      const t4Reps = Math.floor(parseNum(state.inputs.t4Reps));
+      const t4Raw = Math.round(t4Kg * t4Reps * 10) / 10;
+      const r4 = evalAscendingTest(t4Raw, OFFICIAL_SCALE.t4);
+      computed.tests.t4 = { raw: t4Raw, pts: r4.pts, tierIdx: r4.tierIdx, hasInput: t4Kg > 0 || t4Reps > 0, a: t4Kg, b: t4Reps };
+
+      // Test 5
+      const hasMin = String(state.inputs.t5Min).trim() !== '';
+      const hasSec = String(state.inputs.t5Sec).trim() !== '';
+      const t5Min = Math.floor(parseNum(state.inputs.t5Min));
+      const t5Sec = Math.floor(parseNum(state.inputs.t5Sec));
+      const totalSec = (hasMin || hasSec) ? (t5Min * 60 + t5Sec) : 0;
+      const r5 = evalTest5Time(totalSec);
+      computed.tests.t5 = { raw: totalSec, pts: r5.pts, tierIdx: r5.tierIdx, hasInput: totalSec > 0, min: t5Min, sec: t5Sec };
+
+      computed.total = r1.pts + r2.pts + r3.pts + r4.pts + r5.pts;
+
+      // Mise à jour en-tête sticky
+      document.getElementById('global-score-val').textContent = String(computed.total);
+      document.getElementById('radar-score-tag').textContent = `${computed.total} / 100 PTS`;
+
+      const rk = getRankInfo(computed.total);
+      document.getElementById('rank-label').textContent = rk.label;
+      document.getElementById('rank-dot').style.backgroundColor = rk.color;
+
+      ['t1', 't2', 't3', 't4', 't5'].forEach((tk) => {
+        const res = computed.tests[tk];
+        document.getElementById(`pts-val-${tk}`).textContent = String(res.pts);
+        const box = document.getElementById(`pts-box-${tk}`);
+        box.classList.toggle('scored', res.pts > 0 && res.pts < 20);
+        box.classList.toggle('maxed', res.pts === 20);
+
+        document.getElementById(`pill-val-${tk}`).textContent = String(res.pts);
+        const pill = document.getElementById(`pill-${tk}`);
+        pill.classList.toggle('scored', res.pts > 0 && res.pts < 20);
+        pill.classList.toggle('maxed', res.pts === 20);
+
+        renderTiersBar(tk, OFFICIAL_SCALE[tk], res.tierIdx);
+      });
+
+      // Textes de score brut & écart vers prochain palier
+      document.getElementById('raw-t1').innerHTML = `<span>Score :</span> ${fmtFr(t1Raw)}`;
+      const g1 = document.getElementById('gap-t1');
+      g1.textContent = buildProductGap(t1Raw, t1Kg, t1Reps, OFFICIAL_SCALE.t1, 'kg', 'tractions', 'Premier palier (4 pts) : 2 720');
+      g1.classList.toggle('maxed', r1.tierIdx === 4);
+
+      document.getElementById('raw-t2').innerHTML = `<span>Charge :</span> ${fmtFr(t2Kg)} kg`;
+      const g2 = document.getElementById('gap-t2');
+      g2.textContent = buildKgGap(t2Kg, OFFICIAL_SCALE.t2);
+      g2.classList.toggle('maxed', r2.tierIdx === 4);
+
+      document.getElementById('raw-t3').innerHTML = `<span>Score :</span> ${fmtFr(t3Raw)}`;
+      const g3 = document.getElementById('gap-t3');
+      g3.textContent = buildProductGap(t3Raw, t3Sq, t3Mu, OFFICIAL_SCALE.t3, 'squats', 'MU', 'Premier palier (4 pts) : 180');
+      g3.classList.toggle('maxed', r3.tierIdx === 4);
+
+      document.getElementById('raw-t4').innerHTML = `<span>Score :</span> ${fmtFr(t4Raw)}`;
+      const g4 = document.getElementById('gap-t4');
+      g4.textContent = buildProductGap(t4Raw, t4Kg, t4Reps, OFFICIAL_SCALE.t4, 'kg', 'HSPU', 'Premier palier (4 pts) : 1 590');
+      g4.classList.toggle('maxed', r4.tierIdx === 4);
+
+      document.getElementById('raw-t5').innerHTML = `<span>Temps :</span> ${totalSec > 0 ? fmtTime(totalSec) : '—'}`;
+      const g5 = document.getElementById('gap-t5');
+      g5.textContent = buildTimeGap(totalSec, OFFICIAL_SCALE.t5);
+      g5.classList.toggle('maxed', r5.tierIdx === 4);
+
+      renderRadarChart();
+      renderOfficialTable();
+      update1RmSimulators();
+      saveState();
+    }
+
+    function renderTiersBar(tk, thresholds, reachedIdx) {
+      const container = document.getElementById(`tiers-${tk}`);
+      if (!container) return;
+      container.innerHTML = thresholds.map((th, idx) => {
+        const reached = idx <= reachedIdx;
+        const current = idx === reachedIdx;
+        const top20 = idx === 4 && reachedIdx === 4;
+        let label = '';
+        if (tk === 't5') label = idx === 4 ? '< 4:00' : `≤ ${fmtTime(th)}`;
+        else if (tk === 't2') label = `${th} kg`;
+        else label = fmtFr(th);
+
+        return `
+          <div class="tier-cell${reached ? ' reached' : ''}${current ? ' current' : ''}${top20 ? ' top20' : ''}">
+            <span class="tier-pts-lbl">${OFFICIAL_SCALE.pts[idx]} PTS</span>
+            <span class="tier-th-lbl">${label}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buildProductGap(raw, valA, valB, thresholds, unitA, unitB, defaultText) {
+      if (valA <= 0 && valB <= 0) return defaultText;
+      let nextIdx = 0;
+      for (let i = 0; i < 5; i++) {
+        if (raw >= thresholds[i]) nextIdx = i + 1;
+      }
+      if (nextIdx >= 5) return 'Palier maximum 20 PTS atteint !';
+      const target = thresholds[nextIdx];
+      const nextPts = OFFICIAL_SCALE.pts[nextIdx];
+      if (valA > 0 && valB > 0) {
+        const moreA = Math.max(1, Math.ceil(target / valB) - Math.floor(valA));
+        const moreB = Math.max(1, Math.ceil(target / valA) - valB);
+        return `Encore +${moreA} ${unitA} ou +${moreB} ${unitB} pour ${nextPts} pts`;
+      }
+      if (valA > 0) return `Vise ${Math.ceil(target / valA)} ${unitB} pour ${nextPts} pts`;
+      return `Vise ${Math.ceil(target / valB)} ${unitA} pour ${nextPts} pts`;
+    }
+
+    function buildKgGap(kg, thresholds) {
+      if (kg <= 0) return 'Premier palier (4 pts) : 52 kg';
+      let nextIdx = 0;
+      for (let i = 0; i < 5; i++) {
+        if (kg >= thresholds[i]) nextIdx = i + 1;
+      }
+      if (nextIdx >= 5) return 'Palier maximum 20 PTS atteint !';
+      const diff = Math.round((thresholds[nextIdx] - kg) * 10) / 10;
+      return `Encore +${fmtFr(diff)} kg pour ${OFFICIAL_SCALE.pts[nextIdx]} pts (${thresholds[nextIdx]} kg)`;
+    }
+
+    function buildTimeGap(sec, thresholds) {
+      if (sec <= 0) return 'Premier palier (4 pts) : ≤ 6:00';
+      if (sec < thresholds[4]) return 'Palier maximum 20 PTS (< 4:00) atteint !';
+      let nextIdx = 0;
+      if (sec <= thresholds[3]) nextIdx = 4;
+      else if (sec <= thresholds[2]) nextIdx = 3;
+      else if (sec <= thresholds[1]) nextIdx = 2;
+      else if (sec <= thresholds[0]) nextIdx = 1;
+
+      if (nextIdx === 4) {
+        const gain = sec - 239;
+        return `Gagne ${gain} s (3:59 ou moins) pour 20 pts`;
+      }
+      const gain = sec - thresholds[nextIdx];
+      return `Gagne ${gain} s (≤ ${fmtTime(thresholds[nextIdx])}) pour ${OFFICIAL_SCALE.pts[nextIdx]} pts`;
+    }
+
+    /* =========================================================================
+       4. SAISIE HYBRIDE FLUIDE (CLAVIER + BOUTONS −/+ AVEC APPUI ACCÉLÉRÉ)
+       ========================================================================= */
+    const FIELDS_MAP = {
+      'in-t1-kg':   { key: 't1Kg',   decimal: true,  step: 1,   max: 400 },
+      'in-t1-reps': { key: 't1Reps', decimal: false, step: 1,   max: 150 },
+      'in-t2-kg':   { key: 't2Kg',   decimal: true,  step: 1,   max: 250 },
+      'in-t3-sq':   { key: 't3Sq',   decimal: false, step: 1,   max: 60 },
+      'in-t3-mu':   { key: 't3Mu',   decimal: false, step: 1,   max: 120 },
+      'in-t4-kg':   { key: 't4Kg',   decimal: true,  step: 1,   max: 500 },
+      'in-t4-reps': { key: 't4Reps', decimal: false, step: 1,   max: 150 },
+      'in-t5-min':  { key: 't5Min',  decimal: false, step: 1,   max: 59 },
+      'in-t5-sec':  { key: 't5Sec',  decimal: false, step: 1,   max: 59, padSec: true },
+      'sim-t1-kg':  { key: null,     decimal: true,  step: 2.5, max: 350, isSim: true },
+      'sim-t4-kg':  { key: null,     decimal: true,  step: 5,   max: 450, isSim: true }
+    };
+
+    function initHybridInputs() {
+      Object.entries(FIELDS_MAP).forEach(([id, cfg]) => {
+        const input = document.getElementById(id);
+        if (!input) return;
+
+        input.addEventListener('focus', () => {
+          setTimeout(() => { try { input.select(); } catch (_) {} }, 10);
+        });
+
+        input.addEventListener('input', () => {
+          if (cfg.isSim) {
+            update1RmSimulators();
+            return;
+          }
+          state.inputs[cfg.key] = input.value;
+          recalculateAll();
+        });
+
+        input.addEventListener('blur', () => {
+          const raw = input.value.trim();
+          if (!raw) {
+            if (!cfg.isSim) {
+              state.inputs[cfg.key] = '';
+              recalculateAll();
+            }
+            return;
+          }
+          let n = Math.min(cfg.max, Math.max(0, parseNum(raw)));
+          if (!cfg.decimal) n = Math.floor(n);
+          const cleanStr = cfg.padSec
+            ? (n < 10 ? '0' + n : String(n))
+            : String(Math.round(n * 100) / 100).replace('.', ',');
+          input.value = cleanStr;
+          if (cfg.isSim) update1RmSimulators();
+          else {
+            state.inputs[cfg.key] = cleanStr;
+            recalculateAll();
+          }
+        });
+      });
+
+      let holdTimer = null;
+      let repeatTimer = null;
+      let ticks = 0;
+
+      const stopHold = () => {
+        if (holdTimer) clearTimeout(holdTimer);
+        if (repeatTimer) clearInterval(repeatTimer);
+        holdTimer = null;
+        repeatTimer = null;
+        ticks = 0;
+      };
+
+      document.querySelectorAll('.step-btn').forEach((btn) => {
+        const targetId = btn.dataset.target;
+        const dir = parseInt(btn.dataset.dir, 10);
+
+        btn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          stopHold();
+          stepFieldValue(targetId, dir, false);
+          holdTimer = setTimeout(() => {
+            repeatTimer = setInterval(() => {
+              ticks++;
+              stepFieldValue(targetId, dir, ticks > 8);
+            }, 78);
+          }, 320);
+        });
+
+        btn.addEventListener('pointerup', stopHold);
+        btn.addEventListener('pointerleave', stopHold);
+        btn.addEventListener('pointercancel', stopHold);
+      });
+    }
+
+    function stepFieldValue(targetId, dir, fast) {
+      const cfg = FIELDS_MAP[targetId];
+      const el = document.getElementById(targetId);
+      if (!cfg || !el) return;
+
+      // Gestion intelligente du report Secondes <-> Minutes au Test 5
+      if (targetId === 'in-t5-sec') {
+        const minEl = document.getElementById('in-t5-min');
+        const hasAny = minEl.value.trim() !== '' || el.value.trim() !== '';
+        let m = Math.floor(parseNum(minEl.value));
+        let s = Math.floor(parseNum(el.value));
+        const delta = fast ? 5 : 1;
+        if (!hasAny) {
+          m = 5;
+          s = 0;
+        } else {
+          const total = Math.max(0, m * 60 + s + dir * delta);
+          m = Math.min(59, Math.floor(total / 60));
+          s = total % 60;
+        }
+        minEl.value = String(m);
+        el.value = s < 10 ? '0' + s : String(s);
+        state.inputs.t5Min = minEl.value;
+        state.inputs.t5Sec = el.value;
+        recalculateAll();
+        return;
+      }
+
+      const curText = el.value.trim();
+      const hasDecimal = curText.includes(',') || curText.includes('.');
+      let delta = (cfg.decimal && hasDecimal && !cfg.isSim) ? 0.5 : cfg.step;
+      if (fast && !cfg.isSim) delta = cfg.decimal ? 5 : 2;
+
+      let val = Math.min(cfg.max, Math.max(0, Math.round((parseNum(curText) + dir * delta) * 100) / 100));
+      if (!cfg.decimal) val = Math.floor(val);
+
+      const formatted = String(val).replace('.', ',');
+      el.value = formatted;
+
+      if (cfg.isSim) update1RmSimulators();
+      else {
+        state.inputs[cfg.key] = formatted;
+        recalculateAll();
+      }
+    }
+
+    /* =========================================================================
+       5. RADAR 5 AXES, TABLEAU OFFICIEL 2003 & SIMULATEUR 1RM
+       ========================================================================= */
+    function renderRadarChart() {
+      const svg = document.getElementById('radar-svg');
+      if (!svg) return;
+
+      const cx = 170, cy = 158, maxR = 96;
+      const keys = ['t1', 't2', 't3', 't4', 't5'];
+      const labels = ['Force Haut', 'Haltéro & Cardio', 'Endurance & Gym', 'Force Totale', 'Capacité Globale'];
+
+      const angle = (i) => (-Math.PI / 2) + (i * 2 * Math.PI / 5);
+      const pointAt = (i, pts20) => {
+        const r = (Math.max(0, Math.min(20, pts20)) / 20) * maxR;
+        const a = angle(i);
+        return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+      };
+
+      let rings = '';
+      [4, 8, 12, 16, 20].forEach((lv) => {
+        const pts = keys.map((_, i) => pointAt(i, lv).join(',')).join(' ');
+        rings += `<polygon points="${pts}" fill="none" stroke="${lv === 20 ? '#33384d' : '#1f2332'}" stroke-width="1"/>`;
+      });
+
+      let axes = '';
+      keys.forEach((k, i) => {
+        const [x, y] = pointAt(i, 20);
+        const [lx, ly] = pointAt(i, 25.8);
+        axes += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#25293a" stroke-width="1"/>`;
+        axes += `
+          <text x="${lx}" y="${ly - 4}" fill="#e2e8f0" font-size="10" font-weight="800" text-anchor="middle">${labels[i]}</text>
+          <text x="${lx}" y="${ly + 9}" fill="#f43f4e" font-size="10" font-weight="900" text-anchor="middle">${computed.tests[k].pts} / 20 PTS</text>
+        `;
+      });
+
+      const poly = keys.map((k, i) => pointAt(i, Math.max(0.8, computed.tests[k].pts)).join(',')).join(' ');
+      const dots = keys.map((k, i) => {
+        const [px, py] = pointAt(i, computed.tests[k].pts);
+        return `<circle cx="${px}" cy="${py}" r="4.2" fill="#e11d2e" stroke="#ffffff" stroke-width="1.6"/>`;
+      }).join('');
+
+      svg.innerHTML = `
+        ${rings}
+        ${axes}
+        <polygon points="${poly}" fill="rgba(225, 29, 46, 0.28)" stroke="#f43f4e" stroke-width="2.4" stroke-linejoin="round"/>
+        ${dots}
+      `;
+
+      // Diagnostic automatique
+      const activeKeys = keys.filter((k) => computed.tests[k].hasInput);
+      const stTitle = document.getElementById('diag-strong-title');
+      const stSub = document.getElementById('diag-strong-sub');
+      const wkTitle = document.getElementById('diag-weak-title');
+      const wkSub = document.getElementById('diag-weak-sub');
+
+      if (activeKeys.length === 0) {
+        stTitle.textContent = 'En attente de saisie';
+        stSub.textContent = 'Saisis au moins un résultat dans le calculateur.';
+        wkTitle.textContent = 'En attente de saisie';
+        wkSub.textContent = 'Le test où tu disposes de la plus grande marge de points.';
+      } else {
+        const sorted = [...activeKeys].sort((a, b) => computed.tests[b].pts - computed.tests[a].pts);
+        const best = sorted[0];
+        const weak = sorted[sorted.length - 1];
+        stTitle.textContent = `Test ${TEST_META[best].num} · ${TEST_META[best].axis}`;
+        stSub.textContent = `${computed.tests[best].pts} / 20 PTS (${TEST_META[best].title})`;
+        wkTitle.textContent = `Test ${TEST_META[weak].num} · ${TEST_META[weak].axis}`;
+        wkSub.textContent = `${computed.tests[weak].pts} / 20 PTS — priorité d'entraînement pour gagner des paliers.`;
+      }
+    }
+
+    function renderOfficialTable() {
+      const rows = [
+        { k: 't1', name: 'TEST 1 · Couché × Tractions', vals: OFFICIAL_SCALE.t1.map(fmtFr) },
+        { k: 't2', name: 'TEST 2 · 15 Épaulés-Jetés',   vals: OFFICIAL_SCALE.t2.map((v) => `${v} kg`) },
+        { k: 't3', name: 'TEST 3 · Tabata × Muscle-Ups',vals: OFFICIAL_SCALE.t3.map(fmtFr) },
+        { k: 't4', name: 'TEST 4 · Soulevé × HSPU',     vals: OFFICIAL_SCALE.t4.map(fmtFr) },
+        { k: 't5', name: 'TEST 5 · 800m + Thrusters + L-PU', vals: ['≤ 6:00', '≤ 5:30', '≤ 5:00', '≤ 4:30', '< 4:00'] }
+      ];
+
+      const tbody = document.getElementById('official-table-body');
+      if (!tbody) return;
+      tbody.innerHTML = rows.map((r) => {
+        const reachedTier = computed.tests[r.k].tierIdx;
+        const cells = r.vals.map((val, idx) => `
+          <td${reachedTier === idx ? ' class="active-tier"' : ''}>
+            <span class="cell-main">${val}</span>
+            <span class="cell-ex">${OFFICIAL_EXAMPLES[r.k][idx]}</span>
+          </td>
+        `).join('');
+        return `<tr><td><strong>${r.name}</strong></td>${cells}</tr>`;
+      }).join('');
+    }
+
+    function update1RmSimulators() {
+      const kg1 = parseNum(document.getElementById('sim-t1-kg')?.value);
+      const out1 = document.getElementById('sim-t1-pills');
+      if (out1) {
+        out1.innerHTML = OFFICIAL_SCALE.t1.map((th, i) => {
+          const reps = kg1 > 0 ? Math.ceil(th / kg1) : 0;
+          return `
+            <div class="sim-pill${reps > 38 ? ' high-reps' : ''}">
+              <small>${OFFICIAL_SCALE.pts[i]} PTS</small>
+              <strong>${kg1 > 0 ? reps + ' reps' : '—'}</strong>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const kg4 = parseNum(document.getElementById('sim-t4-kg')?.value);
+      const out4 = document.getElementById('sim-t4-pills');
+      if (out4) {
+        out4.innerHTML = OFFICIAL_SCALE.t4.map((th, i) => {
+          const reps = kg4 > 0 ? Math.ceil(th / kg4) : 0;
+          return `
+            <div class="sim-pill${reps > 26 ? ' high-reps' : ''}">
+              <small>${OFFICIAL_SCALE.pts[i]} PTS</small>
+              <strong>${kg4 > 0 ? reps + ' HSPU' : '—'}</strong>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    /* =========================================================================
+       6. STUDIO BIOMÉCANIQUE 3D (THREE.JS r128 + CINÉMATIQUE INVERSE ANALYTIQUE)
+       ========================================================================= */
+    let active3DTest = 't1';
+    let active3DMvtIdx = 0;
+
+    const studio3D = {
+      ready: false,
+      playing: true,
+      speed: 1.0,
+      phase: 0,
+      showGuides: true,
+      lastTime: 0,
+      scene: null,
+      camera: null,
+      renderer: null,
+      orbit: {
+        theta: 0.9,
+        phi: 1.2,
+        radius: 3.1,
+        target: null,
+        desiredTheta: 0.9,
+        desiredPhi: 1.2,
+        desiredRadius: 3.1,
+        desiredTargetY: 0.95,
+        dragging: false,
+        lastX: 0,
+        lastY: 0,
+        pinchDist: 0
+      },
+      rig: {},
+      props: {},
+      guides: {}
+    };
+
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const smooth01 = (t) => {
+      const c = clamp(t, 0, 1);
+      return c * c * (3 - 2 * c);
+    };
+
+    /**
+     * Solveur analytique exact de Cinématique Inverse 3D à 2 segments (Loi des cosinus + Pole Vector)
+     */
+    function solveTwoBoneIK(rootPos, targetPos, len1, len2, poleTarget) {
+      const diff = new THREE.Vector3().subVectors(targetPos, rootPos);
+      const maxReach = (len1 + len2) * 0.998;
+      const minReach = Math.abs(len1 - len2) + 0.015;
+      let dist = diff.length();
+
+      if (dist < 0.0001) {
+        diff.set(0, -1, 0);
+        dist = minReach;
+      }
+      const clampedDist = clamp(dist, minReach, maxReach);
+      const forward = diff.clone().normalize();
+
+      const toPole = new THREE.Vector3().subVectors(poleTarget, rootPos);
+      const proj = forward.clone().multiplyScalar(toPole.dot(forward));
+      let bendDir = toPole.sub(proj);
+      if (bendDir.lengthSq() < 1e-6) {
+        bendDir.set(0, 0, 1).cross(forward);
+        if (bendDir.lengthSq() < 1e-6) bendDir.set(1, 0, 0);
+      }
+      bendDir.normalize();
+
+      const cosAlpha = clamp((len1 * len1 + clampedDist * clampedDist - len2 * len2) / (2 * len1 * clampedDist), -1, 1);
+      const sinAlpha = Math.sqrt(Math.max(0, 1 - cosAlpha * cosAlpha));
+
+      const midPos = rootPos.clone()
+        .addScaledVector(forward, len1 * cosAlpha)
+        .addScaledVector(bendDir, len1 * sinAlpha);
+
+      const endPos = rootPos.clone().addScaledVector(forward, clampedDist);
+      return { midPos, endPos };
+    }
+
+    const UP_AXIS = new THREE.Vector3(0, 1, 0);
+    function orientSegment(group, startPos, endPos) {
+      group.position.copy(startPos);
+      const dir = new THREE.Vector3().subVectors(endPos, startPos);
+      if (dir.lengthSq() < 1e-8) return;
+      dir.normalize();
+      group.quaternion.setFromUnitVectors(UP_AXIS, dir);
+    }
+
+    /**
+     * Crée un segment musculaire sculpté 100% compatible Three.js r128
+     * uniquement à partir de CylinderGeometry + SphereGeometry assemblées proprement.
+     */
+    function buildMuscleSegmentR128(length, rStart, rMid, rEnd, material) {
+      const g = new THREE.Group();
+      const half = length * 0.5;
+
+      const lower = new THREE.Mesh(new THREE.CylinderGeometry(rMid, rStart, half, 18), material);
+      lower.position.y = half * 0.5;
+      lower.castShadow = true;
+      lower.receiveShadow = true;
+
+      const upper = new THREE.Mesh(new THREE.CylinderGeometry(rEnd, rMid, half, 18), material);
+      upper.position.y = half * 1.5;
+      upper.castShadow = true;
+      upper.receiveShadow = true;
+
+      const belly = new THREE.Mesh(new THREE.SphereGeometry(rMid * 1.01, 16, 14), material);
+      belly.scale.set(1, 1.35, 1);
+      belly.position.y = half;
+      belly.castShadow = true;
+
+      g.add(lower, upper, belly);
+      return g;
+    }
+
+    function init3DStudio() {
+      if (studio3D.ready || typeof THREE === 'undefined') return;
+      const viewport = document.getElementById('viewport-3d');
+      if (!viewport) return;
+
+      const w = Math.max(280, viewport.clientWidth);
+      const h = Math.max(280, viewport.clientHeight);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0b0d14);
+      scene.fog = new THREE.FogExp2(0x0b0d14, 0.065);
+
+      const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 40);
+      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setClearColor(0x0b0d14, 1);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(w, h);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      viewport.insertBefore(renderer.domElement, viewport.firstChild);
+
+      studio3D.scene = scene;
+      studio3D.camera = camera;
+      studio3D.renderer = renderer;
+      studio3D.orbit.target = new THREE.Vector3(0, 0.95, 0);
+
+      // Éclairage 3 points Studio
+      const hemi = new THREE.HemisphereLight(0xdbeafe, 0x151720, 0.65);
+      scene.add(hemi);
+
+      const keyLight = new THREE.DirectionalLight(0xfff7ed, 1.2);
+      keyLight.position.set(2.8, 4.6, 3.2);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.width = 1024;
+      keyLight.shadow.mapSize.height = 1024;
+      const d = 2.6;
+      keyLight.shadow.camera.left = -d;
+      keyLight.shadow.camera.right = d;
+      keyLight.shadow.camera.top = d;
+      keyLight.shadow.camera.bottom = -d;
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0x60a5fa, 0.6);
+      rimLight.position.set(-3.0, 2.7, -2.8);
+      scene.add(rimLight);
+
+      const redBack = new THREE.PointLight(0xe11d2e, 0.75, 8);
+      redBack.position.set(0, 2.0, -2.2);
+      scene.add(redBack);
+
+      // Sol caoutchouc sombre CrossFit + plateforme Valenton
+      const floor = new THREE.Mesh(
+        new THREE.PlaneGeometry(18, 18),
+        new THREE.MeshStandardMaterial({ color: 0x0d0f17, roughness: 0.94, metalness: 0.05 })
+      );
+      floor.rotation.x = -Math.PI / 2;
+      floor.receiveShadow = true;
+      scene.add(floor);
+
+      const platform = new THREE.Mesh(
+        new THREE.BoxGeometry(2.6, 0.014, 2.2),
+        new THREE.MeshStandardMaterial({ color: 0x141722, roughness: 0.86, metalness: 0.08 })
+      );
+      platform.position.y = 0.007;
+      platform.receiveShadow = true;
+      scene.add(platform);
+
+      const lineMat = new THREE.MeshStandardMaterial({ color: 0xe11d2e, roughness: 0.5, emissive: 0x3b060c });
+      const b1 = new THREE.Mesh(new THREE.BoxGeometry(2.64, 0.016, 0.032), lineMat);
+      b1.position.set(0, 0.008, 1.1);
+      const b2 = b1.clone();
+      b2.position.z = -1.1;
+      const b3 = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.016, 2.24), lineMat);
+      b3.position.set(-1.3, 0.008, 0);
+      const b4 = b3.clone();
+      b4.position.x = 1.3;
+      scene.add(b1, b2, b3, b4);
+
+      const grid = new THREE.GridHelper(10, 20, 0x232738, 0x161924);
+      grid.position.y = 0.002;
+      scene.add(grid);
+
+      buildAthleteModelR128(scene);
+      buildEquipmentR128(scene);
+      buildLaserGuidesR128(scene);
+      bindOrbitControls(viewport);
+
+      studio3D.ready = true;
+      select3DTest(active3DTest, active3DMvtIdx);
+
+      window.addEventListener('resize', resize3DRenderer);
+      requestAnimationFrame(loop3DStudio);
+    }
+
+    function buildAthleteModelR128(scene) {
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xd69e78, roughness: 0.52, metalness: 0.04 });
+      const shirtMat = new THREE.MeshStandardMaterial({ color: 0x1a1d27, roughness: 0.65, metalness: 0.08 });
+      const shortsMat = new THREE.MeshStandardMaterial({ color: 0xd91b2b, roughness: 0.58, metalness: 0.06 });
+      const beltMat = new THREE.MeshStandardMaterial({ color: 0x101218, roughness: 0.45, metalness: 0.2 });
+      const sleeveMat = new THREE.MeshStandardMaterial({ color: 0x141720, roughness: 0.5 });
+      const redMat = new THREE.MeshStandardMaterial({ color: 0xe11d2e, roughness: 0.45 });
+      const beardMat = new THREE.MeshStandardMaterial({ color: 0x221e1c, roughness: 0.85 });
+      const visorMat = new THREE.MeshStandardMaterial({ color: 0xe11d2e, roughness: 0.14, metalness: 0.9, emissive: 0x2d050a });
+      const shoeMat = new THREE.MeshStandardMaterial({ color: 0x161922, roughness: 0.6 });
+
+      const athleteRoot = new THREE.Group();
+      scene.add(athleteRoot);
+
+      // Bassin & short rouge
+      const pelvisGroup = new THREE.Group();
+      athleteRoot.add(pelvisGroup);
+
+      const pelvisCyl = new THREE.Mesh(new THREE.CylinderGeometry(0.155, 0.145, 0.17, 20), shortsMat);
+      pelvisCyl.scale.set(1.12, 1, 0.82);
+      pelvisCyl.castShadow = true;
+      pelvisGroup.add(pelvisCyl);
+
+      const gluteL = new THREE.Mesh(new THREE.SphereGeometry(0.104, 16, 14), shortsMat);
+      gluteL.position.set(-0.075, -0.02, -0.024);
+      const gluteR = gluteL.clone();
+      gluteR.position.x = 0.075;
+      pelvisGroup.add(gluteL, gluteR);
+
+      const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.156, 0.158, 0.064, 20), beltMat);
+      belt.scale.set(1.1, 1, 0.82);
+      belt.position.y = 0.085;
+      pelvisGroup.add(belt);
+
+      // Buste carbone CrossFit Valenton
+      const spineGroup = new THREE.Group();
+      spineGroup.position.set(0, 0.09, 0);
+      pelvisGroup.add(spineGroup);
+
+      const absTorso = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.145, 0.22, 20), shirtMat);
+      absTorso.position.y = 0.11;
+      absTorso.scale.set(1.12, 1, 0.78);
+      absTorso.castShadow = true;
+      spineGroup.add(absTorso);
+
+      const chestTorso = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.17, 0.26, 20), shirtMat);
+      chestTorso.position.y = 0.34;
+      chestTorso.scale.set(1.18, 1, 0.8);
+      chestTorso.castShadow = true;
+      spineGroup.add(chestTorso);
+
+      const pecL = new THREE.Mesh(new THREE.SphereGeometry(0.10, 16, 14), shirtMat);
+      pecL.scale.set(1.1, 0.85, 0.65);
+      pecL.position.set(-0.082, 0.36, 0.092);
+      const pecR = pecL.clone();
+      pecR.position.x = 0.082;
+      spineGroup.add(pecL, pecR);
+
+      const chestBadge = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.026, 0.015), redMat);
+      chestBadge.position.set(0, 0.38, 0.146);
+      spineGroup.add(chestBadge);
+
+      // Cou, tête, barbe & lunettes sport réfléchissantes
+      const neckGroup = new THREE.Group();
+      neckGroup.position.set(0, 0.48, 0.01);
+      spineGroup.add(neckGroup);
+
+      const neckMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.068, 0.09, 16), skinMat);
+      neckMesh.position.y = 0.04;
+      neckGroup.add(neckMesh);
+
+      const headGroup = new THREE.Group();
+      headGroup.position.y = 0.135;
+      neckGroup.add(headGroup);
+
+      const skull = new THREE.Mesh(new THREE.SphereGeometry(0.104, 20, 18), skinMat);
+      skull.scale.set(0.92, 1.08, 0.98);
+      skull.castShadow = true;
+      headGroup.add(skull);
+
+      const beard = new THREE.Mesh(new THREE.SphereGeometry(0.096, 18, 16), beardMat);
+      beard.scale.set(0.88, 0.95, 0.92);
+      beard.position.set(0, -0.048, 0.026);
+      headGroup.add(beard);
+
+      const visor = new THREE.Mesh(new THREE.CylinderGeometry(0.103, 0.101, 0.042, 20, 1, false, -1.1, 2.2), visorMat);
+      visor.position.set(0, 0.016, 0.008);
+      headGroup.add(visor);
+
+      const visorTop = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.105, 0.008, 20, 1, false, -1.25, 2.5), beltMat);
+      visorTop.position.set(0, 0.038, 0.008);
+      headGroup.add(visorTop);
+
+      const shoulderAnchorL = new THREE.Object3D();
+      shoulderAnchorL.position.set(-0.215, 0.43, 0);
+      const shoulderAnchorR = new THREE.Object3D();
+      shoulderAnchorR.position.set(0.215, 0.43, 0);
+      spineGroup.add(shoulderAnchorL, shoulderAnchorR);
+
+      const chinAnchor = new THREE.Object3D();
+      chinAnchor.position.set(0, -0.085, 0.08);
+      const earAnchor = new THREE.Object3D();
+      earAnchor.position.set(0, 0.01, 0);
+      headGroup.add(chinAnchor, earAnchor);
+
+      const hipAnchorL = new THREE.Object3D();
+      hipAnchorL.position.set(-0.105, -0.03, 0);
+      const hipAnchorR = new THREE.Object3D();
+      hipAnchorR.position.set(0.105, -0.03, 0);
+      pelvisGroup.add(hipAnchorL, hipAnchorR);
+
+      // Bras articulés (0.30 m + 0.27 m)
+      const LEN_UPPER_ARM = 0.30;
+      const LEN_FOREARM = 0.27;
+
+      function createArm() {
+        const upperGroup = new THREE.Group();
+        const deltoid = new THREE.Mesh(new THREE.SphereGeometry(0.072, 16, 14), shirtMat);
+        upperGroup.add(deltoid);
+        const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.064, 0.058, 0.09, 16), shirtMat);
+        sleeve.position.y = 0.045;
+        upperGroup.add(sleeve);
+        upperGroup.add(buildMuscleSegmentR128(LEN_UPPER_ARM, 0.056, 0.061, 0.046, skinMat));
+
+        const elbowSphere = new THREE.Mesh(new THREE.SphereGeometry(0.045, 14, 12), skinMat);
+        elbowSphere.position.y = LEN_UPPER_ARM;
+        upperGroup.add(elbowSphere);
+
+        const foreGroup = new THREE.Group();
+        foreGroup.add(buildMuscleSegmentR128(LEN_FOREARM, 0.047, 0.05, 0.035, skinMat));
+
+        const wristWrap = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.039, 0.045, 16), redMat);
+        wristWrap.position.y = LEN_FOREARM - 0.025;
+        foreGroup.add(wristWrap);
+
+        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.042, 14, 12), skinMat);
+        hand.scale.set(0.9, 1.15, 0.78);
+        hand.position.y = LEN_FOREARM + 0.015;
+        foreGroup.add(hand);
+
+        scene.add(upperGroup, foreGroup);
+        return { upperGroup, foreGroup };
+      }
+
+      const armL = createArm();
+      const armR = createArm();
+
+      // Jambes articulées (0.43 m + 0.42 m) avec genouillères et chaussures d'haltéro
+      const LEN_THIGH = 0.43;
+      const LEN_SHIN = 0.42;
+
+      function createLeg() {
+        const thighGroup = new THREE.Group();
+        thighGroup.add(new THREE.Mesh(new THREE.SphereGeometry(0.082, 16, 14), shortsMat));
+        const shortLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.084, 0.078, 0.18, 18), shortsMat);
+        shortLeg.position.y = 0.09;
+        thighGroup.add(shortLeg);
+        thighGroup.add(buildMuscleSegmentR128(LEN_THIGH, 0.08, 0.083, 0.058, skinMat));
+
+        const shinGroup = new THREE.Group();
+        const kneeSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.056, 0.11, 16), sleeveMat);
+        kneeSleeve.position.y = 0.02;
+        shinGroup.add(kneeSleeve);
+        const kneeBand = new THREE.Mesh(new THREE.CylinderGeometry(0.061, 0.061, 0.016, 16), redMat);
+        kneeBand.position.y = 0.02;
+        shinGroup.add(kneeBand);
+        shinGroup.add(buildMuscleSegmentR128(LEN_SHIN, 0.055, 0.062, 0.039, skinMat));
+
+        const footGroup = new THREE.Group();
+        const shoeBody = new THREE.Mesh(new THREE.BoxGeometry(0.096, 0.062, 0.23), shoeMat);
+        shoeBody.position.set(0, 0.036, 0.055);
+        shoeBody.castShadow = true;
+        const shoeSole = new THREE.Mesh(new THREE.BoxGeometry(0.102, 0.018, 0.242), redMat);
+        shoeSole.position.set(0, 0.009, 0.055);
+        footGroup.add(shoeBody, shoeSole);
+
+        scene.add(thighGroup, shinGroup, footGroup);
+        return { thighGroup, shinGroup, footGroup };
+      }
+
+      const legL = createLeg();
+      const legR = createLeg();
+
+      studio3D.rig = {
+        athleteRoot, pelvisGroup, spineGroup, neckGroup, headGroup,
+        shoulderAnchorL, shoulderAnchorR, hipAnchorL, hipAnchorR,
+        chinAnchor, earAnchor,
+        armL, armR, legL, legR,
+        LEN_UPPER_ARM, LEN_FOREARM, LEN_THIGH, LEN_SHIN
+      };
+    }
+
+    function buildEquipmentR128(scene) {
+      const steelMat = new THREE.MeshStandardMaterial({ color: 0x1b1f2a, roughness: 0.45, metalness: 0.75 });
+      const chromeMat = new THREE.MeshStandardMaterial({ color: 0xdbe2ea, roughness: 0.22, metalness: 0.92 });
+      const padMat = new THREE.MeshStandardMaterial({ color: 0x131620, roughness: 0.75 });
+      const redPlateMat = new THREE.MeshStandardMaterial({ color: 0xd91b2b, roughness: 0.42, metalness: 0.1 });
+      const bluePlateMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.45, metalness: 0.1 });
+      const yellowPlateMat = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.45, metalness: 0.1 });
+      const woodMat = new THREE.MeshStandardMaterial({ color: 0xc69c6d, roughness: 0.65 });
+      const strapMat = new THREE.MeshStandardMaterial({ color: 0x101218, roughness: 0.8 });
+
+      // Barre olympique + disques
+      const barbellGroup = new THREE.Group();
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 2.1, 16), chromeMat);
+      shaft.rotation.z = Math.PI / 2;
+      shaft.castShadow = true;
+      barbellGroup.add(shaft);
+
+      const slL = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.36, 16), chromeMat);
+      slL.rotation.z = Math.PI / 2;
+      slL.position.x = -0.86;
+      const slR = slL.clone();
+      slR.position.x = 0.86;
+      barbellGroup.add(slL, slR);
+
+      const platesHeavy = new THREE.Group();
+      const platesMedium = new THREE.Group();
+      const platesLight = new THREE.Group();
+
+      function addPlates(grp, xOff, thick, rad, mat) {
+        const pL = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, thick, 26), mat);
+        pL.rotation.z = Math.PI / 2;
+        pL.position.x = -xOff;
+        pL.castShadow = true;
+        const pR = pL.clone();
+        pR.position.x = xOff;
+        grp.add(pL, pR);
+      }
+      addPlates(platesHeavy, 0.72, 0.055, 0.225, redPlateMat);
+      addPlates(platesHeavy, 0.785, 0.055, 0.225, redPlateMat);
+      addPlates(platesHeavy, 0.845, 0.048, 0.225, bluePlateMat);
+
+      addPlates(platesMedium, 0.73, 0.055, 0.225, redPlateMat);
+      addPlates(platesMedium, 0.79, 0.042, 0.225, yellowPlateMat);
+
+      addPlates(platesLight, 0.73, 0.042, 0.225, yellowPlateMat);
+
+      barbellGroup.add(platesHeavy, platesMedium, platesLight);
+      scene.add(barbellGroup);
+
+      // Banc de développé couché
+      const benchGroup = new THREE.Group();
+      const pad = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.07, 1.26), padMat);
+      pad.position.set(0, 0.42, -0.15);
+      pad.castShadow = true;
+      benchGroup.add(pad);
+      const legF = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.40, 0.06), steelMat);
+      legF.position.set(0, 0.20, 0.38);
+      const legB = legF.clone();
+      legB.position.z = -0.65;
+      const upL = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.12, 0.06), steelMat);
+      upL.position.set(-0.56, 0.56, -0.54);
+      const upR = upL.clone();
+      upR.position.x = 0.56;
+      const cupL = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.04, 0.12), redPlateMat);
+      cupL.position.set(-0.56, 0.92, -0.48);
+      const cupR = cupL.clone();
+      cupR.position.x = 0.56;
+      benchGroup.add(legF, legB, upL, upR, cupL, cupR);
+      scene.add(benchGroup);
+
+      // Rig de traction
+      const rigGroup = new THREE.Group();
+      const postL = new THREE.Mesh(new THREE.BoxGeometry(0.075, 2.55, 0.075), steelMat);
+      postL.position.set(-0.75, 1.275, 0);
+      const postR = postL.clone();
+      postR.position.x = 0.75;
+      const pullBar = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.54, 16), chromeMat);
+      pullBar.rotation.z = Math.PI / 2;
+      pullBar.position.set(0, 2.35, 0);
+      rigGroup.add(postL, postR, pullBar);
+      scene.add(rigGroup);
+
+      // Portique & Anneaux de gymnastique
+      const ringsGroup = new THREE.Group();
+      const beam = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.08, 0.08), steelMat);
+      beam.position.set(0, 3.15, 0);
+      const rpL = new THREE.Mesh(new THREE.BoxGeometry(0.075, 3.18, 0.075), steelMat);
+      rpL.position.set(-0.82, 1.59, 0);
+      const rpR = rpL.clone();
+      rpR.position.x = 0.82;
+      const ringL = new THREE.Mesh(new THREE.TorusGeometry(0.095, 0.016, 14, 28), woodMat);
+      ringL.rotation.y = Math.PI / 2;
+      const ringR = ringL.clone();
+      const strapL = new THREE.Mesh(new THREE.BoxGeometry(0.032, 1.0, 0.01), strapMat);
+      const strapR = strapL.clone();
+      ringsGroup.add(beam, rpL, rpR, ringL, ringR, strapL, strapR);
+      scene.add(ringsGroup);
+
+      // Parallettes + mur vitré HSPU
+      const hspuGroup = new THREE.Group();
+      [-0.31, 0.31].forEach((xPos) => {
+        const hdl = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.44, 16), chromeMat);
+        hdl.rotation.x = Math.PI / 2;
+        hdl.position.set(xPos, 0.16, 0);
+        const f1 = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.15, 0.04), steelMat);
+        f1.position.set(xPos, 0.075, 0.19);
+        const f2 = f1.clone();
+        f2.position.z = -0.19;
+        hspuGroup.add(hdl, f1, f2);
+      });
+      const wall = new THREE.Mesh(
+        new THREE.BoxGeometry(1.4, 2.35, 0.025),
+        new THREE.MeshStandardMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.13, roughness: 0.2, side: THREE.DoubleSide })
+      );
+      wall.position.set(0, 1.175, -0.34);
+      hspuGroup.add(wall);
+      scene.add(hspuGroup);
+
+      // Piste de course 800 m
+      const trackGroup = new THREE.Group();
+      const stripeMat = new THREE.MeshBasicMaterial({ color: 0xe11d2e });
+      const trackStripes = [];
+      for (let i = 0; i < 7; i++) {
+        const st = new THREE.Mesh(new THREE.PlaneGeometry(0.11, 0.34), stripeMat);
+        st.rotation.x = -Math.PI / 2;
+        st.position.set(0, 0.015, -1.05 + i * 0.35);
+        trackGroup.add(st);
+        trackStripes.push(st);
+      }
+      scene.add(trackGroup);
+
+      studio3D.props = {
+        barbellGroup, platesHeavy, platesMedium, platesLight,
+        benchGroup, rigGroup, ringsGroup, ringL, ringR, strapL, strapR,
+        hspuGroup, trackGroup, trackStripes
+      };
+    }
+
+    function buildLaserGuidesR128(scene) {
+      const planeMat = new THREE.MeshBasicMaterial({
+        color: 0x10b981,
+        transparent: true,
+        opacity: 0.18,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      });
+      const laserDisc = new THREE.Mesh(new THREE.CircleGeometry(0.68, 36), planeMat);
+      laserDisc.rotation.x = -Math.PI / 2;
+
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0x10b981, side: THREE.DoubleSide });
+      const laserRing = new THREE.Mesh(new THREE.RingGeometry(0.66, 0.69, 44), ringMat);
+      laserRing.rotation.x = -Math.PI / 2;
+
+      scene.add(laserDisc, laserRing);
+      studio3D.guides = { laserDisc, laserRing, planeMat, ringMat };
+    }
+
+    function updateLaserPlane(visible, yPos, isValid) {
+      const g = studio3D.guides;
+      if (!g.laserDisc) return;
+      const show = studio3D.showGuides && visible;
+      g.laserDisc.visible = show;
+      g.laserRing.visible = show;
+      if (!show) return;
+      g.laserDisc.position.y = yPos;
+      g.laserRing.position.y = yPos + 0.001;
+      const col = isValid ? 0x10b981 : 0xf59e0b;
+      g.planeMat.color.setHex(col);
+      g.ringMat.color.setHex(col);
+      g.planeMat.opacity = isValid ? 0.24 : 0.12;
+    }
+
+    function applyFullBodyIK(targets) {
+      const r = studio3D.rig;
+      r.athleteRoot.updateMatrixWorld(true);
+
+      const shL = new THREE.Vector3();
+      const shR = new THREE.Vector3();
+      const hpL = new THREE.Vector3();
+      const hpR = new THREE.Vector3();
+      r.shoulderAnchorL.getWorldPosition(shL);
+      r.shoulderAnchorR.getWorldPosition(shR);
+      r.hipAnchorL.getWorldPosition(hpL);
+      r.hipAnchorR.getWorldPosition(hpR);
+
+      const ikArmL = solveTwoBoneIK(shL, targets.handL, r.LEN_UPPER_ARM, r.LEN_FOREARM, targets.elbowPoleL);
+      orientSegment(r.armL.upperGroup, shL, ikArmL.midPos);
+      orientSegment(r.armL.foreGroup, ikArmL.midPos, ikArmL.endPos);
+
+      const ikArmR = solveTwoBoneIK(shR, targets.handR, r.LEN_UPPER_ARM, r.LEN_FOREARM, targets.elbowPoleR);
+      orientSegment(r.armR.upperGroup, shR, ikArmR.midPos);
+      orientSegment(r.armR.foreGroup, ikArmR.midPos, ikArmR.endPos);
+
+      const ikLegL = solveTwoBoneIK(hpL, targets.ankleL, r.LEN_THIGH, r.LEN_SHIN, targets.kneePoleL);
+      orientSegment(r.legL.thighGroup, hpL, ikLegL.midPos);
+      orientSegment(r.legL.shinGroup, ikLegL.midPos, ikLegL.endPos);
+
+      const ikLegR = solveTwoBoneIK(hpR, targets.ankleR, r.LEN_THIGH, r.LEN_SHIN, targets.kneePoleR);
+      orientSegment(r.legR.thighGroup, hpR, ikLegR.midPos);
+      orientSegment(r.legR.shinGroup, ikLegR.midPos, ikLegR.endPos);
+
+      r.legL.footGroup.position.set(ikLegL.endPos.x, ikLegL.endPos.y - 0.055, ikLegL.endPos.z);
+      r.legL.footGroup.rotation.set(targets.footPitchL || 0, targets.footYawL || -0.1, 0);
+
+      r.legR.footGroup.position.set(ikLegR.endPos.x, ikLegR.endPos.y - 0.055, ikLegR.endPos.z);
+      r.legR.footGroup.rotation.set(targets.footPitchR || 0, targets.footYawR || 0.1, 0);
+
+      return { ikLegL, ikLegR };
+    }
+
+    function hideAll3DProps() {
+      const p = studio3D.props;
+      p.barbellGroup.visible = false;
+      p.platesHeavy.visible = false;
+      p.platesMedium.visible = false;
+      p.platesLight.visible = false;
+      p.benchGroup.visible = false;
+      p.rigGroup.visible = false;
+      p.ringsGroup.visible = false;
+      p.hspuGroup.visible = false;
+      p.trackGroup.visible = false;
+    }
+
+    function evaluate3DPose(mvtId, p) {
+      const r = studio3D.rig;
+      const pr = studio3D.props;
+      hideAll3DProps();
+
+      r.pelvisGroup.rotation.set(0, 0, 0);
+      r.spineGroup.rotation.set(0, 0, 0);
+      r.neckGroup.rotation.set(0, 0, 0);
+
+      let phaseTxt = '';
+      let valid = false;
+
+      if (mvtId === 'bench') {
+        pr.benchGroup.visible = true;
+        pr.barbellGroup.visible = true;
+        pr.platesHeavy.visible = true;
+
+        let t = 0;
+        if (p < 0.44) {
+          t = smooth01(p / 0.44);
+          phaseTxt = 'Descente contrôlée · Coudes à ~45°';
+        } else if (p < 0.56) {
+          t = 1;
+          phaseTxt = 'Contact franc sur la poitrine ✓';
+          valid = true;
+        } else if (p < 0.88) {
+          t = 1 - smooth01((p - 0.56) / 0.32);
+          phaseTxt = 'Poussée explosive vers les supports';
+        } else {
+          t = 0;
+          phaseTxt = 'Verrouillage complet des coudes ✓ (30 s vers tractions)';
+          valid = true;
+        }
+
+        r.pelvisGroup.position.set(0, 0.50, 0.16);
+        r.pelvisGroup.rotation.x = -Math.PI / 2 + 0.07;
+        r.spineGroup.rotation.x = -0.08;
+        r.neckGroup.rotation.x = 0.12;
+
+        const barY = lerp(1.01, 0.675, t);
+        const barZ = lerp(-0.34, -0.26, t);
+        pr.barbellGroup.position.set(0, barY, barZ);
+
+        applyFullBodyIK({
+          handL: new THREE.Vector3(-0.36, barY, barZ),
+          handR: new THREE.Vector3(0.36, barY, barZ),
+          elbowPoleL: new THREE.Vector3(-0.65, 0.35, 0.08),
+          elbowPoleR: new THREE.Vector3(0.65, 0.35, 0.08),
+          ankleL: new THREE.Vector3(-0.32, 0.055, 0.42),
+          ankleR: new THREE.Vector3(0.32, 0.055, 0.42),
+          kneePoleL: new THREE.Vector3(-0.42, 0.55, 0.32),
+          kneePoleR: new THREE.Vector3(0.42, 0.55, 0.32),
+          footYawL: -0.22,
+          footYawR: 0.22
+        });
+        updateLaserPlane(true, 0.68, valid);
+      }
+
+      else if (mvtId === 'pullup') {
+        pr.rigGroup.visible = true;
+        const barY = 2.35;
+        let pull = 0, kipZ = 0;
+
+        if (p < 0.18) {
+          pull = 0;
+          kipZ = Math.sin(smooth01(p / 0.18) * Math.PI) * 0.09;
+          phaseTxt = 'Dead Hang · Bras complètement tendus ✓';
+          valid = true;
+        } else if (p < 0.50) {
+          const u = smooth01((p - 0.18) / 0.32);
+          pull = u;
+          kipZ = -Math.sin(u * Math.PI) * 0.10;
+          phaseTxt = 'Tirage dynamique vers la barre';
+        } else if (p < 0.62) {
+          pull = 1;
+          kipZ = -0.05;
+          phaseTxt = 'Menton nettement AU-DESSUS de la barre ✓';
+          valid = true;
+        } else {
+          pull = 1 - smooth01((p - 0.62) / 0.38);
+          phaseTxt = 'Redescente jusqu\'à l\'extension complète';
+        }
+
+        const pelvisY = lerp(1.30, 1.80, pull);
+        r.pelvisGroup.position.set(0, pelvisY, kipZ);
+        r.pelvisGroup.rotation.x = kipZ * 0.9 - pull * 0.12;
+        r.spineGroup.rotation.x = -pull * 0.14;
+        r.neckGroup.rotation.x = -pull * 0.18;
+
+        const swingZ = kipZ * 1.4 - pull * 0.14;
+        applyFullBodyIK({
+          handL: new THREE.Vector3(-0.32, barY, 0),
+          handR: new THREE.Vector3(0.32, barY, 0),
+          elbowPoleL: new THREE.Vector3(-0.68, barY - 0.55, -0.25),
+          elbowPoleR: new THREE.Vector3(0.68, barY - 0.55, -0.25),
+          ankleL: new THREE.Vector3(-0.09, pelvisY - 0.83, swingZ),
+          ankleR: new THREE.Vector3(0.09, pelvisY - 0.83, swingZ),
+          kneePoleL: new THREE.Vector3(-0.1, pelvisY - 0.42, 0.35 + swingZ),
+          kneePoleR: new THREE.Vector3(0.1, pelvisY - 0.42, 0.35 + swingZ),
+          footPitchL: 0.35,
+          footPitchR: 0.35
+        });
+
+        const chinW = new THREE.Vector3();
+        r.chinAnchor.getWorldPosition(chinW);
+        updateLaserPlane(true, barY, chinW.y > barY + 0.01);
+      }
+
+      else if (mvtId === 'cleanjerk') {
+        pr.barbellGroup.visible = true;
+        pr.platesMedium.visible = true;
+
+        let pelvisY = 0.92, pelvisZ = 0, lean = 0, barY = 0.225, barZ = 0.17, frontRack = 0;
+
+        if (p < 0.22) {
+          const u = smooth01(p / 0.22);
+          pelvisY = lerp(0.58, 0.96, u);
+          pelvisZ = lerp(-0.14, 0.03, u);
+          lean = lerp(0.72, -0.06, u);
+          barY = lerp(0.225, 1.08, Math.pow(u, 0.9));
+          barZ = lerp(0.17, 0.15, u);
+          phaseTxt = p < 0.07 ? 'Touch & Go au sol (interdit de poser !) ✓' : 'Tirage & Triple extension';
+          valid = p < 0.07;
+        } else if (p < 0.46) {
+          const u = smooth01((p - 0.22) / 0.24);
+          const dip = Math.sin(u * Math.PI);
+          pelvisY = lerp(0.96, 0.92, u) - dip * 0.42;
+          pelvisZ = -dip * 0.08;
+          lean = dip * 0.22;
+          barY = lerp(1.08, 1.42, smooth01(Math.min(1, u * 1.5))) - dip * 0.34;
+          barZ = 0.15;
+          frontRack = smooth01(Math.min(1, u * 2.0));
+          phaseTxt = 'Passage sous la barre · Front Rack (repos autorisé)';
+        } else if (p < 0.78) {
+          const u = (p - 0.46) / 0.32;
+          if (u < 0.28) {
+            const d = Math.sin((u / 0.28) * Math.PI);
+            pelvisY = 0.92 - d * 0.15;
+            barY = 1.42 - d * 0.15;
+            barZ = 0.15;
+            frontRack = 1;
+            phaseTxt = 'Appel vertical (Dip & Drive)';
+          } else if (u < 0.72) {
+            const j = smooth01((u - 0.28) / 0.44);
+            pelvisY = 0.92 - Math.sin(j * Math.PI) * 0.16;
+            barY = lerp(1.42, 2.13, j);
+            barZ = lerp(0.15, 0.01, j);
+            frontRack = 1 - j;
+            phaseTxt = 'Jeté & verrouillage au-dessus de la tête';
+          } else {
+            pelvisY = 0.92;
+            barY = 2.14;
+            barZ = 0;
+            frontRack = 0;
+            phaseTxt = 'Jeté verrouillé bras tendus Overhead ✓';
+            valid = true;
+          }
+        } else {
+          const u = smooth01((p - 0.78) / 0.22);
+          pelvisY = lerp(0.92, 0.58, Math.pow(u, 1.3));
+          pelvisZ = lerp(0, -0.14, u);
+          lean = lerp(0, 0.72, Math.pow(u, 1.2));
+          barY = lerp(2.14, 0.225, u);
+          barZ = lerp(0, 0.17, smooth01(Math.min(1, u * 1.4)));
+          frontRack = u < 0.4 ? Math.sin((u / 0.4) * Math.PI) * 0.6 : 0;
+          phaseTxt = 'Redescente contrôlée vers Touch & Go';
+        }
+
+        r.pelvisGroup.position.set(0, pelvisY, pelvisZ);
+        r.pelvisGroup.rotation.x = lean * 0.45;
+        r.spineGroup.rotation.x = lean * 0.55;
+        r.neckGroup.rotation.x = -lean * 0.65;
+        pr.barbellGroup.position.set(0, barY, barZ);
+
+        const poleZ = lerp(-0.35, 0.68, frontRack);
+        const poleY = lerp(barY - 0.22, barY - 0.04, frontRack);
+        const poleX = lerp(0.62, 0.28, frontRack);
+
+        applyFullBodyIK({
+          handL: new THREE.Vector3(-0.30, barY, barZ),
+          handR: new THREE.Vector3(0.30, barY, barZ),
+          elbowPoleL: new THREE.Vector3(-poleX, poleY, poleZ),
+          elbowPoleR: new THREE.Vector3(poleX, poleY, poleZ),
+          ankleL: new THREE.Vector3(-0.17, 0.055, 0),
+          ankleR: new THREE.Vector3(0.17, 0.055, 0),
+          kneePoleL: new THREE.Vector3(-0.24, 0.52, 0.48),
+          kneePoleR: new THREE.Vector3(0.24, 0.52, 0.48),
+          footYawL: -0.14,
+          footYawR: 0.14
+        });
+        updateLaserPlane(true, 2.10, valid && barY > 2.05);
+      }
+
+      else if (mvtId === 'squat') {
+        let depth = 0;
+        if (p < 0.42) {
+          depth = smooth01(p / 0.42);
+          phaseTxt = 'Descente · Genoux dans l\'axe des pointes de pieds';
+        } else if (p < 0.56) {
+          depth = 1;
+          phaseTxt = 'Creux de la hanche SOUS la parallèle ✓';
+          valid = true;
+        } else if (p < 0.88) {
+          depth = 1 - smooth01((p - 0.56) / 0.32);
+          phaseTxt = 'Remontée dynamique';
+        } else {
+          depth = 0;
+          phaseTxt = 'Extension complète Hanches & Genoux ✓';
+          valid = true;
+        }
+
+        const pelvisY = lerp(0.92, 0.42, depth);
+        const pelvisZ = lerp(0, -0.15, depth);
+        const lean = lerp(0, 0.38, depth);
+
+        r.pelvisGroup.position.set(0, pelvisY, pelvisZ);
+        r.pelvisGroup.rotation.x = lean * 0.45;
+        r.spineGroup.rotation.x = lean * 0.55;
+        r.neckGroup.rotation.x = -lean * 0.7;
+
+        const handY = lerp(0.76, 1.05, depth);
+        const handZ = lerp(0.06, 0.46, depth);
+        const handX = lerp(0.24, 0.15, depth);
+
+        const ikRes = applyFullBodyIK({
+          handL: new THREE.Vector3(-handX, handY, handZ),
+          handR: new THREE.Vector3(handX, handY, handZ),
+          elbowPoleL: new THREE.Vector3(-0.45, handY - 0.25, -0.25),
+          elbowPoleR: new THREE.Vector3(0.45, handY - 0.25, -0.25),
+          ankleL: new THREE.Vector3(-0.19, 0.055, 0),
+          ankleR: new THREE.Vector3(0.19, 0.055, 0),
+          kneePoleL: new THREE.Vector3(-0.30, 0.48, 0.52),
+          kneePoleR: new THREE.Vector3(0.30, 0.48, 0.52),
+          footYawL: -0.20,
+          footYawR: 0.20
+        });
+
+        const kneeY = (ikRes.ikLegL.midPos.y + ikRes.ikLegR.midPos.y) * 0.5;
+        updateLaserPlane(true, kneeY, pelvisY < kneeY - 0.02);
+      }
+
+      else if (mvtId === 'muscleup') {
+        pr.ringsGroup.visible = true;
+        const ringY = 2.08;
+        let pelvisY = 1.06, pelvisZ = 0, lean = 0, spread = 0.27, dipMode = 0, pike = 0;
+
+        if (p < 0.24) {
+          const sw = Math.sin((p / 0.24) * Math.PI * 2);
+          pelvisY = 1.05;
+          pelvisZ = sw * 0.11;
+          lean = -sw * 0.22;
+          pike = Math.max(0, -sw) * 0.35;
+          phaseTxt = 'Suspension bras tendus & Kipping';
+        } else if (p < 0.48) {
+          const u = smooth01((p - 0.24) / 0.24);
+          pelvisY = lerp(1.05, 1.56, u);
+          pelvisZ = lerp(-0.08, -0.18, Math.sin(u * Math.PI));
+          lean = lerp(0.1, -0.35, Math.sin(u * Math.PI));
+          spread = lerp(0.27, 0.29, u);
+          pike = Math.sin(u * Math.PI) * 0.45;
+          phaseTxt = 'Tirage puissant des hanches vers les anneaux';
+        } else if (p < 0.68) {
+          const u = smooth01((p - 0.48) / 0.20);
+          pelvisY = lerp(1.56, 1.76, u);
+          pelvisZ = lerp(-0.12, 0.02, u);
+          lean = lerp(0.55, 0.22, u);
+          spread = 0.28;
+          dipMode = u;
+          pike = lerp(0.3, 0.1, u);
+          phaseTxt = 'Transition rapide au-dessus des anneaux';
+        } else if (p < 0.88) {
+          const u = smooth01((p - 0.68) / 0.20);
+          pelvisY = lerp(1.76, 2.04, u);
+          pelvisZ = 0.02;
+          lean = lerp(0.22, 0.04, u);
+          spread = 0.26;
+          dipMode = 1;
+          phaseTxt = u > 0.7 ? 'Appui haut bras verrouillés ✓' : 'Poussée finale (Ring Dip)';
+          valid = u > 0.7;
+        } else {
+          const u = smooth01((p - 0.88) / 0.12);
+          pelvisY = lerp(2.04, 1.05, u);
+          dipMode = 1 - u;
+          phaseTxt = 'Redescente en suspension complète';
+        }
+
+        pr.ringL.position.set(-spread, ringY, 0);
+        pr.ringR.position.set(spread, ringY, 0);
+        const strapLen = 3.15 - (ringY + 0.09);
+        pr.strapL.scale.y = strapLen;
+        pr.strapL.position.set(-spread, ringY + 0.09 + strapLen / 2, 0);
+        pr.strapR.scale.y = strapLen;
+        pr.strapR.position.set(spread, ringY + 0.09 + strapLen / 2, 0);
+
+        r.pelvisGroup.position.set(0, pelvisY, pelvisZ);
+        r.pelvisGroup.rotation.x = lean * 0.5;
+        r.spineGroup.rotation.x = lean * 0.5;
+
+        applyFullBodyIK({
+          handL: new THREE.Vector3(-spread, ringY - 0.04, 0),
+          handR: new THREE.Vector3(spread, ringY - 0.04, 0),
+          elbowPoleL: new THREE.Vector3(-0.55, lerp(ringY - 0.5, ringY + 0.28, dipMode), lerp(-0.32, -0.55, dipMode)),
+          elbowPoleR: new THREE.Vector3(0.55, lerp(ringY - 0.5, ringY + 0.28, dipMode), lerp(-0.32, -0.55, dipMode)),
+          ankleL: new THREE.Vector3(-0.09, pelvisY - 0.82 + pike * 0.35, pelvisZ + pike * 0.65),
+          ankleR: new THREE.Vector3(0.09, pelvisY - 0.82 + pike * 0.35, pelvisZ + pike * 0.65),
+          kneePoleL: new THREE.Vector3(-0.1, pelvisY - 0.38, 0.42 + pike * 0.4),
+          kneePoleR: new THREE.Vector3(0.1, pelvisY - 0.38, 0.42 + pike * 0.4),
+          footPitchL: 0.3,
+          footPitchR: 0.3
+        });
+        updateLaserPlane(true, ringY, valid);
+      }
+
+      else if (mvtId === 'deadlift') {
+        pr.barbellGroup.visible = true;
+        pr.platesHeavy.visible = true;
+
+        let lift = 0;
+        if (p < 0.14) {
+          lift = 0;
+          phaseTxt = 'Mise en tension · Dos fixé, barre contre les tibias';
+        } else if (p < 0.52) {
+          lift = smooth01((p - 0.14) / 0.38);
+          phaseTxt = 'Tirage continu depuis le sol';
+        } else if (p < 0.68) {
+          lift = 1;
+          phaseTxt = 'Lockout complet : Hanches & Genoux verrouillés ✓';
+          valid = true;
+        } else {
+          lift = 1 - smooth01((p - 0.68) / 0.32);
+          phaseTxt = 'Redescente contrôlée au sol';
+        }
+
+        const pelvisY = lerp(0.62, 0.93, lift);
+        const pelvisZ = lerp(-0.18, 0.01, lift);
+        const lean = lerp(0.86, -0.03, lift);
+        const barY = lerp(0.225, 0.82, lift);
+        const barZ = lerp(0.15, 0.14, lift);
+
+        r.pelvisGroup.position.set(0, pelvisY, pelvisZ);
+        r.pelvisGroup.rotation.x = lean * 0.48;
+        r.spineGroup.rotation.x = lean * 0.52;
+        r.neckGroup.rotation.x = -lean * 0.55;
+        pr.barbellGroup.position.set(0, barY, barZ);
+
+        applyFullBodyIK({
+          handL: new THREE.Vector3(-0.27, barY, barZ),
+          handR: new THREE.Vector3(0.27, barY, barZ),
+          elbowPoleL: new THREE.Vector3(-0.55, barY + 0.25, -0.25),
+          elbowPoleR: new THREE.Vector3(0.55, barY + 0.25, -0.25),
+          ankleL: new THREE.Vector3(-0.14, 0.055, 0),
+          ankleR: new THREE.Vector3(0.14, 0.055, 0),
+          kneePoleL: new THREE.Vector3(-0.18, 0.5, 0.45),
+          kneePoleR: new THREE.Vector3(0.18, 0.5, 0.45),
+          footYawL: -0.08,
+          footYawR: 0.08
+        });
+        updateLaserPlane(true, 0.82, valid);
+      }
+
+      else if (mvtId === 'hspu') {
+        pr.hspuGroup.visible = true;
+        const handY = 0.175;
+        let depth = 0, tuck = 0;
+
+        if (p < 0.40) {
+          depth = smooth01(p / 0.40);
+          phaseTxt = 'Descente contrôlée entre les parallettes';
+        } else if (p < 0.55) {
+          depth = 1;
+          tuck = smooth01((p - 0.40) / 0.15) * 0.45;
+          phaseTxt = 'DÉFICIT VALIDÉ : Oreilles sous les mains ✓';
+          valid = true;
+        } else if (p < 0.86) {
+          const u = smooth01((p - 0.55) / 0.31);
+          depth = 1 - u;
+          tuck = (1 - u) * 0.45;
+          phaseTxt = 'Poussée verticale vers l\'appui tendu';
+        } else {
+          depth = 0;
+          phaseTxt = 'Bras complètement verrouillés contre le mur ✓';
+          valid = true;
+        }
+
+        const pelvisY = lerp(1.22, 0.77, depth);
+        r.pelvisGroup.position.set(0, pelvisY, -0.06);
+        r.pelvisGroup.rotation.set(Math.PI - 0.05, 0, 0);
+        r.spineGroup.rotation.set(0.04, 0, 0);
+        r.neckGroup.rotation.set(-0.08, 0, 0);
+
+        const ankleY = lerp(2.04, 1.48, Math.max(depth * 0.55, tuck));
+        const ankleZ = lerp(-0.26, 0.06, tuck);
+
+        applyFullBodyIK({
+          handL: new THREE.Vector3(-0.31, handY, 0.02),
+          handR: new THREE.Vector3(0.31, handY, 0.02),
+          elbowPoleL: new THREE.Vector3(-0.48, handY + 0.30, 0.42),
+          elbowPoleR: new THREE.Vector3(0.48, handY + 0.30, 0.42),
+          ankleL: new THREE.Vector3(-0.11, ankleY, ankleZ),
+          ankleR: new THREE.Vector3(0.11, ankleY, ankleZ),
+          kneePoleL: new THREE.Vector3(-0.16, pelvisY + 0.35, 0.46),
+          kneePoleR: new THREE.Vector3(0.16, pelvisY + 0.35, 0.46),
+          footPitchL: Math.PI,
+          footPitchR: Math.PI
+        });
+
+        const earW = new THREE.Vector3();
+        r.earAnchor.getWorldPosition(earW);
+        updateLaserPlane(true, 0.165, earW.y < 0.165);
+      }
+
+      else if (mvtId === 'run') {
+        pr.trackGroup.visible = true;
+        pr.trackStripes.forEach((st, i) => {
+          let z = -1.05 + ((i * 0.35 - p * 1.4) % 2.45);
+          if (z < -1.22) z += 2.45;
+          st.position.z = z;
+        });
+
+        const a = p * Math.PI * 2;
+        const bounce = Math.abs(Math.sin(a)) * 0.065;
+        r.pelvisGroup.position.set(0, 0.90 + bounce, 0);
+        r.pelvisGroup.rotation.set(0.14, Math.sin(a) * 0.08, 0);
+        r.spineGroup.rotation.set(0.08, -Math.sin(a) * 0.14, 0);
+        r.neckGroup.rotation.set(-0.16, 0, 0);
+
+        const footCycle = (ang, xSide) => {
+          const s = Math.sin(ang);
+          const c = Math.cos(ang);
+          return {
+            pos: new THREE.Vector3(xSide, 0.055 + Math.max(0, c) * 0.24, s * 0.38),
+            pitch: -s * 0.45 + (c > 0 ? 0.35 : 0)
+          };
+        };
+        const fL = footCycle(a, -0.11);
+        const fR = footCycle(a + Math.PI, 0.11);
+        const swL = -Math.sin(a);
+        const swR = Math.sin(a);
+
+        applyFullBodyIK({
+          handL: new THREE.Vector3(-0.24, 1.04 + swL * 0.12, 0.14 + swL * 0.24),
+          handR: new THREE.Vector3(0.24, 1.04 + swR * 0.12, 0.14 + swR * 0.24),
+          elbowPoleL: new THREE.Vector3(-0.42, 0.92, -0.36),
+          elbowPoleR: new THREE.Vector3(0.42, 0.92, -0.36),
+          ankleL: fL.pos,
+          ankleR: fR.pos,
+          kneePoleL: new THREE.Vector3(-0.12, 0.55, 0.58 + fL.pos.z * 0.5),
+          kneePoleR: new THREE.Vector3(0.12, 0.55, 0.58 + fR.pos.z * 0.5),
+          footPitchL: fL.pitch,
+          footPitchR: fR.pitch,
+          footYawL: 0,
+          footYawR: 0
+        });
+
+        phaseTxt = 'Course 800 m · Cadence régulière avant les thrusters';
+        updateLaserPlane(false, 0, false);
+      }
+
+      else if (mvtId === 'thruster') {
+        pr.barbellGroup.visible = true;
+        pr.platesLight.visible = true;
+
+        let sq = 0, prT = 0;
+        if (p < 0.34) {
+          sq = smooth01(p / 0.34);
+          phaseTxt = 'Descente en Front Squat (34 kg)';
+        } else if (p < 0.44) {
+          sq = 1;
+          phaseTxt = 'Squat complet SOUS la parallèle ✓';
+          valid = true;
+        } else if (p < 0.76) {
+          const u = smooth01((p - 0.44) / 0.32);
+          sq = 1 - smooth01(Math.min(1, u * 1.35));
+          prT = Math.pow(u, 1.15);
+          phaseTxt = 'Propulsion continue en une seule poussée';
+        } else if (p < 0.88) {
+          prT = 1;
+          phaseTxt = 'Verrouillage complet 34 kg bras tendus ✓';
+          valid = true;
+        } else {
+          prT = 1 - smooth01((p - 0.88) / 0.12);
+          phaseTxt = 'Retour fluide en Front Rack';
+        }
+
+        const pelvisY = lerp(0.92, 0.42, sq);
+        const pelvisZ = lerp(0, -0.14, sq);
+        const lean = lerp(0, 0.34, sq);
+
+        r.pelvisGroup.position.set(0, pelvisY, pelvisZ);
+        r.pelvisGroup.rotation.x = lean * 0.45;
+        r.spineGroup.rotation.x = lean * 0.55;
+        r.neckGroup.rotation.x = -lean * 0.65;
+
+        const barY = lerp(pelvisY + 0.50, 2.13, prT);
+        const barZ = lerp(0.15, 0, prT);
+        pr.barbellGroup.position.set(0, barY, barZ);
+
+        const ikRes = applyFullBodyIK({
+          handL: new THREE.Vector3(-0.29, barY, barZ),
+          handR: new THREE.Vector3(0.29, barY, barZ),
+          elbowPoleL: new THREE.Vector3(-lerp(0.30, 0.60, prT), barY - 0.12, lerp(0.62, -0.30, prT)),
+          elbowPoleR: new THREE.Vector3(lerp(0.30, 0.60, prT), barY - 0.12, lerp(0.62, -0.30, prT)),
+          ankleL: new THREE.Vector3(-0.18, 0.055, 0),
+          ankleR: new THREE.Vector3(0.18, 0.055, 0),
+          kneePoleL: new THREE.Vector3(-0.28, 0.48, 0.50),
+          kneePoleR: new THREE.Vector3(0.28, 0.48, 0.50),
+          footYawL: -0.18,
+          footYawR: 0.18
+        });
+
+        const kneeY = (ikRes.ikLegL.midPos.y + ikRes.ikLegR.midPos.y) * 0.5;
+        updateLaserPlane(true, prT > 0.7 ? 2.08 : kneeY, valid);
+      }
+
+      else if (mvtId === 'lpullup') {
+        pr.rigGroup.visible = true;
+        const barY = 2.35;
+        let pull = 0;
+
+        if (p < 0.16) {
+          pull = 0;
+          phaseTxt = 'Dead Hang bras tendus + Équerre L-Sit à 90° ✓';
+          valid = true;
+        } else if (p < 0.52) {
+          pull = smooth01((p - 0.16) / 0.36);
+          phaseTxt = 'Tirage en maintenant les jambes tendues devant soi';
+        } else if (p < 0.66) {
+          pull = 1;
+          phaseTxt = 'Menton > Barre + Talons au-dessus des fesses ✓';
+          valid = true;
+        } else {
+          pull = 1 - smooth01((p - 0.66) / 0.34);
+          phaseTxt = 'Redescente contrôlée en L strict';
+        }
+
+        const pelvisY = lerp(1.30, 1.80, pull);
+        const pelvisZ = -0.06;
+        r.pelvisGroup.position.set(0, pelvisY, pelvisZ);
+        r.pelvisGroup.rotation.x = -0.08;
+        r.spineGroup.rotation.x = -0.05;
+
+        applyFullBodyIK({
+          handL: new THREE.Vector3(-0.31, barY, 0),
+          handR: new THREE.Vector3(0.31, barY, 0),
+          elbowPoleL: new THREE.Vector3(-0.65, barY - 0.55, -0.25),
+          elbowPoleR: new THREE.Vector3(0.65, barY - 0.55, -0.25),
+          ankleL: new THREE.Vector3(-0.085, pelvisY + 0.01, pelvisZ + 0.82),
+          ankleR: new THREE.Vector3(0.085, pelvisY + 0.01, pelvisZ + 0.82),
+          kneePoleL: new THREE.Vector3(-0.09, pelvisY + 0.45, pelvisZ + 0.40),
+          kneePoleR: new THREE.Vector3(0.09, pelvisY + 0.45, pelvisZ + 0.40),
+          footPitchL: -Math.PI / 2 + 0.25,
+          footPitchR: -Math.PI / 2 + 0.25
+        });
+        updateLaserPlane(true, pelvisY - 0.05, true);
+      }
+
+      const txtEl = document.getElementById('hud-phase-text');
+      const dotEl = document.getElementById('hud-dot');
+      if (txtEl) txtEl.textContent = phaseTxt;
+      if (dotEl) dotEl.style.backgroundColor = valid ? '#10b981' : '#f59e0b';
+    }
+
+    function bindOrbitControls(el) {
+      const o = studio3D.orbit;
+      const ptrs = new Map();
+
+      el.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        el.setPointerCapture(e.pointerId);
+        ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (ptrs.size === 1) {
+          o.dragging = true;
+          o.lastX = e.clientX;
+          o.lastY = e.clientY;
+        } else if (ptrs.size === 2) {
+          const arr = Array.from(ptrs.values());
+          o.pinchDist = Math.hypot(arr[0].x - arr[1].x, arr[0].y - arr[1].y);
+        }
+      });
+
+      el.addEventListener('pointermove', (e) => {
+        if (!ptrs.has(e.pointerId)) return;
+        ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (ptrs.size === 2) {
+          const arr = Array.from(ptrs.values());
+          const dist = Math.hypot(arr[0].x - arr[1].x, arr[0].y - arr[1].y);
+          if (o.pinchDist > 0) {
+            o.desiredRadius = clamp(o.desiredRadius + (o.pinchDist - dist) * 0.012, 1.7, 5.6);
+          }
+          o.pinchDist = dist;
+        } else if (o.dragging && ptrs.size === 1) {
+          const dx = e.clientX - o.lastX;
+          const dy = e.clientY - o.lastY;
+          o.lastX = e.clientX;
+          o.lastY = e.clientY;
+          o.desiredTheta -= dx * 0.009;
+          o.desiredPhi = clamp(o.desiredPhi - dy * 0.007, 0.35, 1.50);
+        }
+      });
+
+      const release = (e) => {
+        ptrs.delete(e.pointerId);
+        if (ptrs.size < 2) o.pinchDist = 0;
+        if (ptrs.size === 0) o.dragging = false;
+      };
+      el.addEventListener('pointerup', release);
+      el.addEventListener('pointercancel', release);
+
+      el.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        o.desiredRadius = clamp(o.desiredRadius + e.deltaY * 0.0025, 1.7, 5.6);
+      }, { passive: false });
+    }
+
+    function set3DCameraAngle(mode) {
+      const mvt = (MOVEMENTS_3D[active3DTest] || MOVEMENTS_3D.t1)[active3DMvtIdx] || MOVEMENTS_3D.t1[0];
+      const o = studio3D.orbit;
+      o.desiredTargetY = mvt.cam.targetY;
+      o.desiredRadius = mvt.cam.radius;
+      if (mode === 'side') {
+        o.desiredTheta = Math.PI / 2;
+        o.desiredPhi = 1.25;
+      } else if (mode === 'front') {
+        o.desiredTheta = 0;
+        o.desiredPhi = 1.25;
+      } else {
+        o.desiredTheta = mvt.cam.theta;
+        o.desiredPhi = mvt.cam.phi;
+      }
+    }
+
+    function resize3DRenderer() {
+      if (!studio3D.ready) return;
+      const viewport = document.getElementById('viewport-3d');
+      if (!viewport) return;
+      const w = viewport.clientWidth;
+      const h = viewport.clientHeight;
+      if (w < 20 || h < 20) return;
+      studio3D.camera.aspect = w / h;
+      studio3D.camera.updateProjectionMatrix();
+      studio3D.renderer.setSize(w, h);
+    }
+
+    function loop3DStudio(now) {
+      requestAnimationFrame(loop3DStudio);
+      if (!studio3D.ready) return;
+
+      const dt = studio3D.lastTime ? Math.min(0.06, (now - studio3D.lastTime) / 1000) : 0.016;
+      studio3D.lastTime = now;
+
+      const tabOpen = document.getElementById('tab-coach3d').classList.contains('active');
+      const modalOpen = document.getElementById('modal-3d').classList.contains('open');
+      if (!tabOpen && !modalOpen) return;
+
+      const list = MOVEMENTS_3D[active3DTest] || MOVEMENTS_3D.t1;
+      const mvt = list[active3DMvtIdx] || list[0];
+
+      if (studio3D.playing) {
+        studio3D.phase = (studio3D.phase + (dt * studio3D.speed) / mvt.duration) % 1;
+        const pct = Math.round(studio3D.phase * 100);
+        const slider = document.getElementById('slider-3d-time');
+        const pctTxt = document.getElementById('txt-3d-pct');
+        if (slider) slider.value = String(Math.round(studio3D.phase * 1000));
+        if (pctTxt) pctTxt.textContent = `${pct}%`;
+      }
+
+      evaluate3DPose(mvt.id, studio3D.phase);
+
+      const o = studio3D.orbit;
+      o.theta = lerp(o.theta, o.desiredTheta, 0.14);
+      o.phi = lerp(o.phi, o.desiredPhi, 0.14);
+      o.radius = lerp(o.radius, o.desiredRadius, 0.14);
+      o.target.y = lerp(o.target.y, o.desiredTargetY, 0.14);
+
+      const sinP = Math.sin(o.phi);
+      studio3D.camera.position.set(
+        o.target.x + o.radius * sinP * Math.sin(o.theta),
+        o.target.y + o.radius * Math.cos(o.phi),
+        o.target.z + o.radius * sinP * Math.cos(o.theta)
+      );
+      studio3D.camera.lookAt(o.target);
+      studio3D.renderer.render(studio3D.scene, studio3D.camera);
+    }
+
+    function select3DTest(testKey, mvtIdx = 0) {
+      active3DTest = MOVEMENTS_3D[testKey] ? testKey : 't1';
+      active3DMvtIdx = mvtIdx;
+
+      document.querySelectorAll('.st-test-tab').forEach((b) => {
+        b.classList.toggle('active', b.dataset.t === active3DTest);
+      });
+
+      const list = MOVEMENTS_3D[active3DTest];
+      const nav = document.getElementById('studio-mvts-nav');
+      if (nav) {
+        nav.innerHTML = list.map((m, idx) => `
+          <button type="button" class="st-mvt-tab${idx === active3DMvtIdx ? ' active' : ''}" onclick="select3DMovement(${idx})">
+            ${m.name}
+          </button>
+        `).join('');
+      }
+      refresh3DMeta();
+    }
+
+    function select3DMovement(idx) {
+      active3DMvtIdx = idx;
+      document.querySelectorAll('.st-mvt-tab').forEach((b, i) => {
+        b.classList.toggle('active', i === idx);
+      });
+      refresh3DMeta();
+    }
+
+    function refresh3DMeta() {
+      const list = MOVEMENTS_3D[active3DTest] || MOVEMENTS_3D.t1;
+      const mvt = list[active3DMvtIdx] || list[0];
+
+      studio3D.phase = 0;
+      studio3D.orbit.desiredTheta = mvt.cam.theta;
+      studio3D.orbit.desiredPhi = mvt.cam.phi;
+      studio3D.orbit.desiredRadius = mvt.cam.radius;
+      studio3D.orbit.desiredTargetY = mvt.cam.targetY;
+
+      const heading = document.getElementById('modal-3d-heading');
+      if (heading) heading.textContent = `TEST ${TEST_META[active3DTest].num} · ${mvt.name}`;
+
+      const cards = document.getElementById('standards-3d-cards');
+      if (cards) {
+        cards.innerHTML = `
+          <div class="std-box valid">
+            <strong>✅ Rep Valide (Officiel 2003)</strong>
+            ${mvt.valid}
+          </div>
+          <div class="std-box norep">
+            <strong>⚠️ No-Rep</strong>
+            ${mvt.norep}
+          </div>
+          <div class="std-box tip">
+            <strong>💡 Astuce &amp; Adaptation Coach</strong>
+            ${mvt.tip}
+          </div>
+        `;
+      }
+    }
+
+    function toggle3DPlay() {
+      studio3D.playing = !studio3D.playing;
+      document.getElementById('btn-3d-play').textContent = studio3D.playing ? '⏸ Pause' : '▶ Lecture';
+    }
+
+    function scrub3DTime(val) {
+      studio3D.playing = false;
+      document.getElementById('btn-3d-play').textContent = '▶ Lecture';
+      studio3D.phase = clamp(parseInt(val, 10) / 1000, 0, 0.999);
+      document.getElementById('txt-3d-pct').textContent = `${Math.round(studio3D.phase * 100)}%`;
+    }
+
+    function set3DSpeed(spd) {
+      studio3D.speed = spd;
+      document.querySelectorAll('.spd-pill').forEach((b) => {
+        b.classList.toggle('active', parseFloat(b.dataset.spd) === spd);
+      });
+    }
+
+    function toggle3DGuides() {
+      studio3D.showGuides = !studio3D.showGuides;
+      document.getElementById('btn-3d-guides').classList.toggle('active', studio3D.showGuides);
+      if (!studio3D.showGuides && studio3D.guides.laserDisc) {
+        studio3D.guides.laserDisc.visible = false;
+        studio3D.guides.laserRing.visible = false;
+      }
+    }
+
+    function open3DModalForTest(testKey) {
+      if (!studio3D.ready) init3DStudio();
+      const unit = document.getElementById('studio-3d-unit');
+      const modalHost = document.getElementById('modal-3d-host');
+      if (unit && modalHost && unit.parentElement !== modalHost) {
+        modalHost.appendChild(unit);
+      }
+      select3DTest(testKey, 0);
+      studio3D.playing = true;
+      document.getElementById('btn-3d-play').textContent = '⏸ Pause';
+      document.getElementById('modal-3d').classList.add('open');
+      requestAnimationFrame(() => resize3DRenderer());
+    }
+
+    function close3DModal() {
+      document.getElementById('modal-3d').classList.remove('open');
+      const unit = document.getElementById('studio-3d-unit');
+      const tabHost = document.getElementById('tab-3d-host');
+      if (unit && tabHost && unit.parentElement !== tabHost) {
+        tabHost.appendChild(unit);
+      }
+      requestAnimationFrame(() => resize3DRenderer());
+    }
+
+    /* =========================================================================
+       7. NAVIGATION ONGLETS & MODALES SOMBRES
+       ========================================================================= */
+    function switchTab(tabId) {
+      if (document.getElementById('modal-3d').classList.contains('open')) {
+        close3DModal();
+      }
+      document.querySelectorAll('.tab-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.tab-panel').forEach((p) => {
+        p.classList.toggle('active', p.id === `tab-${tabId}`);
+      });
+
+      if (tabId === 'coach3d') {
+        if (!studio3D.ready) init3DStudio();
+        const unit = document.getElementById('studio-3d-unit');
+        const tabHost = document.getElementById('tab-3d-host');
+        if (unit && tabHost && unit.parentElement !== tabHost) {
+          tabHost.appendChild(unit);
+        }
+        requestAnimationFrame(() => resize3DRenderer());
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpToTestCard(cardId) {
+      const calcOpen = document.getElementById('tab-calc').classList.contains('active');
+      if (!calcOpen) switchTab('calc');
+      setTimeout(() => {
+        const el = document.getElementById(cardId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, calcOpen ? 0 : 60);
+    }
+
+    function syncAthleteName(val) {
+      state.athleteName = val;
+      const a1 = document.getElementById('athlete-name-in');
+      const a2 = document.getElementById('story-athlete-in');
+      if (a1 && a1.value !== val) a1.value = val;
+      if (a2 && a2.value !== val) a2.value = val;
+      saveState();
+      if (document.getElementById('modal-story').classList.contains('open')) {
+        renderStoryCanvas();
+      }
+    }
+
+    function closeOverlayModal(id) {
+      if (id === 'modal-3d') {
+        close3DModal();
+        return;
+      }
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+    }
+
+    function handleOverlayClick(e, id) {
+      if (e.target && e.target.id === id) closeOverlayModal(id);
+    }
+
+    /* =========================================================================
+       8. EXPORT STORY INSTAGRAM HD (1080 × 1920 PX — FORMAT 9:16)
+       ========================================================================= */
+    function openStoryModal() {
+      document.getElementById('story-athlete-in').value = state.athleteName || '';
+      renderStoryCanvas();
+      document.getElementById('modal-story').classList.add('open');
+    }
+
+    function setStoryTheme(theme) {
+      state.storyTheme = theme;
+      document.getElementById('btn-theme-dark').classList.toggle('active', theme === 'dark');
+      document.getElementById('btn-theme-red').classList.toggle('active', theme === 'red');
+      saveState();
+      renderStoryCanvas();
+    }
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function renderStoryCanvas() {
+      const canvas = document.getElementById('story-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = 1080, H = 1920;
+      const isRed = state.storyTheme === 'red';
+
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      if (isRed) {
+        bg.addColorStop(0, '#5e0812');
+        bg.addColorStop(0.45, '#19080c');
+        bg.addColorStop(1, '#08090d');
+      } else {
+        bg.addColorStop(0, '#141722');
+        bg.addColorStop(0.42, '#090a0f');
+        bg.addColorStop(1, '#06070a');
+      }
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const glow = ctx.createRadialGradient(W / 2, 220, 40, W / 2, 220, 560);
+      glow.addColorStop(0, isRed ? 'rgba(244, 63, 78, 0.35)' : 'rgba(225, 29, 46, 0.22)');
+      glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, 820);
+
+      ctx.textAlign = 'center';
+      roundRectPath(ctx, 320, 74, 440, 48, 24);
+      ctx.fillStyle = 'rgba(225, 29, 46, 0.22)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(244, 63, 78, 0.65)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#fecdd3';
+      ctx.font = '800 22px system-ui, -apple-system, sans-serif';
+      ctx.fillText('CROSSFIT VALENTON', W / 2, 106);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 86px "Arial Narrow", Impact, system-ui, sans-serif';
+      ctx.fillText('HOW FIT ARE YOU ?', W / 2, 206);
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '800 25px system-ui, -apple-system, sans-serif';
+      ctx.fillText('5 JOURS • 5 TESTS • 100 POINTS (OFFICIEL 2003)', W / 2, 250);
+
+      const athlete = state.athleteName.trim();
+      if (athlete) {
+        ctx.fillStyle = '#f43f4e';
+        ctx.font = '800 29px system-ui, -apple-system, sans-serif';
+        ctx.fillText(athlete, W / 2, 292);
+      }
+
+      const heroY = athlete ? 322 : 298;
+      const heroH = 380;
+      roundRectPath(ctx, 64, heroY, W - 128, heroH, 32);
+      ctx.fillStyle = 'rgba(18, 20, 28, 0.94)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '800 24px system-ui, sans-serif';
+      ctx.fillText('SCORE TOTAL', 116, heroY + 82);
+
+      const totalTxt = String(computed.total);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 138px system-ui, -apple-system, sans-serif';
+      ctx.fillText(totalTxt, 110, heroY + 224);
+
+      const tw = ctx.measureText(totalTxt).width;
+      ctx.fillStyle = '#e11d2e';
+      ctx.font = '900 42px system-ui, sans-serif';
+      ctx.fillText('/ 100 PTS', 124 + tw, heroY + 220);
+
+      roundRectPath(ctx, 116, heroY + 272, 410, 18, 9);
+      ctx.fillStyle = '#232634';
+      ctx.fill();
+      if (computed.total > 0) {
+        const fw = Math.max(18, Math.round((Math.min(100, computed.total) / 100) * 410));
+        roundRectPath(ctx, 116, heroY + 272, fw, 18, 9);
+        ctx.fillStyle = '#e11d2e';
+        ctx.fill();
+      }
+
+      const rk = getRankInfo(computed.total);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '800 24px system-ui, sans-serif';
+      ctx.fillText(`RANG : ${rk.label.toUpperCase()}`, 116, heroY + 334);
+
+      // Mini-radar 5 axes
+      const rCx = 792, rCy = heroY + 196, rMax = 116;
+      const keys = ['t1', 't2', 't3', 't4', 't5'];
+      const rLbls = ['T1', 'T2', 'T3', 'T4', 'T5'];
+      const ang = (i) => (-Math.PI / 2) + (i * 2 * Math.PI / 5);
+
+      [0.2, 0.4, 0.6, 0.8, 1].forEach((f) => {
+        ctx.beginPath();
+        keys.forEach((_, i) => {
+          const x = rCx + rMax * f * Math.cos(ang(i));
+          const y = rCy + rMax * f * Math.sin(ang(i));
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.closePath();
+        ctx.strokeStyle = f === 1 ? 'rgba(255,255,255,0.26)' : 'rgba(255,255,255,0.09)';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+      });
+
+      ctx.beginPath();
+      keys.forEach((k, i) => {
+        const f = Math.max(0.06, Math.min(20, computed.tests[k].pts) / 20);
+        const x = rCx + rMax * f * Math.cos(ang(i));
+        const y = rCy + rMax * f * Math.sin(ang(i));
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(225, 29, 46, 0.36)';
+      ctx.fill();
+      ctx.strokeStyle = '#f43f4e';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      keys.forEach((_, i) => {
+        const lx = rCx + (rMax + 30) * Math.cos(ang(i));
+        const ly = rCy + (rMax + 30) * Math.sin(ang(i));
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '800 21px system-ui, sans-serif';
+        ctx.fillText(rLbls[i], lx, ly + 7);
+      });
+
+      const startY = heroY + heroH + 34;
+      const cardH = 194;
+      const gapY = 18;
+
+      const storyRows = [
+        {
+          k: 't1', tag: 'TEST 1', title: 'DÉVELOPPÉ COUCHÉ + TRACTIONS',
+          perf: computed.tests.t1.hasInput ? `${fmtFr(computed.tests.t1.a)} kg × ${computed.tests.t1.b} tractions  •  Score : ${fmtFr(computed.tests.t1.raw)}` : 'Non renseigné'
+        },
+        {
+          k: 't2', tag: 'TEST 2', title: '15 ÉPAULÉS-JETÉS',
+          perf: computed.tests.t2.hasInput ? `15 reps Touch & Go sans poser  •  Charge : ${fmtFr(computed.tests.t2.raw)} kg` : 'Non renseigné'
+        },
+        {
+          k: 't3', tag: 'TEST 3', title: 'TABATA SQUAT + MUSCLE-UPS',
+          perf: computed.tests.t3.hasInput ? `Plus petit round ${computed.tests.t3.a} × ${computed.tests.t3.b} MU  •  Score : ${fmtFr(computed.tests.t3.raw)}` : 'Non renseigné'
+        },
+        {
+          k: 't4', tag: 'TEST 4', title: 'SOULEVÉ DE TERRE + HANDSTAND PUSH-UPS',
+          perf: computed.tests.t4.hasInput ? `${fmtFr(computed.tests.t4.a)} kg × ${computed.tests.t4.b} HSPU  •  Score : ${fmtFr(computed.tests.t4.raw)}` : 'Non renseigné'
+        },
+        {
+          k: 't5', tag: 'TEST 5', title: '800 M + 21 THRUSTERS (34 KG) + 21 TRACTIONS EN L',
+          perf: computed.tests.t5.hasInput ? `Temps officiel : ${fmtTime(computed.tests.t5.raw)}` : 'Non renseigné'
+        }
+      ];
+
+      storyRows.forEach((row, idx) => {
+        const y = startY + idx * (cardH + gapY);
+        const res = computed.tests[row.k];
+
+        roundRectPath(ctx, 64, y, W - 128, cardH, 24);
+        ctx.fillStyle = 'rgba(18, 20, 28, 0.94)';
+        ctx.fill();
+        ctx.strokeStyle = res.pts === 20
+          ? 'rgba(244, 63, 78, 0.72)'
+          : (res.pts > 0 ? 'rgba(16, 185, 129, 0.48)' : 'rgba(255, 255, 255, 0.08)');
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        roundRectPath(ctx, 96, y + 26, 112, 36, 9);
+        ctx.fillStyle = '#e11d2e';
+        ctx.fill();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 20px system-ui, sans-serif';
+        ctx.fillText(row.tag, 152, y + 51);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 26px system-ui, sans-serif';
+        ctx.fillText(row.title, 96, y + 104);
+
+        ctx.fillStyle = res.hasInput ? '#cbd5e1' : '#64748b';
+        ctx.font = '700 23px system-ui, sans-serif';
+        ctx.fillText(row.perf, 96, y + 148);
+
+        const bx = W - 238;
+        roundRectPath(ctx, bx, y + 34, 142, 126, 20);
+        ctx.fillStyle = res.pts === 20
+          ? 'rgba(225, 29, 46, 0.25)'
+          : (res.pts > 0 ? 'rgba(16, 185, 129, 0.16)' : 'rgba(255, 255, 255, 0.04)');
+        ctx.fill();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = res.pts === 20 ? '#fecdd3' : (res.pts > 0 ? '#34d399' : '#64748b');
+        ctx.font = '900 48px system-ui, sans-serif';
+        ctx.fillText(String(res.pts), bx + 71, y + 104);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '800 19px system-ui, sans-serif';
+        ctx.fillText('PTS', bx + 71, y + 136);
+      });
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#64748b';
+      ctx.font = '700 22px system-ui, sans-serif';
+      ctx.fillText('CROSSFIT VALENTON  •  TEST OFFICIEL GREG GLASSMAN (2003)', W / 2, 1876);
+
+      document.getElementById('story-preview-img').src = canvas.toDataURL('image/png');
+    }
+
+    async function shareStoryPng() {
+      renderStoryCanvas();
+      const canvas = document.getElementById('story-canvas');
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        const file = new File([blob], 'crossfit-valenton-story.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: 'CrossFit Valenton — How Fit Are You ?',
+              text: `Mon score How Fit Are You : ${computed.total} / 100 PTS !`
+            });
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+        downloadStoryPng();
+      }, 'image/png');
+    }
+
+    function downloadStoryPng() {
+      renderStoryCanvas();
+      const canvas = document.getElementById('story-canvas');
+      const a = document.createElement('a');
+      a.download = 'crossfit-valenton-story.png';
+      a.href = canvas.toDataURL('image/png');
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('📸 Image Story PNG téléchargée !');
+    }
+
+    /* =========================================================================
+       9. PERSISTANCE, RÉINITIALISATION & INITIALISATION
+       ========================================================================= */
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          state = {
+            ...state,
+            ...parsed,
+            inputs: { ...state.inputs, ...(parsed.inputs || {}) }
+          };
+        }
+      } catch (_) {}
+    }
+
+    function syncInputsFromState() {
+      const map = {
+        'in-t1-kg': 't1Kg', 'in-t1-reps': 't1Reps',
+        'in-t2-kg': 't2Kg',
+        'in-t3-sq': 't3Sq', 'in-t3-mu': 't3Mu',
+        'in-t4-kg': 't4Kg', 'in-t4-reps': 't4Reps',
+        'in-t5-min': 't5Min', 'in-t5-sec': 't5Sec'
+      };
+      Object.entries(map).forEach(([id, key]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = state.inputs[key] || '';
+      });
+      document.getElementById('athlete-name-in').value = state.athleteName || '';
+      document.getElementById('btn-theme-dark').classList.toggle('active', state.storyTheme === 'dark');
+      document.getElementById('btn-theme-red').classList.toggle('active', state.storyTheme === 'red');
+    }
+
+    function openResetModal() {
+      document.getElementById('modal-reset').classList.add('open');
+    }
+
+    function confirmResetScores() {
+      state.inputs = {
+        t1Kg: '', t1Reps: '',
+        t2Kg: '',
+        t3Sq: '', t3Mu: '',
+        t4Kg: '', t4Reps: '',
+        t5Min: '', t5Sec: ''
+      };
+      syncInputsFromState();
+      recalculateAll();
+      closeOverlayModal('modal-reset');
+      showToast('↺ Tous les scores ont été remis à zéro');
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    window.onload = function () {
+      loadState();
+      syncInputsFromState();
+      initHybridInputs();
+      recalculateAll();
+      init3DStudio();
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          ['modal-3d', 'modal-story', 'modal-reset'].forEach(closeOverlayModal);
+        }
+      });
+    };
+  </script>
+</body>
+</html>
